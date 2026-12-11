@@ -10,6 +10,38 @@ Claude's per-machine memory) so they survive across computers. Last synced
 
 ### Miscellaneous open items
 
+- **The sign-up bot filter from akrasia** (from akrasia #31, 2026-12-04):
+  replace pan's "42" question on the sign-up form with akrasia's bot filter.
+  The user decided this for pan: "later the same for pan". The model to copy is
+  the sibling repo `../akrasia`, `lib/akrasia_web/live/user_live/registration.ex`,
+  with tests in `test/akrasia_web/live/user_live/registration_test.exs`. It works
+  like this:
+  - Honeypot: a text field `name="website"` sits outside the `user[...]` params,
+    in a `<div class="hidden" aria-hidden="true">` with `tabindex="-1"` and
+    `autocomplete="off"`. People don't see it; bots tend to fill it in.
+  - Minimum fill-in time: `mount` stores `System.monotonic_time(:millisecond)`.
+    A submit that comes sooner than `config :akrasia, :signup_min_seconds`
+    (default 3) counts as a bot. `config/test.exs` sets it to 0; the bot-filter
+    tests set it explicitly.
+  - A suspected bot gets exactly the same answer as a person: the same flash,
+    the same redirect. It gets no account and no mail, so it learns nothing.
+  - In akrasia the check runs before a per-IP rate limit on sign-up mails
+    (`Akrasia.RateLimit`, Hammer, #33). Whether pan wants that limit too is a
+    separate question.
+  Pan's sign-up form and flow differ from akrasia's (akrasia uses magic links,
+  phx.gen.auth 1.8). Look at pan's form first and ask the user how to fit the
+  filter in.
+
+- **The privacy page cites TKG 2003** (from akrasia #91, 2026-12-04): the
+  Austrian TKG 2003 was replaced by TKG 2021. Pan's privacy page lives in the
+  static site repo `/daten/DATA/rust/sites/blog.panoptikum.social`, not in the
+  pan app: `pages/privacy.md` ("DSGVO, TKG2003") and `pages/privacy.de.md`
+  ("DSGVO, TKG 2003"). Use the wording from informatom.com
+  (`/daten/DATA/rust/sites/informatom.com/pages/datenschutz.md`), which the user
+  takes as the model: "DSGVO, DSG, TKG 2021". For things stored only at the
+  user's request, informatom.com and akrasia add "(§ 165 Abs. 3 TKG 2021)".
+  Change both languages.
+
 - **Revisit the category merge (next days, from 2026-10-21).** The mapping
   table (1c6a0807, Mappings tab on /admin/categories/merge, 34 old Apple
   names seeded) went to prod 2026-10-21, with the stray merges there. Check
