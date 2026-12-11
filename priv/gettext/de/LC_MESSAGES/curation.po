@@ -16,7 +16,7 @@ msgstr ""
 msgid "Choose a grade"
 msgstr "Bewertung wählen"
 
-#: lib/pan_web/live/curation/community.ex:92
+#: lib/pan_web/live/curation/community.ex:109
 #, elixir-autogen, elixir-format
 msgid "Curated by me"
 msgstr "Von mir kuratiert"
@@ -31,7 +31,7 @@ msgstr "Die Kuratierung dieses Podcasts ist abgeschlossen."
 msgid "Curation saved."
 msgstr "Kuratierung gespeichert."
 
-#: lib/pan_web/live/curation/community.ex:64
+#: lib/pan_web/live/curation/community.ex:81
 #, elixir-autogen, elixir-format
 msgid "Curations in %{community}"
 msgstr "Kuratierungen in %{community}"
@@ -41,12 +41,12 @@ msgstr "Kuratierungen in %{community}"
 msgid "Grade"
 msgstr "Bewertung"
 
-#: lib/pan_web/live/curation/community.ex:91
+#: lib/pan_web/live/curation/community.ex:108
 #, elixir-autogen, elixir-format
 msgid "Grades"
 msgstr "Bewertungen"
 
-#: lib/pan_web/live/curation/community.ex:125
+#: lib/pan_web/live/curation/community.ex:143
 #, elixir-autogen, elixir-format
 msgid "Mark this podcast as done? It disappears from the open list."
 msgstr "Diesen Podcast als erledigt markieren? Er verschwindet aus der Liste der offenen Podcasts."
@@ -67,22 +67,22 @@ msgstr "Meine Kuratierung"
 msgid "No curations yet."
 msgstr "Noch keine Kuratierungen."
 
-#: lib/pan_web/live/curation/community.ex:141
+#: lib/pan_web/live/curation/community.ex:174
 #, elixir-autogen, elixir-format
 msgid "No podcasts."
 msgstr "Keine Podcasts."
 
-#: lib/pan_web/live/curation/community.ex:93
+#: lib/pan_web/live/curation/community.ex:110
 #, elixir-autogen, elixir-format
 msgid "Open for curation"
 msgstr "Offen zur Kuratierung"
 
-#: lib/pan_web/live/curation/community.ex:90
+#: lib/pan_web/live/curation/community.ex:107
 #, elixir-autogen, elixir-format
 msgid "Podcast"
 msgstr "Podcast"
 
-#: lib/pan_web/live/curation/community.ex:74
+#: lib/pan_web/live/curation/community.ex:91
 #, elixir-autogen, elixir-format
 msgid "Podcast title"
 msgstr "Podcast-Titel"
@@ -122,22 +122,22 @@ msgstr "Sie sind nicht Kurator:in dieser Community."
 msgid "You are not curating or moderating any community."
 msgstr "Sie kuratieren oder moderieren keine Community."
 
-#: lib/pan_web/live/curation/community.ex:82
+#: lib/pan_web/live/curation/community.ex:99
 #, elixir-autogen, elixir-format
 msgid "all"
 msgstr "alle"
 
-#: lib/pan_web/models/curation.ex:36
+#: lib/pan_web/models/curation.ex:54
 #, elixir-autogen, elixir-format
 msgid "declined"
 msgstr "abgelehnt"
 
-#: lib/pan_web/live/curation/community.ex:81
+#: lib/pan_web/live/curation/community.ex:98
 #, elixir-autogen, elixir-format
 msgid "done"
 msgstr "erledigt"
 
-#: lib/pan_web/live/curation/community.ex:134
+#: lib/pan_web/live/curation/community.ex:152
 #, elixir-autogen, elixir-format
 msgid "done – reopen"
 msgstr "erledigt – wieder öffnen"
@@ -147,37 +147,52 @@ msgstr "erledigt – wieder öffnen"
 msgid "former curator"
 msgstr "ehemalige:r Kurator:in"
 
-#: lib/pan_web/models/curation.ex:34
+#: lib/pan_web/models/curation.ex:52
 #, elixir-autogen, elixir-format
 msgid "indifferent"
 msgstr "neutral"
 
-#: lib/pan_web/live/curation/community.ex:79
+#: lib/pan_web/live/curation/community.ex:96
 #, elixir-autogen, elixir-format
 msgid "open for curation"
 msgstr "offen zur Kuratierung"
 
-#: lib/pan_web/live/curation/community.ex:133
+#: lib/pan_web/live/curation/community.ex:151
 #, elixir-autogen, elixir-format
 msgid "open – mark done"
 msgstr "offen – als erledigt markieren"
 
-#: lib/pan_web/models/curation.ex:35
+#: lib/pan_web/models/curation.ex:53
 #, elixir-autogen, elixir-format
 msgid "rather declined"
 msgstr "eher abgelehnt"
 
-#: lib/pan_web/models/curation.ex:33
+#: lib/pan_web/models/curation.ex:51
 #, elixir-autogen, elixir-format
 msgid "rather recommended"
 msgstr "eher empfohlen"
 
-#: lib/pan_web/models/curation.ex:32
+#: lib/pan_web/models/curation.ex:50
 #, elixir-autogen, elixir-format
 msgid "recommended"
 msgstr "empfohlen"
 
-#: lib/pan_web/live/curation/community.ex:89
+#: lib/pan_web/live/curation/community.ex:106
 #, elixir-autogen, elixir-format
 msgid "ID"
 msgstr "ID"
+
+#: lib/pan_web/live/curation/community.ex:159
+#, elixir-autogen, elixir-format
+msgid "Are you sure? This removes the podcast from the community. Its curations are kept and show up again if it is added back."
+msgstr "Sind Sie sicher? Damit wird der Podcast aus der Community entfernt. Seine Kuratierungen bleiben erhalten und erscheinen wieder, wenn er erneut hinzugefügt wird."
+
+#: lib/pan_web/live/curation/community.ex:70
+#, elixir-autogen, elixir-format
+msgid "Podcast removed from the community."
+msgstr "Podcast aus der Community entfernt."
+
+#: lib/pan_web/live/curation/community.ex:166
+#, elixir-autogen, elixir-format
+msgid "remove from community"
+msgstr "aus der Community entfernen"

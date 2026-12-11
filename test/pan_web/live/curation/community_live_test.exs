@@ -5,7 +5,17 @@ defmodule PanWeb.Live.Curation.CommunityLiveTest do
   import Phoenix.LiveViewTest
 
   alias Pan.Repo
-  alias PanWeb.{Category, CategoryPodcast, Community, Journal, Moderation, Podcast, User}
+
+  alias PanWeb.{
+    Category,
+    CategoryPodcast,
+    Community,
+    Curation,
+    Journal,
+    Moderation,
+    Podcast,
+    User
+  }
 
   setup %{conn: conn} do
     n = System.unique_integer([:positive])
@@ -75,6 +85,71 @@ defmodule PanWeb.Live.Curation.CommunityLiveTest do
              "podcast #{podcast.id} in community #{community.id} marked done by user #{moderator.id}",
              "podcast #{podcast.id} in community #{community.id} reopened by user #{moderator.id}"
            ]
+  end
+
+  defp curate(community, podcast, grades) do
+    for grade <- grades do
+      n = System.unique_integer([:positive])
+
+      curator =
+        Repo.insert!(%User{
+          name: "Curator",
+          username: "curator_#{n}",
+          email: "curator_#{n}@example.com",
+          curator: true
+        })
+
+      Repo.insert!(%Curation{
+        user_id: curator.id,
+        podcast_id: podcast.id,
+        community_id: community.id,
+        grade: grade
+      })
+    end
+  end
+
+  test "removal score: (rather) declined +1, (rather) recommended -1, threshold 2" do
+    assert Curation.removal_suggested?(%{"declined" => 1, "rather_declined" => 1})
+    assert Curation.removal_suggested?(%{"declined" => 3, "recommended" => 1, "indifferent" => 4})
+    refute Curation.removal_suggested?(%{"declined" => 2, "rather_recommended" => 1})
+    refute Curation.removal_suggested?(%{"rather_declined" => 1, "indifferent" => 5})
+    refute Curation.removal_suggested?(%{})
+  end
+
+  test "remove button only from the threshold on, asks first, keeps the curations, journaled", %{
+    conn: conn,
+    moderator: moderator,
+    category: category,
+    community: community,
+    podcast: podcast
+  } do
+    curate(community, podcast, [:declined, :recommended])
+    {:ok, view, _html} = live(conn, "/curator/communities/#{community.slug}")
+    remove = element(view, "button[phx-click='remove'][phx-value-podcast_id='#{podcast.id}']")
+    refute has_element?(remove)
+
+    curate(community, podcast, [:rather_declined, :declined])
+    {:ok, view, _html} = live(conn, "/curator/communities/#{community.slug}")
+    remove = element(view, "button[phx-click='remove'][phx-value-podcast_id='#{podcast.id}']")
+    assert render(remove) =~ "data-confirm=\"Are you sure?"
+
+    assert render_click(remove) =~ "Podcast removed from the community."
+    refute Repo.get_by(CategoryPodcast, category_id: category.id, podcast_id: podcast.id)
+    refute has_element?(remove)
+
+    assert Repo.aggregate(
+             from(c in Curation, where: c.podcast_id == ^podcast.id),
+             :count
+           ) == 4
+
+    assert Repo.exists?(
+             from(j in Journal,
+               where:
+                 j.module == "PanWeb.Curation" and j.method == "remove" and
+                   j.text ==
+                     ^"podcast #{podcast.id} removed from community #{community.id} by user #{moderator.id}"
+             )
+           )
   end
 
   test "renders in German for a user with locale de", %{

@@ -27,7 +27,25 @@ defmodule PanWeb.Curation do
     |> unique_constraint([:user_id, :podcast_id, :community_id])
   end
 
+  # From this score on, moderators get a button to remove the podcast from the
+  # community right in the curation list. Hard-coded for now; becomes a
+  # community setting once a community asks for a different value.
+  @removal_threshold 2
+
   def grades, do: @grades
+
+  @doc """
+  Whether the grade counts of `overview/4` reach the removal threshold: every
+  (rather) declined counts +1, every (rather) recommended -1.
+  """
+  def removal_suggested?(grades) do
+    score = Enum.reduce(grades, 0, fn {grade, count}, sum -> sum + count * weight(grade) end)
+    score >= @removal_threshold
+  end
+
+  defp weight(grade) when grade in ["declined", "rather_declined"], do: 1
+  defp weight(grade) when grade in ["recommended", "rather_recommended"], do: -1
+  defp weight(_indifferent), do: 0
 
   def grade_label(:recommended), do: dgettext("curation", "recommended")
   def grade_label(:rather_recommended), do: dgettext("curation", "rather recommended")
@@ -138,6 +156,21 @@ defmodule PanWeb.Curation do
     end
 
     {count, nil}
+  end
+
+  # journaled like set_open/4, so a removal can be traced (#736)
+  def remove(%Community{id: community_id, category_id: category_id}, podcast_id, user_id) do
+    {count, _} = result = CategoryPodcast.delete(category_id, podcast_id)
+
+    if count > 0 do
+      PanWeb.Journal.log(%{
+        module: __MODULE__,
+        method: "remove",
+        text: "podcast #{podcast_id} removed from community #{community_id} by user #{user_id}"
+      })
+    end
+
+    result
   end
 
   def for_podcast(community_id, podcast_id) do

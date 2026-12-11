@@ -57,6 +57,23 @@ defmodule PanWeb.Live.Curation.Community do
     {:noreply, fetch(socket)}
   end
 
+  def handle_event("remove", %{"podcast_id" => podcast_id}, socket) do
+    if socket.assigns.permissions.manage do
+      Curation.remove(
+        socket.assigns.community,
+        String.to_integer(podcast_id),
+        socket.assigns.current_user_id
+      )
+
+      {:noreply,
+       socket
+       |> put_flash(:info, dgettext("curation", "Podcast removed from the community."))
+       |> fetch()}
+    else
+      {:noreply, socket}
+    end
+  end
+
   def render(assigns) do
     ~H"""
     <div class="m-4">
@@ -116,23 +133,39 @@ defmodule PanWeb.Live.Curation.Community do
             </td>
             <td>{if podcast.mine, do: "✓"}</td>
             <td :if={@permissions.manage}>
-              <button
-                phx-click="toggle_open"
-                phx-value-podcast_id={podcast.id}
-                phx-value-open={to_string(!podcast.open)}
-                data-confirm={
-                  podcast.open &&
+              <div class="flex flex-wrap gap-1">
+                <button
+                  phx-click="toggle_open"
+                  phx-value-podcast_id={podcast.id}
+                  phx-value-open={to_string(!podcast.open)}
+                  data-confirm={
+                    podcast.open &&
+                      dgettext(
+                        "curation",
+                        "Mark this podcast as done? It disappears from the open list."
+                      )
+                  }
+                  class={["btn btn-xs btn-outline whitespace-nowrap", podcast.open && "btn-success"]}
+                >
+                  {if podcast.open,
+                    do: dgettext("curation", "open – mark done"),
+                    else: dgettext("curation", "done – reopen")}
+                </button>
+                <button
+                  :if={Curation.removal_suggested?(podcast.grades)}
+                  phx-click="remove"
+                  phx-value-podcast_id={podcast.id}
+                  data-confirm={
                     dgettext(
                       "curation",
-                      "Mark this podcast as done? It disappears from the open list."
+                      "Are you sure? This removes the podcast from the community. Its curations are kept and show up again if it is added back."
                     )
-                }
-                class={["btn btn-xs btn-outline whitespace-nowrap", podcast.open && "btn-success"]}
-              >
-                {if podcast.open,
-                  do: dgettext("curation", "open – mark done"),
-                  else: dgettext("curation", "done – reopen")}
-              </button>
+                  }
+                  class="btn btn-xs btn-outline btn-error whitespace-nowrap"
+                >
+                  {dgettext("curation", "remove from community")}
+                </button>
+              </div>
             </td>
           </tr>
         </tbody>
