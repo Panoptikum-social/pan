@@ -86,6 +86,7 @@ defmodule PanWeb.Live.Curation.Community do
       <table class="table table-sm">
         <thead>
           <tr>
+            <th>{dgettext("curation", "ID")}</th>
             <th>{dgettext("curation", "Podcast")}</th>
             <th>{dgettext("curation", "Grades")}</th>
             <th>{dgettext("curation", "Curated by me")}</th>
@@ -94,6 +95,7 @@ defmodule PanWeb.Live.Curation.Community do
         </thead>
         <tbody>
           <tr :for={podcast <- @podcasts}>
+            <td>{podcast.id}</td>
             <td>
               <.link
                 navigate={Routes.curation_frontend_path(@socket, :podcast, @community, podcast.id)}

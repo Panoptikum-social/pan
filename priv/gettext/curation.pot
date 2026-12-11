@@ -16,7 +16,7 @@ msgstr ""
 msgid "Choose a grade"
 msgstr ""
 
-#: lib/pan_web/live/curation/community.ex:91
+#: lib/pan_web/live/curation/community.ex:92
 #, elixir-autogen, elixir-format
 msgid "Curated by me"
 msgstr ""
@@ -41,12 +41,12 @@ msgstr ""
 msgid "Grade"
 msgstr ""
 
-#: lib/pan_web/live/curation/community.ex:90
+#: lib/pan_web/live/curation/community.ex:91
 #, elixir-autogen, elixir-format
 msgid "Grades"
 msgstr ""
 
-#: lib/pan_web/live/curation/community.ex:123
+#: lib/pan_web/live/curation/community.ex:125
 #, elixir-autogen, elixir-format
 msgid "Mark this podcast as done? It disappears from the open list."
 msgstr ""
@@ -67,17 +67,17 @@ msgstr ""
 msgid "No curations yet."
 msgstr ""
 
-#: lib/pan_web/live/curation/community.ex:139
+#: lib/pan_web/live/curation/community.ex:141
 #, elixir-autogen, elixir-format
 msgid "No podcasts."
 msgstr ""
 
-#: lib/pan_web/live/curation/community.ex:92
+#: lib/pan_web/live/curation/community.ex:93
 #, elixir-autogen, elixir-format
 msgid "Open for curation"
 msgstr ""
 
-#: lib/pan_web/live/curation/community.ex:89
+#: lib/pan_web/live/curation/community.ex:90
 #, elixir-autogen, elixir-format
 msgid "Podcast"
 msgstr ""
@@ -137,7 +137,7 @@ msgstr ""
 msgid "done"
 msgstr ""
 
-#: lib/pan_web/live/curation/community.ex:132
+#: lib/pan_web/live/curation/community.ex:134
 #, elixir-autogen, elixir-format
 msgid "done – reopen"
 msgstr ""
@@ -157,7 +157,7 @@ msgstr ""
 msgid "open for curation"
 msgstr ""
 
-#: lib/pan_web/live/curation/community.ex:131
+#: lib/pan_web/live/curation/community.ex:133
 #, elixir-autogen, elixir-format
 msgid "open – mark done"
 msgstr ""
@@ -175,4 +175,9 @@ msgstr ""
 #: lib/pan_web/models/curation.ex:32
 #, elixir-autogen, elixir-format
 msgid "recommended"
+msgstr ""
+
+#: lib/pan_web/live/curation/community.ex:89
+#, elixir-autogen, elixir-format
+msgid "ID"
 msgstr ""

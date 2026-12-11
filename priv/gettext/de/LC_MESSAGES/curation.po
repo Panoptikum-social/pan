@@ -16,7 +16,7 @@ msgstr ""
 msgid "Choose a grade"
 msgstr "Bewertung wählen"
 
-#: lib/pan_web/live/curation/community.ex:91
+#: lib/pan_web/live/curation/community.ex:92
 #, elixir-autogen, elixir-format
 msgid "Curated by me"
 msgstr "Von mir kuratiert"
@@ -41,12 +41,12 @@ msgstr "Kuratierungen in %{community}"
 msgid "Grade"
 msgstr "Bewertung"
 
-#: lib/pan_web/live/curation/community.ex:90
+#: lib/pan_web/live/curation/community.ex:91
 #, elixir-autogen, elixir-format
 msgid "Grades"
 msgstr "Bewertungen"
 
-#: lib/pan_web/live/curation/community.ex:123
+#: lib/pan_web/live/curation/community.ex:125
 #, elixir-autogen, elixir-format
 msgid "Mark this podcast as done? It disappears from the open list."
 msgstr "Diesen Podcast als erledigt markieren? Er verschwindet aus der Liste der offenen Podcasts."
@@ -67,17 +67,17 @@ msgstr "Meine Kuratierung"
 msgid "No curations yet."
 msgstr "Noch keine Kuratierungen."
 
-#: lib/pan_web/live/curation/community.ex:139
+#: lib/pan_web/live/curation/community.ex:141
 #, elixir-autogen, elixir-format
 msgid "No podcasts."
 msgstr "Keine Podcasts."
 
-#: lib/pan_web/live/curation/community.ex:92
+#: lib/pan_web/live/curation/community.ex:93
 #, elixir-autogen, elixir-format
 msgid "Open for curation"
 msgstr "Offen zur Kuratierung"
 
-#: lib/pan_web/live/curation/community.ex:89
+#: lib/pan_web/live/curation/community.ex:90
 #, elixir-autogen, elixir-format
 msgid "Podcast"
 msgstr "Podcast"
@@ -137,7 +137,7 @@ msgstr "abgelehnt"
 msgid "done"
 msgstr "erledigt"
 
-#: lib/pan_web/live/curation/community.ex:132
+#: lib/pan_web/live/curation/community.ex:134
 #, elixir-autogen, elixir-format
 msgid "done – reopen"
 msgstr "erledigt – wieder öffnen"
@@ -157,7 +157,7 @@ msgstr "neutral"
 msgid "open for curation"
 msgstr "offen zur Kuratierung"
 
-#: lib/pan_web/live/curation/community.ex:131
+#: lib/pan_web/live/curation/community.ex:133
 #, elixir-autogen, elixir-format
 msgid "open – mark done"
 msgstr "offen – als erledigt markieren"
@@ -176,3 +176,8 @@ msgstr "eher empfohlen"
 #, elixir-autogen, elixir-format
 msgid "recommended"
 msgstr "empfohlen"
+
+#: lib/pan_web/live/curation/community.ex:89
+#, elixir-autogen, elixir-format
+msgid "ID"
+msgstr "ID"
