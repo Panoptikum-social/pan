@@ -48,7 +48,7 @@ Claude's per-machine memory) so they survive across computers. Last synced
   whether old names still come back while the monthly metadata refresh runs
   through the podcasts (rotation until about 2026-11-21), and merge any new
   strays (sub before parent, so the mapping gets the name feeds use).
-  Last check 2026-11-18 (next: any id above 2857).
+  Last check 2026-12-17 (next: any id above 2868).
 
 - **#708 `mix credo --strict` findings.** 2 refactoring opportunities, 153
   code readability issues, 51 software design suggestions (2026-11-20);
