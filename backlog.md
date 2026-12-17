@@ -42,14 +42,6 @@ Claude's per-machine memory) so they survive across computers. Last synced
   user's request, informatom.com and akrasia add "(§ 165 Abs. 3 TKG 2021)".
   Change both languages.
 
-- **Revisit the category merge (next days, from 2026-10-21).** The mapping
-  table (1c6a0807, Mappings tab on /admin/categories/merge, 34 old Apple
-  names seeded) went to prod 2026-10-21, with the stray merges there. Check
-  whether old names still come back while the monthly metadata refresh runs
-  through the podcasts (rotation until about 2026-11-21), and merge any new
-  strays (sub before parent, so the mapping gets the name feeds use).
-  Last check 2026-12-17 (next: any id above 2868).
-
 - **#708 `mix credo --strict` findings.** 2 refactoring opportunities, 153
   code readability issues, 51 software design suggestions (2026-11-20);
   plain `mix credo` is clean on the files touched by #705. To be tackled
