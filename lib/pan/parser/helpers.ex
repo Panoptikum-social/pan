@@ -463,7 +463,8 @@ defmodule Pan.Parser.Helpers do
     {"&iexcl;", "¡"},
     {"&hellip;", "…"},
     {"&ndash;", "–"},
-    {"&mdash;", "—"}
+    {"&mdash;", "—"},
+    {"&bdquo;", "„"}
   ]
 
   @doc "The HTML named entities fix_html_entities/1 decodes, e.g. \"&nbsp;\"."
