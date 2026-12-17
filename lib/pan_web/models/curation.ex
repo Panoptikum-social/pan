@@ -4,7 +4,16 @@ defmodule PanWeb.Curation do
   alias Pan.Repo
   alias PanWeb.{CategoryPodcast, Community, Curation, Curatorship, Moderation, User}
 
-  @grades [:recommended, :rather_recommended, :indifferent, :rather_declined, :declined]
+  # :in_progress is a placeholder a curator saves to tell the others that
+  # they are working on the podcast, overwritten later by the real grade.
+  @grades [
+    :in_progress,
+    :recommended,
+    :rather_recommended,
+    :indifferent,
+    :rather_declined,
+    :declined
+  ]
 
   # A curator's assessment of a podcast within one community, meant for third
   # party platforms. Readable only by that community's curators and moderators
@@ -36,7 +45,8 @@ defmodule PanWeb.Curation do
 
   @doc """
   Whether the grade counts of `overview/4` reach the removal threshold: every
-  (rather) declined counts +1, every (rather) recommended -1.
+  (rather) declined counts +1, every (rather) recommended -1, indifferent and
+  in progress 0.
   """
   def removal_suggested?(grades) do
     score = Enum.reduce(grades, 0, fn {grade, count}, sum -> sum + count * weight(grade) end)
@@ -45,8 +55,9 @@ defmodule PanWeb.Curation do
 
   defp weight(grade) when grade in ["declined", "rather_declined"], do: 1
   defp weight(grade) when grade in ["recommended", "rather_recommended"], do: -1
-  defp weight(_indifferent), do: 0
+  defp weight(_indifferent_or_in_progress), do: 0
 
+  def grade_label(:in_progress), do: dgettext("curation", "in progress")
   def grade_label(:recommended), do: dgettext("curation", "recommended")
   def grade_label(:rather_recommended), do: dgettext("curation", "rather recommended")
   def grade_label(:indifferent), do: dgettext("curation", "indifferent")

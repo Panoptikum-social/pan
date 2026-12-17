@@ -13,6 +13,7 @@ defmodule PanWeb.Component.CurationGrade do
     """
   end
 
+  defp badge_class(:in_progress), do: "badge-info"
   defp badge_class(:recommended), do: "badge-success"
   defp badge_class(:rather_recommended), do: "badge-success"
   defp badge_class(:indifferent), do: "badge-neutral"

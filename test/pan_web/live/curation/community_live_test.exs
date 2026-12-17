@@ -113,6 +113,7 @@ defmodule PanWeb.Live.Curation.CommunityLiveTest do
     assert Curation.removal_suggested?(%{"declined" => 3, "recommended" => 1, "indifferent" => 4})
     refute Curation.removal_suggested?(%{"declined" => 2, "rather_recommended" => 1})
     refute Curation.removal_suggested?(%{"rather_declined" => 1, "indifferent" => 5})
+    refute Curation.removal_suggested?(%{"declined" => 1, "in_progress" => 3})
     refute Curation.removal_suggested?(%{})
   end
 

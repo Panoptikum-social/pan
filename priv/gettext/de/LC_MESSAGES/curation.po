@@ -127,7 +127,7 @@ msgstr "Sie kuratieren oder moderieren keine Community."
 msgid "all"
 msgstr "alle"
 
-#: lib/pan_web/models/curation.ex:54
+#: lib/pan_web/models/curation.ex:65
 #, elixir-autogen, elixir-format
 msgid "declined"
 msgstr "abgelehnt"
@@ -147,7 +147,7 @@ msgstr "erledigt – wieder öffnen"
 msgid "former curator"
 msgstr "ehemalige:r Kurator:in"
 
-#: lib/pan_web/models/curation.ex:52
+#: lib/pan_web/models/curation.ex:63
 #, elixir-autogen, elixir-format
 msgid "indifferent"
 msgstr "neutral"
@@ -162,17 +162,17 @@ msgstr "offen zur Kuratierung"
 msgid "open – mark done"
 msgstr "offen – als erledigt markieren"
 
-#: lib/pan_web/models/curation.ex:53
+#: lib/pan_web/models/curation.ex:64
 #, elixir-autogen, elixir-format
 msgid "rather declined"
 msgstr "eher abgelehnt"
 
-#: lib/pan_web/models/curation.ex:51
+#: lib/pan_web/models/curation.ex:62
 #, elixir-autogen, elixir-format
 msgid "rather recommended"
 msgstr "eher empfohlen"
 
-#: lib/pan_web/models/curation.ex:50
+#: lib/pan_web/models/curation.ex:61
 #, elixir-autogen, elixir-format
 msgid "recommended"
 msgstr "empfohlen"
@@ -196,3 +196,8 @@ msgstr "Podcast aus der Community entfernt."
 #, elixir-autogen, elixir-format
 msgid "remove from community"
 msgstr "aus der Community entfernen"
+
+#: lib/pan_web/models/curation.ex:60
+#, elixir-autogen, elixir-format
+msgid "in progress"
+msgstr "in Bearbeitung"

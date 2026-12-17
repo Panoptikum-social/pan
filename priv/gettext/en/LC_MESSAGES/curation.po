@@ -127,7 +127,7 @@ msgstr ""
 msgid "all"
 msgstr ""
 
-#: lib/pan_web/models/curation.ex:54
+#: lib/pan_web/models/curation.ex:65
 #, elixir-autogen, elixir-format
 msgid "declined"
 msgstr ""
@@ -147,7 +147,7 @@ msgstr ""
 msgid "former curator"
 msgstr ""
 
-#: lib/pan_web/models/curation.ex:52
+#: lib/pan_web/models/curation.ex:63
 #, elixir-autogen, elixir-format
 msgid "indifferent"
 msgstr ""
@@ -162,17 +162,17 @@ msgstr ""
 msgid "open – mark done"
 msgstr ""
 
-#: lib/pan_web/models/curation.ex:53
+#: lib/pan_web/models/curation.ex:64
 #, elixir-autogen, elixir-format
 msgid "rather declined"
 msgstr ""
 
-#: lib/pan_web/models/curation.ex:51
+#: lib/pan_web/models/curation.ex:62
 #, elixir-autogen, elixir-format
 msgid "rather recommended"
 msgstr ""
 
-#: lib/pan_web/models/curation.ex:50
+#: lib/pan_web/models/curation.ex:61
 #, elixir-autogen, elixir-format
 msgid "recommended"
 msgstr ""
@@ -195,4 +195,9 @@ msgstr ""
 #: lib/pan_web/live/curation/community.ex:166
 #, elixir-autogen, elixir-format
 msgid "remove from community"
+msgstr ""
+
+#: lib/pan_web/models/curation.ex:60
+#, elixir-autogen, elixir-format
+msgid "in progress"
 msgstr ""
