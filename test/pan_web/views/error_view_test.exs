@@ -34,6 +34,14 @@ defmodule PanWeb.ErrorViewTest do
     assert body =~ "404 Not Found"
   end
 
+  # #741: an id beyond the integer column's range used to raise
+  # DBConnection.EncodeError (500) in the query.
+  test "renders 404.html for an id out of integer range", %{conn: conn} do
+    {404, _headers, body} = assert_error_sent(404, fn -> get(conn, "/episodes/8603810207") end)
+
+    assert body =~ "404 Not Found"
+  end
+
   test "renders 500.html" do
     assert render_to_string(PanWeb.ErrorView, "500.html", []) == "Server internal error"
   end
