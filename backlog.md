@@ -23,14 +23,6 @@ Claude's per-machine memory) so they survive across computers. Last synced
     A JSON integer `42` fails too (the check compares with the string `"42"`).
     `bot_check` stays in the API; it goes into the documentation.
 
-- **#776 Feed check: enclosure probe doesn't follow redirects** (2026-12-19):
-  `FeedProbe.head/1` (`lib/pan/feed_probe.ex`) calls `Download.head(url)`
-  without `follow_redirect: true`, so an enclosure behind a 302 (tracking
-  prefix, CDN) shows as "not reachable" with "the media file answers with
-  HTTP 302". Seen on podcast 3872, all 10 enclosures. `Download.head/2`
-  already follows redirects by hand as HEAD with `follow_redirect: true`.
-  Since 73a7a01c (2026-10-18), not caused by the hackney update.
-
 - **#708 `mix credo --strict` findings.** 2 refactoring opportunities, 153
   code readability issues, 51 software design suggestions (2026-11-20);
   plain `mix credo` is clean on the files touched by #705. To be tackled
