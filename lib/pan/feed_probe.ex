@@ -160,7 +160,8 @@ defmodule Pan.FeedProbe do
   end
 
   defp head(url) do
-    case Download.head(url) do
+    # enclosures often sit behind a tracking prefix or CDN redirect (#776)
+    case Download.head(url, follow_redirect: true) do
       {:ok, %HTTPoison.Response{status_code: status, headers: headers}} ->
         {:ok,
          %{status: status, length: content_length(headers), type: header(headers, "content-type")}}

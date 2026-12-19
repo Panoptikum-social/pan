@@ -67,6 +67,53 @@ defmodule Pan.FeedProbeTest do
     assert "rss2.enclosure.length_matches" in ids
   end
 
+  # Both routes take HEAD only: a GET (whole file) would fail the test (#776).
+  test "an enclosure behind a redirect is followed as HEAD to the media file" do
+    location = TestServer.url("/1.mp3")
+
+    TestServer.add("/old.mp3",
+      via: :head,
+      to: fn conn ->
+        conn
+        |> Plug.Conn.put_resp_header("location", location)
+        |> Plug.Conn.resp(302, "")
+      end
+    )
+
+    TestServer.add("/1.mp3",
+      via: :head,
+      to: fn conn ->
+        conn
+        |> Plug.Conn.put_resp_header("content-type", "audio/mpeg")
+        |> Plug.Conn.put_resp_header("content-length", "999")
+        |> Plug.Conn.resp(200, "")
+      end
+    )
+
+    reads = %{
+      episodes: %{
+        "e1" => %{
+          title: "Episode 1",
+          publishing_date: ~N[2026-01-01 00:00:00],
+          enclosures: %{
+            "x" => %{url: TestServer.url("/old.mp3"), length: "999", type: "audio/mpeg"}
+          }
+        }
+      }
+    }
+
+    probes = Pan.FeedProbe.probe(reads)
+
+    assert [%{result: {:ok, %{status: 200, length: 999, type: "audio/mpeg"}}}] =
+             probes.enclosures
+
+    {:ok, report} = CheckMyFeed.check_probes(probes)
+    ids = Enum.map(report.findings, & &1.rule_id)
+
+    refute "rss2.enclosure.reachable" in ids
+    refute "rss2.enclosure.length_matches" in ids
+  end
+
   test "an artwork that isn't there" do
     TestServer.add("/missing.jpg", via: :get, to: &Plug.Conn.resp(&1, 404, "not found"))
 
