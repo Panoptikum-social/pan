@@ -1,4 +1,12 @@
 defmodule PanWeb.Live.User.New do
+  @moduledoc """
+  Sign-up. Besides the "42" question (`User.registration_changeset/2`, which
+  the API sign-up shares), the form has the bot filter from akrasia (#754): a
+  hidden honeypot field ("website") that people don't see, and a minimum
+  fill-in time (`config :pan, :signup_min_seconds`, default 3). A suspected
+  bot gets the same answer as a person, so it learns nothing; no account is
+  created and no email is sent.
+  """
   use Phoenix.LiveView, container: {:div, class: "flex-1 flex justify-center"}
   use Gettext, backend: PanWeb.Gettext
   on_mount PanWeb.Locale
@@ -6,6 +14,8 @@ defmodule PanWeb.Live.User.New do
   alias Phoenix.Component
   import PanWeb.CoreComponents
   import PanWeb.Router.Helpers
+
+  @default_min_seconds 3
 
   def mount(_params, _session, socket) do
     changeset =
@@ -17,6 +27,7 @@ defmodule PanWeb.Live.User.New do
        changeset: changeset,
        user: %User{},
        submitted: false,
+       mounted_at: System.monotonic_time(:millisecond),
        page_title: dgettext("frontend", "Sign Up")
      )}
   end
@@ -29,7 +40,13 @@ defmodule PanWeb.Live.User.New do
     {:noreply, assign(socket, changeset: changeset)}
   end
 
-  def handle_event("create", %{"user" => user_params}, %{assigns: assigns} = socket) do
+  def handle_event("create", %{"user" => user_params} = params, socket) do
+    if bot?(params, socket),
+      do: {:noreply, pretend_success(socket, user_params["username"])},
+      else: register(socket, user_params)
+  end
+
+  defp register(%{assigns: assigns} = socket, user_params) do
     # the page language becomes the user's setting, for later emails (#583)
     changeset =
       assigns.user
@@ -43,20 +60,33 @@ defmodule PanWeb.Live.User.New do
         Pan.Email.email_verification_link_html_email(token, user.email)
         |> Pan.Mailer.deliver()
 
-        message =
-          dgettext(
-            "frontend",
-            "Your account @%{username} has been created! Please verify your email address via the verification link in the email sent to you, you can't log in before.",
-            username: user.username
-          )
-
-        {:noreply,
-         put_flash(socket, :info, message)
-         |> push_navigate(to: session_path(Endpoint, :new))}
+        {:noreply, pretend_success(socket, user.username)}
 
       {:error, changeset} ->
         {:noreply, assign(socket, changeset: changeset, submitted: true)}
     end
+  end
+
+  # the answer for people and bots alike
+  defp pretend_success(socket, username) do
+    message =
+      dgettext(
+        "frontend",
+        "Your account @%{username} has been created! Please verify your email address via the verification link in the email sent to you, you can't log in before.",
+        username: username
+      )
+
+    socket
+    |> put_flash(:info, message)
+    |> push_navigate(to: session_path(Endpoint, :new))
+  end
+
+  defp bot?(params, socket) do
+    honeypot_filled? = String.trim(params["website"] || "") != ""
+    elapsed_ms = System.monotonic_time(:millisecond) - socket.assigns.mounted_at
+    min_seconds = Application.get_env(:pan, :signup_min_seconds, @default_min_seconds)
+
+    honeypot_filled? or elapsed_ms < min_seconds * 1000
   end
 
   def render(assigns) do
@@ -170,6 +200,19 @@ defmodule PanWeb.Live.User.New do
           class="w-full input"
           show_errors={false}
         />
+
+        <%!-- honeypot (#754): hidden from people, bots tend to fill it in --%>
+        <div class="hidden" aria-hidden="true">
+          <label for="sign-up-website">Website</label>
+          <input
+            type="text"
+            id="sign-up-website"
+            name="website"
+            value=""
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </div>
 
         <input type="submit" value={dgettext("frontend", "Create Account")} class="btn btn-primary" />
       </.form>

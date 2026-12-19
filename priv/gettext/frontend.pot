@@ -207,8 +207,8 @@ msgstr ""
 msgid "Search"
 msgstr ""
 
-#: lib/pan_web/live/user/new.ex:20
-#: lib/pan_web/live/user/new.ex:65
+#: lib/pan_web/live/user/new.ex:31
+#: lib/pan_web/live/user/new.ex:95
 #: lib/pan_web/templates/layout/_navbar_items.html.heex:103
 #, elixir-autogen, elixir-format
 msgid "Sign Up"
@@ -269,7 +269,7 @@ msgstr ""
 msgid "toggle sidebar"
 msgstr ""
 
-#: lib/pan_web/templates/user_frontend/_personas.html.heex:119
+#: lib/pan_web/templates/user_frontend/_personas.html.heex:118
 #, elixir-autogen, elixir-format
 msgid "A delegation lets the gigs (i.e. contributions to episodes) and engagements (i.e. contributions to podcasts) of the persona also appear on the profile page of the target persona."
 msgstr ""
@@ -290,7 +290,7 @@ msgstr ""
 msgid "Actions"
 msgstr ""
 
-#: lib/pan_web/templates/user_frontend/_personas.html.heex:99
+#: lib/pan_web/templates/user_frontend/_personas.html.heex:98
 #, elixir-autogen, elixir-format
 msgid "Address"
 msgstr ""
@@ -305,7 +305,7 @@ msgstr ""
 msgid "All invoices, that appear here, have been paid already."
 msgstr ""
 
-#: lib/pan_web/live/user/new.ex:169
+#: lib/pan_web/live/user/new.ex:199
 #, elixir-autogen, elixir-format
 msgid "Are you a human? ;-)"
 msgstr ""
@@ -316,8 +316,8 @@ msgstr ""
 #: lib/pan_web/templates/recommendation_frontend/my_recommendations.html.heex:19
 #: lib/pan_web/templates/recommendation_frontend/my_recommendations.html.heex:47
 #: lib/pan_web/templates/recommendation_frontend/my_recommendations.html.heex:80
-#: lib/pan_web/templates/user_frontend/_personas.html.heex:136
-#: lib/pan_web/templates/user_frontend/_personas.html.heex:197
+#: lib/pan_web/templates/user_frontend/_personas.html.heex:135
+#: lib/pan_web/templates/user_frontend/_personas.html.heex:196
 #: lib/pan_web/templates/user_frontend/my_data.html.heex:92
 #: lib/pan_web/templates/user_frontend/my_data.html.heex:121
 #: lib/pan_web/templates/user_frontend/my_data.html.heex:597
@@ -395,12 +395,12 @@ msgstr ""
 msgid "Are you sure? Your account would be deleted!"
 msgstr ""
 
-#: lib/pan_web/templates/user_frontend/_personas.html.heex:139
+#: lib/pan_web/templates/user_frontend/_personas.html.heex:138
 #, elixir-autogen, elixir-format
 msgid "Cancel Delegation"
 msgstr ""
 
-#: lib/pan_web/templates/user_frontend/_personas.html.heex:200
+#: lib/pan_web/templates/user_frontend/_personas.html.heex:199
 #, elixir-autogen, elixir-format
 msgid "Cancel Redirection"
 msgstr ""
@@ -445,7 +445,7 @@ msgstr ""
 msgid "Comment"
 msgstr ""
 
-#: lib/pan_web/live/user/new.ex:174
+#: lib/pan_web/live/user/new.ex:217
 #, elixir-autogen, elixir-format
 msgid "Create Account"
 msgstr ""
@@ -465,12 +465,12 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-#: lib/pan_web/templates/user_frontend/_personas.html.heex:167
+#: lib/pan_web/templates/user_frontend/_personas.html.heex:166
 #, elixir-autogen, elixir-format
 msgid "Delegate"
 msgstr ""
 
-#: lib/pan_web/templates/user_frontend/_personas.html.heex:116
+#: lib/pan_web/templates/user_frontend/_personas.html.heex:115
 #, elixir-autogen, elixir-format
 msgid "Delegations"
 msgstr ""
@@ -517,7 +517,7 @@ msgstr ""
 #: lib/pan_web/live/search.ex:187
 #: lib/pan_web/templates/category_frontend/_podcast_widget.html.heex:97
 #: lib/pan_web/templates/persona_frontend/warning.html.heex:93
-#: lib/pan_web/templates/user_frontend/_personas.html.heex:87
+#: lib/pan_web/templates/user_frontend/_personas.html.heex:86
 #: lib/pan_web/templates/user_frontend/my_data.html.heex:106
 #: lib/pan_web/templates/user_frontend/my_data.html.heex:135
 #, elixir-autogen, elixir-format
@@ -541,7 +541,7 @@ msgid "Download"
 msgstr ""
 
 #: lib/pan_web/live/persona/edit.ex:69
-#: lib/pan_web/templates/user_frontend/_personas.html.heex:65
+#: lib/pan_web/templates/user_frontend/_personas.html.heex:64
 #, elixir-autogen, elixir-format
 msgid "Edit persona"
 msgstr ""
@@ -554,7 +554,7 @@ msgstr ""
 
 #: lib/pan_web/live/persona/edit.ex:103
 #: lib/pan_web/templates/user/forgot_password.html.heex:14
-#: lib/pan_web/templates/user_frontend/_personas.html.heex:84
+#: lib/pan_web/templates/user_frontend/_personas.html.heex:83
 #: lib/pan_web/templates/user_frontend/edit.html.heex:32
 #: lib/pan_web/templates/user_frontend/edit.html.heex:33
 #: lib/pan_web/templates/user_frontend/my_data.html.heex:34
@@ -565,7 +565,7 @@ msgstr ""
 msgid "Email"
 msgstr ""
 
-#: lib/pan_web/live/user/new.ex:122
+#: lib/pan_web/live/user/new.ex:152
 #, elixir-autogen, elixir-format
 msgid "Email *"
 msgstr ""
@@ -585,7 +585,7 @@ msgstr ""
 msgid "Episode:"
 msgstr ""
 
-#: lib/pan_web/templates/user_frontend/_personas.html.heex:99
+#: lib/pan_web/templates/user_frontend/_personas.html.heex:98
 #, elixir-autogen, elixir-format
 msgid "Fediverse"
 msgstr ""
@@ -641,7 +641,7 @@ msgstr ""
 msgid "Get an email with a login link"
 msgstr ""
 
-#: lib/pan_web/live/user/new.ex:161
+#: lib/pan_web/live/user/new.ex:191
 #: lib/pan_web/templates/user_frontend/edit.html.heex:39
 #, elixir-autogen, elixir-format
 msgid "I am a podcaster"
@@ -697,18 +697,18 @@ msgstr ""
 msgid "If we found a user with this email address, we sent them an email containing a login link."
 msgstr ""
 
-#: lib/pan_web/live/user/new.ex:168
+#: lib/pan_web/live/user/new.ex:198
 #, elixir-autogen, elixir-format
 msgid "If you subtract two from 44, you get... *"
 msgstr ""
 
 #: lib/pan_web/live/persona/edit.ex:126
-#: lib/pan_web/templates/user_frontend/_personas.html.heex:95
+#: lib/pan_web/templates/user_frontend/_personas.html.heex:94
 #, elixir-autogen, elixir-format
 msgid "Image title"
 msgstr ""
 
-#: lib/pan_web/templates/user_frontend/_personas.html.heex:90
+#: lib/pan_web/templates/user_frontend/_personas.html.heex:89
 #, elixir-autogen, elixir-format
 msgid "Image url"
 msgstr ""
@@ -834,7 +834,7 @@ msgstr ""
 #: lib/pan_web/live/persona/show.ex:114
 #: lib/pan_web/live/search.ex:186
 #: lib/pan_web/templates/persona_frontend/warning.html.heex:72
-#: lib/pan_web/templates/user_frontend/_personas.html.heex:78
+#: lib/pan_web/templates/user_frontend/_personas.html.heex:77
 #: lib/pan_web/templates/user_frontend/edit.html.heex:18
 #: lib/pan_web/templates/user_frontend/edit.html.heex:19
 #: lib/pan_web/templates/user_frontend/my_data.html.heex:30
@@ -844,7 +844,7 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: lib/pan_web/live/user/new.ex:105
+#: lib/pan_web/live/user/new.ex:135
 #, elixir-autogen, elixir-format
 msgid "Name *"
 msgstr ""
@@ -886,7 +886,7 @@ msgstr ""
 #: lib/pan_web/live/persona/index.ex:43
 #: lib/pan_web/live/persona/show.ex:106
 #: lib/pan_web/templates/persona_frontend/warning.html.heex:65
-#: lib/pan_web/templates/user_frontend/_personas.html.heex:75
+#: lib/pan_web/templates/user_frontend/_personas.html.heex:74
 #: lib/pan_web/templates/user_frontend/my_data.html.heex:98
 #: lib/pan_web/templates/user_frontend/my_data.html.heex:127
 #, elixir-autogen, elixir-format
@@ -900,7 +900,7 @@ msgstr ""
 msgid "Password"
 msgstr ""
 
-#: lib/pan_web/live/user/new.ex:138
+#: lib/pan_web/live/user/new.ex:168
 #, elixir-autogen, elixir-format
 msgid "Password *"
 msgstr ""
@@ -910,7 +910,7 @@ msgstr ""
 msgid "Password Confirmation"
 msgstr ""
 
-#: lib/pan_web/live/user/new.ex:153
+#: lib/pan_web/live/user/new.ex:183
 #, elixir-autogen, elixir-format
 msgid "Password Confirmation *"
 msgstr ""
@@ -932,7 +932,7 @@ msgstr ""
 msgid "Personas"
 msgstr ""
 
-#: lib/pan_web/live/user/new.ex:86
+#: lib/pan_web/live/user/new.ex:116
 #, elixir-autogen, elixir-format
 msgid "Please"
 msgstr ""
@@ -970,12 +970,12 @@ msgstr ""
 msgid "Recommendations"
 msgstr ""
 
-#: lib/pan_web/templates/user_frontend/_personas.html.heex:227
+#: lib/pan_web/templates/user_frontend/_personas.html.heex:226
 #, elixir-autogen, elixir-format
 msgid "Redirect"
 msgstr ""
 
-#: lib/pan_web/templates/user_frontend/_personas.html.heex:182
+#: lib/pan_web/templates/user_frontend/_personas.html.heex:181
 #, elixir-autogen, elixir-format
 msgid "Redirection"
 msgstr ""
@@ -990,7 +990,7 @@ msgstr ""
 msgid "Request Login Link"
 msgstr ""
 
-#: lib/pan_web/live/user/new.ex:94
+#: lib/pan_web/live/user/new.ex:124
 #, elixir-autogen, elixir-format
 msgid "Request a login link"
 msgstr ""
@@ -1015,7 +1015,7 @@ msgstr ""
 msgid "Shares subscriptions?"
 msgstr ""
 
-#: lib/pan_web/templates/user_frontend/_personas.html.heex:70
+#: lib/pan_web/templates/user_frontend/_personas.html.heex:69
 #, elixir-autogen, elixir-format
 msgid "Show persona"
 msgstr ""
@@ -1057,7 +1057,7 @@ msgstr ""
 msgid "The categories my podcasts are assigned to"
 msgstr ""
 
-#: lib/pan_web/live/user/new.ex:75
+#: lib/pan_web/live/user/new.ex:105
 #, elixir-autogen, elixir-format
 msgid "The form is not filled out fully."
 msgstr ""
@@ -1067,7 +1067,7 @@ msgstr ""
 msgid "The link has expired already!"
 msgstr ""
 
-#: lib/pan_web/templates/user_frontend/_personas.html.heex:185
+#: lib/pan_web/templates/user_frontend/_personas.html.heex:184
 #, elixir-autogen, elixir-format
 msgid "The redirection redirects the persona profile page to the profile page of the target persona."
 msgstr ""
@@ -1079,17 +1079,17 @@ msgstr ""
 msgid "The token has expired already!"
 msgstr ""
 
-#: lib/pan_web/live/user/new.ex:86
+#: lib/pan_web/live/user/new.ex:116
 #, elixir-autogen, elixir-format
 msgid "There is already a user account with this email address."
 msgstr ""
 
-#: lib/pan_web/templates/user_frontend/_personas.html.heex:106
+#: lib/pan_web/templates/user_frontend/_personas.html.heex:105
 #, elixir-autogen, elixir-format
 msgid "This persona has been generated automatically, because you checked the podcaster checkbox."
 msgstr ""
 
-#: lib/pan_web/templates/user_frontend/_personas.html.heex:213
+#: lib/pan_web/templates/user_frontend/_personas.html.heex:212
 #, elixir-autogen, elixir-format
 msgid "This persona is currently not redirected."
 msgstr ""
@@ -1162,7 +1162,7 @@ msgstr ""
 #: lib/pan_web/live/persona/edit.ex:96
 #: lib/pan_web/live/persona/show.ex:118
 #: lib/pan_web/templates/persona_frontend/warning.html.heex:79
-#: lib/pan_web/templates/user_frontend/_personas.html.heex:81
+#: lib/pan_web/templates/user_frontend/_personas.html.heex:80
 #: lib/pan_web/templates/user_frontend/my_data.html.heex:102
 #: lib/pan_web/templates/user_frontend/my_data.html.heex:131
 #, elixir-autogen, elixir-format
@@ -1197,7 +1197,7 @@ msgstr ""
 msgid "Username"
 msgstr ""
 
-#: lib/pan_web/live/user/new.ex:113
+#: lib/pan_web/live/user/new.ex:143
 #, elixir-autogen, elixir-format
 msgid "Username *"
 msgstr ""
@@ -1228,7 +1228,7 @@ msgid "We would be really sad to see you leave. But you can always sign up for a
 msgstr ""
 
 #: lib/pan_web/controllers/session_controller.ex:9
-#: lib/pan_web/live/user/new.ex:83
+#: lib/pan_web/live/user/new.ex:113
 #, elixir-autogen, elixir-format
 msgid "Welcome back!"
 msgstr ""
@@ -1348,7 +1348,7 @@ msgstr ""
 msgid "You should provide a user id."
 msgstr ""
 
-#: lib/pan_web/live/user/new.ex:47
+#: lib/pan_web/live/user/new.ex:73
 #, elixir-autogen, elixir-format
 msgid "Your account @%{username} has been created! Please verify your email address via the verification link in the email sent to you, you can't log in before."
 msgstr ""
@@ -1373,12 +1373,12 @@ msgstr ""
 #: lib/pan_web/live/podcast/header.ex:67
 #: lib/pan_web/live/podcast/index.ex:66
 #: lib/pan_web/templates/category_frontend/_podcast_widget.html.heex:26
-#: lib/pan_web/templates/user_frontend/_personas.html.heex:55
+#: lib/pan_web/templates/user_frontend/_personas.html.heex:54
 #, elixir-autogen, elixir-format
 msgid "missing image"
 msgstr ""
 
-#: lib/pan_web/live/user/new.ex:96
+#: lib/pan_web/live/user/new.ex:126
 #, elixir-autogen, elixir-format
 msgid "via email to login to your existing account and reset your password."
 msgstr ""

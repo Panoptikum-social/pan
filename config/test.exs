@@ -43,3 +43,7 @@ config :pan, Pan.Mailer, adapter: Swoosh.Adapters.Test
 # re-flagging for search only on Pan.Search.ReflagQueue.flush/0, nothing runs
 # after a test's sandbox owner has exited
 config :pan, Pan.Search.ReflagQueue, manual: true
+
+# sign-up bot filter (#754): tests submit right after mount; the bot-filter
+# tests set it explicitly
+config :pan, :signup_min_seconds, 0

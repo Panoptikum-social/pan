@@ -10,31 +10,6 @@ Claude's per-machine memory) so they survive across computers. Last synced
 
 ### Miscellaneous open items
 
-- **#754 The sign-up bot filter from akrasia** (from akrasia #31, 2026-12-04):
-  add akrasia's bot filter to pan's sign-up form. The user decided this for
-  pan: "later the same for pan". Decided 2026-12-19: pan's "42" question stays
-  (#764), the honeypot and the minimum fill-in time come on top, in the
-  sign-up form (`lib/pan_web/live/user/new.ex`) only; the API sign-up stays
-  unchanged (#765); no rate limit in the app, nginx does rate limiting (#766).
-  The model to copy is
-  the sibling repo `../akrasia`, `lib/akrasia_web/live/user_live/registration.ex`,
-  with tests in `test/akrasia_web/live/user_live/registration_test.exs`. It works
-  like this:
-  - Honeypot: a text field `name="website"` sits outside the `user[...]` params,
-    in a `<div class="hidden" aria-hidden="true">` with `tabindex="-1"` and
-    `autocomplete="off"`. People don't see it; bots tend to fill it in.
-  - Minimum fill-in time: `mount` stores `System.monotonic_time(:millisecond)`.
-    A submit that comes sooner than `config :akrasia, :signup_min_seconds`
-    (default 3) counts as a bot. `config/test.exs` sets it to 0; the bot-filter
-    tests set it explicitly.
-  - A suspected bot gets exactly the same answer as a person: the same flash,
-    the same redirect. It gets no account and no mail, so it learns nothing.
-  - In akrasia the check runs before a per-IP rate limit on sign-up mails
-    (`Akrasia.RateLimit`, Hammer, #33); pan doesn't take that over (#766).
-  Pan's sign-up form and flow differ from akrasia's (akrasia uses magic links,
-  phx.gen.auth 1.8). Before building: state the files and the change, wait
-  for the user's "go".
-
 - **#768 Check the API documentation against the code** (2026-12-19): the
   docs were checked for correctness before, but the API documentation
   (`pages/api.md` in the qed site `/daten/DATA/rust/sites/blog.panoptikum.social`)
