@@ -6,7 +6,7 @@ Panoptikum is a podcast discovery platform (panoptikum.social): OTP app `pan`, E
 
 ## Working with the user
 
-- **Number** findings, options and open items, and keep the numbering going across sessions. **Next new number: #769.** History: [numbered-lists](docs/claude/numbered-lists.md). Update the next number here when you use new ones.
+- **Number** findings, options and open items, and keep the numbering going across sessions. **Next new number: #773.** History: [numbered-lists](docs/claude/numbered-lists.md). Update the next number here when you use new ones.
 - While the user is "still exploring", only investigate and answer. Edit the backlog or code only on an explicit request. Go step by step; the user prefers manual over automatic ([exploring-vs-deciding](docs/claude/exploring-vs-deciding.md)).
 - Don't put your own ideas into backlog items or summaries as if they were decided. Ask when the wording is vague ([no-invented-scope](docs/claude/no-invented-scope.md)).
 - [backlog.md](backlog.md) holds only open work, and all of it: every open or deferred numbered item goes in. Delete finished items and put reference knowledge into docs/claude ([backlog-md-sync](docs/claude/backlog-md-sync.md), [backlog-only-open](docs/claude/backlog-only-open.md)). Cleanups noticed during other work become a numbered backlog item; the user decides later ([cleanup-findings-to-backlog](docs/claude/cleanup-findings-to-backlog.md)).
@@ -84,7 +84,7 @@ Panoptikum is a podcast discovery platform (panoptikum.social): OTP app `pan`, E
 - [hackney-http2-disabled](docs/claude/hackney-http2-disabled.md): HTTP/1.1 only, because hackney 4's HTTP/2 stalls
 - [httpoison-req-migration](docs/claude/httpoison-req-migration.md): hackney CVEs fixed via HTTPoison 3; Req migration not needed
 - [insecure-tls-http-fetches](docs/claude/insecure-tls-http-fetches.md): two intentional sites that skip certificate checks
-- [dialyzer-httpoison-false-positives](docs/claude/dialyzer-httpoison-false-positives.md): six Dialyzer warnings in feed_probe.ex, leave them
+- [dialyzer-warnings](docs/claude/dialyzer-warnings.md): HTTPoison false positives gone (3.0.1); only the gettext opaque warning is left, upstream
 - [deps-update-single-package](docs/claude/deps-update-single-package.md): update one package without its deps; withdrawn advisories
 - [mix-overrides](docs/claude/mix-overrides.md): gettext/inflex/npm overrides: why, and when each can go
 - [otp28-deps](docs/claude/otp28-deps.md), [otp29-upgrade](docs/claude/otp29-upgrade.md): toolchain upgrades; keep exactly one previous version installed
