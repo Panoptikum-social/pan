@@ -173,20 +173,6 @@ defmodule Pan.Updater.Podcast do
   defp build_notification(podcast, {:ok, _}),
     do: %{content: "Podcast #{podcast.id}: #{podcast.title}"}
 
-  defp build_notification(
-         podcast,
-         {:error, %HTTPoison.Error{reason: {:tls_alert, {error, message}}}}
-       ) do
-    %{content: "TLS Error: #{error} / #{message} | Podcast #{podcast.id}: #{podcast.title}"}
-  end
-
-  defp build_notification(
-         podcast,
-         {:error, %HTTPoison.Error{reason: :enetunreach, id: nil}}
-       ) do
-    %{content: "Network Error: not reached | Podcast #{podcast.id}: #{podcast.title}"}
-  end
-
   defp build_notification(podcast, {:error, message}) do
     %{content: "Error: #{message} | Podcast #{podcast.id}: #{podcast.title}"}
   end
