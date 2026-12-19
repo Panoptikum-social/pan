@@ -258,8 +258,7 @@ defmodule Pan.FeedProbe do
     end
   end
 
-  defp close(id) when is_pid(id), do: :hackney.close(id)
-  defp close(_id), do: :ok
+  defp close(id), do: :hackney.close(id)
 
   defp audio_facts(path, bytes) do
     args = [
