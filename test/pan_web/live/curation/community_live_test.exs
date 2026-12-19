@@ -153,6 +153,61 @@ defmodule PanWeb.Live.Curation.CommunityLiveTest do
            )
   end
 
+  defp row_ids(html) do
+    html
+    |> LazyHTML.from_fragment()
+    |> LazyHTML.query("tbody tr td:first-child")
+    |> Enum.map(&(&1 |> LazyHTML.text() |> String.to_integer()))
+  end
+
+  test "sorts by id (default), title and curated by me; a second click reverses", %{
+    conn: conn,
+    moderator: moderator,
+    category: category,
+    community: community,
+    podcast: first
+  } do
+    # ids ascend first < second < third, titles: third (A…) < first (C…) < second (Z…)
+    second = Repo.insert!(%Podcast{title: "Z #{first.title}", description: "d"})
+    third = Repo.insert!(%Podcast{title: "A #{first.title}", description: "d"})
+
+    for podcast <- [second, third],
+        do: Repo.insert!(%CategoryPodcast{category_id: category.id, podcast_id: podcast.id})
+
+    Repo.insert!(%Curation{
+      user_id: moderator.id,
+      podcast_id: second.id,
+      community_id: community.id,
+      grade: :recommended
+    })
+
+    path = "/curator/communities/#{community.slug}"
+    {:ok, view, html} = live(conn, path)
+    assert row_ids(html) == [first.id, second.id, third.id]
+    assert view |> element("th[aria-sort='ascending']") |> render() =~ "ID"
+
+    assert view |> element("th a", "ID") |> render_click() |> row_ids() ==
+             [third.id, second.id, first.id]
+
+    assert_patch(view, path <> "?sort=id&dir=desc")
+    assert has_element?(view, "th[aria-sort='descending']", "▼")
+
+    assert view |> element("th a", "Podcast") |> render_click() |> row_ids() ==
+             [third.id, first.id, second.id]
+
+    assert view |> element("th a", "Podcast") |> render_click() |> row_ids() ==
+             [second.id, first.id, third.id]
+
+    assert view |> element("th a", "Curated by me") |> render_click() |> row_ids() ==
+             [first.id, third.id, second.id]
+
+    {:ok, _view, html} = live(conn, path <> "?sort=mine&dir=desc")
+    assert row_ids(html) == [second.id, first.id, third.id]
+
+    {:ok, _view, html} = live(conn, path <> "?sort=bogus&dir=sideways")
+    assert row_ids(html) == [first.id, second.id, third.id]
+  end
+
   test "renders in German for a user with locale de", %{
     conn: conn,
     moderator: moderator,

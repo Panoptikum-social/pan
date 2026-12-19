@@ -110,14 +110,13 @@ defmodule PanWeb.Curation do
   has curated them. `filter` is `:open`, `:done` or `:all`, `search` a text
   the title has to contain.
   """
-  def overview(%Community{} = community, user_id, filter, search) do
+  def overview(%Community{} = community, user_id, filter, search, sort) do
     from(cp in CategoryPodcast,
       join: p in assoc(cp, :podcast),
       left_join: c in Curation,
       on: c.podcast_id == cp.podcast_id and c.community_id == ^community.id,
       where: cp.category_id == ^community.category_id,
       group_by: [p.id, p.title, cp.open_for_curation],
-      order_by: p.title,
       select: %{
         id: p.id,
         title: p.title,
@@ -128,8 +127,25 @@ defmodule PanWeb.Curation do
     )
     |> filter_open(filter)
     |> search_title(String.trim(search))
+    |> sort_overview(sort, user_id)
     |> Repo.all()
     |> Enum.map(&%{&1 | grades: Enum.frequencies(&1.grades)})
+  end
+
+  # the podcast id breaks ties, so equal titles and the "curated by me" groups have a stable order
+  defp sort_overview(query, {:id, dir}, _user_id),
+    do: from([_cp, p] in query, order_by: [{^dir, p.id}])
+
+  defp sort_overview(query, {:title, dir}, _user_id),
+    do: from([_cp, p] in query, order_by: [{^dir, p.title}, {^dir, p.id}])
+
+  defp sort_overview(query, {:mine, dir}, user_id) do
+    from([_cp, p, c] in query,
+      order_by: [
+        {^dir, fragment("coalesce(bool_or(? = ?), false)", c.user_id, ^user_id)},
+        asc: p.id
+      ]
+    )
   end
 
   defp filter_open(query, :open), do: from([cp] in query, where: cp.open_for_curation)

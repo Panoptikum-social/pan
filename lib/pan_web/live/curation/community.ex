@@ -11,9 +11,7 @@ defmodule PanWeb.Live.Curation.Community do
 
     if permissions.read do
       {:ok,
-       socket
-       |> assign(community: community, permissions: permissions, filter: :open, search: "")
-       |> fetch()}
+       assign(socket, community: community, permissions: permissions, filter: :open, search: "")}
     else
       {:ok,
        socket
@@ -28,10 +26,23 @@ defmodule PanWeb.Live.Curation.Community do
         assigns.community,
         assigns.current_user_id,
         assigns.filter,
-        assigns.search
+        assigns.search,
+        assigns.sort
       )
 
     assign(socket, podcasts: podcasts)
+  end
+
+  @sort_fields %{"id" => :id, "title" => :title, "mine" => :mine}
+
+  # The sort order lives in the URL (?sort=title&dir=desc), so it survives a reload;
+  # unknown values fall back to the default: id, oldest first.
+  def handle_params(params, _uri, socket) do
+    sort =
+      {Map.get(@sort_fields, params["sort"], :id),
+       if(params["dir"] == "desc", do: :desc, else: :asc)}
+
+    {:noreply, socket |> assign(sort: sort) |> fetch()}
   end
 
   # Only moderators and admins get to see podcasts that are done.
@@ -103,10 +114,16 @@ defmodule PanWeb.Live.Curation.Community do
       <table class="table table-sm">
         <thead>
           <tr>
-            <th>{dgettext("curation", "ID")}</th>
-            <th>{dgettext("curation", "Podcast")}</th>
+            <.sort_header field={:id} sort={@sort} community={@community}>
+              {dgettext("curation", "ID")}
+            </.sort_header>
+            <.sort_header field={:title} sort={@sort} community={@community}>
+              {dgettext("curation", "Podcast")}
+            </.sort_header>
             <th>{dgettext("curation", "Grades")}</th>
-            <th>{dgettext("curation", "Curated by me")}</th>
+            <.sort_header field={:mine} sort={@sort} community={@community}>
+              {dgettext("curation", "Curated by me")}
+            </.sort_header>
             <th :if={@permissions.manage}>{dgettext("curation", "Open for curation")}</th>
           </tr>
         </thead>
@@ -173,6 +190,40 @@ defmodule PanWeb.Live.Curation.Community do
 
       <p :if={@podcasts == []} class="my-4">{dgettext("curation", "No podcasts.")}</p>
     </div>
+    """
+  end
+
+  attr :field, :atom, required: true
+  attr :sort, :any, required: true
+  attr :community, :any, required: true
+  slot :inner_block, required: true
+
+  # A click on the current sort column reverses it, any other column starts ascending.
+  defp sort_header(%{sort: {sort_field, dir}} = assigns) do
+    active = sort_field == assigns.field
+
+    assigns =
+      assign(assigns,
+        active: active,
+        dir: dir,
+        next_dir: if(active and dir == :asc, do: "desc", else: "asc")
+      )
+
+    ~H"""
+    <th aria-sort={@active && if(@dir == :asc, do: "ascending", else: "descending")}>
+      <.link
+        patch={
+          Routes.curation_frontend_path(PanWeb.Endpoint, :community, @community,
+            sort: @field,
+            dir: @next_dir
+          )
+        }
+        class="whitespace-nowrap hover:text-primary"
+      >
+        {render_slot(@inner_block)}
+        <span :if={@active} aria-hidden="true">{if @dir == :asc, do: "▲", else: "▼"}</span>
+      </.link>
+    </th>
     """
   end
 end
