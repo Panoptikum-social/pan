@@ -10,7 +10,7 @@ Claude's per-machine memory) so they survive across computers. Last synced
 
 ### Miscellaneous open items
 
-- **The sign-up bot filter from akrasia** (from akrasia #31, 2026-12-04):
+- **#754 The sign-up bot filter from akrasia** (from akrasia #31, 2026-12-04):
   replace pan's "42" question on the sign-up form with akrasia's bot filter.
   The user decided this for pan: "later the same for pan". The model to copy is
   the sibling repo `../akrasia`, `lib/akrasia_web/live/user_live/registration.ex`,
@@ -31,16 +31,6 @@ Claude's per-machine memory) so they survive across computers. Last synced
   Pan's sign-up form and flow differ from akrasia's (akrasia uses magic links,
   phx.gen.auth 1.8). Look at pan's form first and ask the user how to fit the
   filter in.
-
-- **The privacy page cites TKG 2003** (from akrasia #91, 2026-12-04): the
-  Austrian TKG 2003 was replaced by TKG 2021. Pan's privacy page lives in the
-  static site repo `/daten/DATA/rust/sites/blog.panoptikum.social`, not in the
-  pan app: `pages/privacy.md` ("DSGVO, TKG2003") and `pages/privacy.de.md`
-  ("DSGVO, TKG 2003"). Use the wording from informatom.com
-  (`/daten/DATA/rust/sites/informatom.com/pages/datenschutz.md`), which the user
-  takes as the model: "DSGVO, DSG, TKG 2021". For things stored only at the
-  user's request, informatom.com and akrasia add "(§ 165 Abs. 3 TKG 2021)".
-  Change both languages.
 
 - **#708 `mix credo --strict` findings.** 2 refactoring opportunities, 153
   code readability issues, 51 software design suggestions (2026-11-20);

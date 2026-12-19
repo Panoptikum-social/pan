@@ -64,3 +64,7 @@ On 2026-10-01 the user asked "number the list, so it's easier to reference". Aft
 **2026-12-17 (category strays):** #747 Sports › NFL → Sports › Football, #748 Legal → Government; both merged by the user on prod. New items continue at #749.
 
 **2026-12-19 (curation list sorting):** #749 sortable curator overview, a moderators' request (done). #750 sortable columns: ID, Podcast title, Curated by me (Grades not). #751 default ID oldest first, a second click reverses, ▲/▼ shows the current order. #752 for moderators and curators. #753 built right away. Details in curator-feature.md. New items continue at #754.
+
+**2026-12-19 (backlog numbers):** two backlog items another agent added without numbers got them: #754 sign-up bot filter from akrasia, #755 privacy page cites TKG 2003. New items continue at #756.
+
+**2026-12-19 (#755 privacy page):** done in the qed site: "DSGVO, DSG, TKG 2021" in EN and DE. § 165 Abs. 3 reference: #756 `_pan_remember_me` (done), #757 `locale` (done), #758 Podlove cookie (dropped: the check showed localStorage written on page load, not at the user's request). #759 the Podlove "cookie" is really localStorage. Podlove paragraph: #760 correct the text, no § reference (chosen, done), #761 make the player store only after play (not chosen), #762 leave it (not chosen). Details in jekyll-docs-repo.md. New items continue at #763.
