@@ -11,8 +11,12 @@ Claude's per-machine memory) so they survive across computers. Last synced
 ### Miscellaneous open items
 
 - **#754 The sign-up bot filter from akrasia** (from akrasia #31, 2026-12-04):
-  replace pan's "42" question on the sign-up form with akrasia's bot filter.
-  The user decided this for pan: "later the same for pan". The model to copy is
+  add akrasia's bot filter to pan's sign-up form. The user decided this for
+  pan: "later the same for pan". Decided 2026-12-19: pan's "42" question stays
+  (#764), the honeypot and the minimum fill-in time come on top, in the
+  sign-up form (`lib/pan_web/live/user/new.ex`) only; the API sign-up stays
+  unchanged (#765); no rate limit in the app, nginx does rate limiting (#766).
+  The model to copy is
   the sibling repo `../akrasia`, `lib/akrasia_web/live/user_live/registration.ex`,
   with tests in `test/akrasia_web/live/user_live/registration_test.exs`. It works
   like this:
@@ -26,11 +30,23 @@ Claude's per-machine memory) so they survive across computers. Last synced
   - A suspected bot gets exactly the same answer as a person: the same flash,
     the same redirect. It gets no account and no mail, so it learns nothing.
   - In akrasia the check runs before a per-IP rate limit on sign-up mails
-    (`Akrasia.RateLimit`, Hammer, #33). Whether pan wants that limit too is a
-    separate question.
+    (`Akrasia.RateLimit`, Hammer, #33); pan doesn't take that over (#766).
   Pan's sign-up form and flow differ from akrasia's (akrasia uses magic links,
-  phx.gen.auth 1.8). Look at pan's form first and ask the user how to fit the
-  filter in.
+  phx.gen.auth 1.8). Before building: state the files and the change, wait
+  for the user's "go".
+
+- **#768 Check the API documentation against the code** (2026-12-19): the
+  docs were checked for correctness before, but the API documentation
+  (`pages/api.md` in the qed site `/daten/DATA/rust/sites/blog.panoptikum.social`)
+  needs a check of its own. A bigger topic. Finding that triggered it:
+  - **#767** `POST /jsonapi/users` requires `bot_check` with the string `"42"`,
+    and the docs don't mention it. The API controller
+    (`lib/pan_web/api/controllers/user_controller.ex`, `create/3`) uses the
+    shared `User.registration_changeset/2`; the "42" question went into that
+    changeset on 2019-05-21 (`dcd3d5b8` "too many spam bot accounts
+    created..."), so API sign-ups without it have failed with 422 since then.
+    A JSON integer `42` fails too (the check compares with the string `"42"`).
+    `bot_check` stays in the API; it goes into the documentation.
 
 - **#708 `mix credo --strict` findings.** 2 refactoring opportunities, 153
   code readability issues, 51 software design suggestions (2026-11-20);
