@@ -12,7 +12,7 @@
     "lib0": "^0.2.119",
     "phoenix": "file:../deps/phoenix",
     "tailwindcss": "^4.1.18",
-    "topbar": "^1.0.1",
+    "topbar": "^3.0.1",
     "y-codemirror.next": "^0.3.6",
     "y-phoenix-channel": "^0.3.0",
     "yjs": "^13.6.33"

@@ -78,11 +78,11 @@ defmodule Pan.MixProject do
       # telemetry poller
       {:telemetry_poller, "~> 1.3.0"},
       # i18n library
-      {:gettext, "~> 1.0.2"},
+      {:gettext, "~> 1.1.0"},
       # web server
       {:bandit, "~> 1.0"},
-      # algorithm used for comeonin
-      {:bcrypt_elixir, "~> 3.0"},
+      # password hashing
+      {:bcrypt_elixir, "~> 4.0"},
       # time conversion
       {:timex, "~> 4.0"},
       # http client
@@ -113,7 +113,7 @@ defmodule Pan.MixProject do
       # Imagemagick wrapper
       {:mogrify, "~> 0.7"},
       # QR Code generation
-      {:eqrcode, "~> 0.2.1"},
+      {:eqrcode, "~> 0.3.0"},
       # Creating a pidfile
       {:pid_file, "~> 0.2"},
       # Yjs CRDT for collaboratively edited community pads (NIF, precompiled)
