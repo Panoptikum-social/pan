@@ -8,7 +8,7 @@ defmodule PanWeb.Live.Episode.ClaimButton do
   end
 
   def update(assigns, socket) do
-    not_claimed_yet = Gig.find_self_proclaimed(assigns.persona.id, assigns.episode_id) |> is_nil
+    not_claimed_yet = not Gig.exists?(assigns.persona.id, assigns.episode_id)
 
     socket =
       assign(socket, assigns)

@@ -203,6 +203,21 @@ defmodule PanWeb.Api.PersonaControllerTest do
     end
   end
 
+  test "toggleGig takes back all roles at once (#807)", %{conn: conn} = context do
+    for role <- ~w(host editor), do: insert_gig(context, role)
+    assert Gig.exists?(context.persona.id, context.episode.id)
+
+    params = %{"episode_id" => "#{context.episode.id}", "persona_id" => "#{context.persona.id}"}
+
+    response =
+      conn
+      |> post_with_spec("/jsonapi/pan/gigs/toggle", params)
+      |> assert_response(200, "toggleGig")
+
+    assert %{"created" => false, "deleted" => true} = response["data"]["attributes"]
+    refute Gig.exists?(context.persona.id, context.episode.id)
+  end
+
   test "toggleDelegation and getDelegation", %{conn: conn} = context do
     params = %{
       "persona_id" => "#{context.persona.id}",

@@ -41,8 +41,9 @@ defmodule PanWeb.Api.GigController do
     operation_id: "toggleGig",
     summary: "Proclaim a gig or take it back",
     description:
-      "Adds the persona to the contributors of the episode. If it already is one, the gig is " <>
-        "deleted. `created` and `deleted` say what happened. Only possible for your own personas.",
+      "Adds the persona to the contributors of the episode. If it already is one, all of " <>
+        "its gigs in the episode are deleted, the response has one of them. `created` and " <>
+        "`deleted` say what happened. Only possible for your own personas.",
     security: Schemas.token(),
     request_body:
       Schemas.body("Episode and persona", %{

@@ -36,13 +36,6 @@ Claude's per-machine memory) so they survive across computers. Last synced
     page's introduction and in `ApiSpec` go, a test makes sure that every API
     route is described.
 
-- **#807 Toggling a gig when there are several** (2026-12-30):
-  `POST /jsonapi/pan/gigs/toggle` and the claim button of an episode can't
-  handle a persona with several gigs in the episode (`Repo.get_by` in
-  `Gig.proclaim/3` raises): 306 such cases among claimed personas on dev.
-  Found by reading the code. They are always two roles of one persona, all
-  from feeds, none self-proclaimed. To decide: which gigs a click takes back.
-
 - **#791 Bigger dependency jumps** (2026-12-30), deferred; read the
   changelogs first: ecto/ecto_sql 3.15, bcrypt_elixir 4.0, y_ex 0.16,
   gettext 1.1, eqrcode 0.3, test_server 1.0, topbar 3.0.
