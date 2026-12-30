@@ -10,9 +10,9 @@ Claude's per-machine memory) so they survive across computers. Last synced
 
 ### Miscellaneous open items
 
-- **#791 Bigger dependency jumps** (2026-12-30), deferred; read the
-  changelogs first: ecto/ecto_sql 3.15, bcrypt_elixir 4.0, y_ex 0.16,
-  gettext 1.1, eqrcode 0.3, test_server 1.0, topbar 3.0.
+- **#821 Compile warning in a test** (2026-12-30): `insert_user/1` in
+  `test/pan_web/controllers/podcast_claim_flow_test.exs:10` has a default
+  value that is never used.
 
 - **#708 `mix credo --strict` findings.** 2 refactoring opportunities, 153
   code readability issues, 51 software design suggestions (2026-11-20);
