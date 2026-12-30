@@ -3,8 +3,8 @@ defmodule PanWeb.Admin.RecordCard do
 
   import PanWeb.Admin.ColumnsFilter
   alias PanWeb.Admin.DataBlock
-  alias PanWeb.Admin.RelationsBlock
   alias PanWeb.Admin.Naming
+  alias PanWeb.Admin.RelationsBlock
   alias PanWeb.Endpoint
   alias PanWeb.Router.Helpers, as: Routes
 

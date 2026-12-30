@@ -1,6 +1,6 @@
 defmodule PanWeb.Admin.Naming do
-  alias PanWeb.Router.Helpers, as: Routes
   alias PanWeb.Endpoint
+  alias PanWeb.Router.Helpers, as: Routes
 
   def model_from_resource(resource) do
     module_string =

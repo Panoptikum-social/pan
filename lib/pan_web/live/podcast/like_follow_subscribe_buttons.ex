@@ -1,12 +1,12 @@
 defmodule PanWeb.Live.Podcast.ListFollowSubscribeButtons do
   use PanWeb, :live_component
-  alias PanWeb.Live.Podcast.SubscribeButton
   alias PanWeb.{Endpoint, Podcast}
+  alias PanWeb.Live.Podcast.SubscribeButton
   import PanWeb.Router.Helpers
   import Pan.Parser.MyDateTime, only: [now: 0, time_shift: 2, time_diff: 3, in_the_past?: 1]
   alias PanWeb.Component.FollowButton
-  alias PanWeb.Component.LikeButton
   alias PanWeb.Component.Icon
+  alias PanWeb.Component.LikeButton
 
   def handle_event("trigger-update", _, %{assigns: %{podcast: podcast}} = socket) do
     Task.start(fn ->

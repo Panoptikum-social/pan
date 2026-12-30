@@ -1,7 +1,7 @@
 defmodule PanWeb.PersonaController do
   use PanWeb, :controller
-  alias PanWeb.{Delegation, Follow, Like, Persona, PageFrontendView}
   alias Pan.Search
+  alias PanWeb.{Delegation, Follow, Like, PageFrontendView, Persona}
 
   def merge_candidates(conn, _params) do
     non_unique_names =

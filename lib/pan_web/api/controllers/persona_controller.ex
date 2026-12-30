@@ -2,8 +2,8 @@ defmodule PanWeb.Api.PersonaController do
   use PanWeb, :controller
 
   alias PanWeb.{
-    Api.Helpers,
     Api.ErrorView,
+    Api.Helpers,
     Api.Schemas,
     Delegation,
     Engagement,

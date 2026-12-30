@@ -1,8 +1,8 @@
 defmodule PanWeb.Component.UserButton do
   use PanWeb, :html
   alias PanWeb.Component.EntityLink
-  alias PanWeb.Router.Helpers, as: Routes
   alias PanWeb.Endpoint
+  alias PanWeb.Router.Helpers, as: Routes
 
   attr :id, :integer, default: nil
   attr :name, :string, default: nil

@@ -1,8 +1,8 @@
 defmodule PanWeb.Live.Admin.User.Retention do
   use PanWeb, :admin_live_view
-  alias PanWeb.{User, Endpoint}
   alias PanWeb.Admin.SortLink
   alias PanWeb.Component.LinkButton
+  alias PanWeb.{Endpoint, User}
   import PanWeb.Router.Helpers
 
   @per_page 50

@@ -1,7 +1,7 @@
 defmodule PanWeb.Admin.AssociationLink do
   use PanWeb, :html
-  alias PanWeb.Router.Helpers, as: Routes
   alias PanWeb.Endpoint
+  alias PanWeb.Router.Helpers, as: Routes
 
   def present(assigns) do
     link_title =

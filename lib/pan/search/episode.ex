@@ -1,8 +1,8 @@
 defmodule Pan.Search.Episode do
   import Ecto.Query, only: [from: 2]
   alias Pan.Repo
-  alias PanWeb.Episode
   alias Pan.Search.Manticore
+  alias PanWeb.Episode
   require Logger
 
   def migrate do

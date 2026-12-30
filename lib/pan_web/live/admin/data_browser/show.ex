@@ -1,9 +1,9 @@
 defmodule PanWeb.Live.Admin.Databrowser.Show do
   use PanWeb, :admin_live_view
-  alias PanWeb.Admin.Naming
-  alias PanWeb.Admin.ActionButtons
-  alias PanWeb.Admin.RecordCard
   alias Pan.Repo
+  alias PanWeb.Admin.ActionButtons
+  alias PanWeb.Admin.Naming
+  alias PanWeb.Admin.RecordCard
 
   def mount(%{"resource" => resource, "id" => id}, _session, socket) do
     model = Naming.model_from_resource(resource)

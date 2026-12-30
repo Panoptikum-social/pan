@@ -1,7 +1,7 @@
 defmodule PanWeb.Admin.DataBlock do
   use PanWeb, :html
-  alias PanWeb.Admin.ShowPresenter
   alias PanWeb.Admin.Naming
+  alias PanWeb.Admin.ShowPresenter
   require Integer
 
   attr :record, :map, required: true

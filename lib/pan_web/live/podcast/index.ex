@@ -1,12 +1,12 @@
 defmodule PanWeb.Live.Podcast.Index do
   use PanWeb, :live_view
   import PanWeb.Router.Helpers
-  alias PanWeb.{Category, Podcast, Endpoint}
-  alias PanWeb.Component.Panel
-  alias PanWeb.Component.Pill
-  alias PanWeb.Component.Icon
-  alias PanWeb.Component.PersonaButton
+  alias PanWeb.{Category, Endpoint, Podcast}
   alias PanWeb.Component.CategoryLink
+  alias PanWeb.Component.Icon
+  alias PanWeb.Component.Panel
+  alias PanWeb.Component.PersonaButton
+  alias PanWeb.Component.Pill
 
   def mount(_params, _session, socket) do
     podcasts = Podcast.latest_for_index(1, 15)

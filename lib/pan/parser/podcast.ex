@@ -1,6 +1,6 @@
 defmodule Pan.Parser.Podcast do
-  alias Pan.Repo
   alias Pan.Parser.{Feed, Language, Persistor, RssFeed}
+  alias Pan.Repo
   alias Pan.Updater.Succession
   alias PanWeb.Podcast
   require Logger

@@ -13,13 +13,13 @@ defmodule PanWeb.User do
     Language,
     Like,
     Manifestation,
+    Moderation,
     Opml,
     Persona,
     Podcast,
     Recommendation,
-    User,
     Subscription,
-    Moderation
+    User
   }
 
   @minimum_password_length 10

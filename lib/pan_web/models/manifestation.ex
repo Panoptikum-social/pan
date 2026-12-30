@@ -1,7 +1,7 @@
 defmodule PanWeb.Manifestation do
   use PanWeb, :model
-  alias PanWeb.Manifestation
   alias Pan.Repo
+  alias PanWeb.Manifestation
 
   schema "manifestations" do
     belongs_to(:persona, PanWeb.Persona)

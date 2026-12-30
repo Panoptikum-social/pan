@@ -1,7 +1,7 @@
 defmodule PanWeb.Category do
   use PanWeb, :model
   alias Pan.{Repo, Search}
-  alias PanWeb.{Follow, Like, Category, CategoryMapping, Community}
+  alias PanWeb.{Category, CategoryMapping, Community, Follow, Like}
 
   schema "categories" do
     field(:title, :string)

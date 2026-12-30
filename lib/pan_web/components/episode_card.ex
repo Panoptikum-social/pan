@@ -1,8 +1,8 @@
 defmodule PanWeb.Component.EpisodeCard do
   use PanWeb, :html
   alias PanWeb.Component.EpisodeButton
-  alias PanWeb.Component.PersonaButton
   alias PanWeb.Component.Icon
+  alias PanWeb.Component.PersonaButton
 
   attr :for, :map, required: true
 

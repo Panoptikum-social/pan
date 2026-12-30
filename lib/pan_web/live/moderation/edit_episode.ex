@@ -2,9 +2,9 @@ defmodule PanWeb.Live.Moderation.EditEpisode do
   use PanWeb, :moderation_live_view
   on_mount PanWeb.Live.AssignUserAndAdmin
 
-  alias PanWeb.{Moderation, Podcast, Episode}
   alias PanWeb.Admin.ModerationLabels
   alias PanWeb.Component.Moderation.RecordForm
+  alias PanWeb.{Episode, Moderation, Podcast}
   alias PanWeb.Router.Helpers, as: Routes
 
   def mount(%{"id" => slug, "episode_id" => episode_id}, session, socket) do

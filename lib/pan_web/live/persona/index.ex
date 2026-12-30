@@ -1,7 +1,7 @@
 defmodule PanWeb.Live.Persona.Index do
   use PanWeb, :live_view
-  alias PanWeb.Persona
   alias PanWeb.Admin.IndexGrid
+  alias PanWeb.Persona
 
   def mount(_params, _session, socket) do
     {:ok, assign(socket, page_title: dgettext("frontend", "Personas"))}

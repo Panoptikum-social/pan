@@ -10,7 +10,5 @@ Claude's per-machine memory) so they survive across computers. Last synced
 
 ### Miscellaneous open items
 
-- **#708 `mix credo --strict` findings.** 201 left (2026-12-30), #708a
-  and #708b are done:
-  - **#708c** `AliasOrder` (114 in 87 files)
-  - **#708d** `AliasUsage` (87 in 28 files)
+- **#708 `mix credo --strict` findings.** Only #708d is left (2026-12-30):
+  `AliasUsage`, 87 in 28 files.

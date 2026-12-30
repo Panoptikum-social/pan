@@ -1,9 +1,9 @@
 defmodule PanWeb.Live.Episode.Index do
   use PanWeb, :live_view
-  alias PanWeb.Episode
+  alias PanWeb.Component.EpisodeCard
   alias PanWeb.Component.Panel
   alias PanWeb.Component.PodcastButton
-  alias PanWeb.Component.EpisodeCard
+  alias PanWeb.Episode
 
   def mount(_params, _session, socket) do
     episodes = Episode.latest(1, 15)

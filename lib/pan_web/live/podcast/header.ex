@@ -1,11 +1,11 @@
 defmodule PanWeb.Live.Podcast.Header do
   use PanWeb, :html
-  alias PanWeb.Endpoint
-  alias PanWeb.Component.Pill
-  alias PanWeb.Component.QRCode
-  alias PanWeb.Component.PersonaButton
   alias PanWeb.Component.CategoryLink
   alias PanWeb.Component.Icon
+  alias PanWeb.Component.PersonaButton
+  alias PanWeb.Component.Pill
+  alias PanWeb.Component.QRCode
+  alias PanWeb.Endpoint
   import PanWeb.Router.Helpers
   alias PanWeb.Live.Podcast.{ListFollowSubscribeButtons, PodloveSubscribeButton}
 

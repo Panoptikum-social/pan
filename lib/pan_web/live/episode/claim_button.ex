@@ -1,7 +1,7 @@
 defmodule PanWeb.Live.Episode.ClaimButton do
   use PanWeb, :live_component
   alias PanWeb.Component.EventButton
-  alias PanWeb.{Gig, Episode}
+  alias PanWeb.{Episode, Gig}
 
   def mount(socket) do
     {:ok, assign(socket, not_claimed_yet: false)}

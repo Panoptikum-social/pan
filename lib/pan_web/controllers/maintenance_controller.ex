@@ -12,18 +12,18 @@ defmodule PanWeb.MaintenanceController do
     FeedBacklog,
     Follow,
     Gig,
+    Journal,
     Language,
     Like,
     Manifestation,
     Opml,
+    PageFrontendView,
     Persona,
     Podcast,
     PodcastDuplicates,
     Recommendation,
     Subscription,
-    User,
-    PageFrontendView,
-    Journal
+    User
   }
 
   def vienna_beamers(conn, _params) do

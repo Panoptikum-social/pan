@@ -1,7 +1,7 @@
 defmodule PanWeb.Chapter do
   use PanWeb, :model
   alias Pan.Repo
-  alias PanWeb.{Like, Chapter}
+  alias PanWeb.{Chapter, Like}
 
   schema "chapters" do
     field(:start, :string)

@@ -1,9 +1,9 @@
 defmodule PanWeb.Live.Recommendation.Random do
   use PanWeb, :live_view
+  alias PanWeb.{Category, Podcast}
+  alias PanWeb.Component.CategoryLink
   alias PanWeb.Component.EpisodeButton
   alias PanWeb.Component.PodcastButton
-  alias PanWeb.Component.CategoryLink
-  alias PanWeb.{Podcast, Category}
 
   def mount(_params, _session, socket) do
     if connected?(socket) do

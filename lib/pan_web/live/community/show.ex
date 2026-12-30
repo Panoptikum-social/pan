@@ -4,11 +4,11 @@ defmodule PanWeb.Live.Community.Show do
 
   alias PanWeb.Community
 
-  alias PanWeb.Component.Panel
   alias PanWeb.Component.FollowButton
+  alias PanWeb.Component.LinkButton
+  alias PanWeb.Component.Panel
   alias PanWeb.Component.PersonaButton
   alias PanWeb.Component.UserButton
-  alias PanWeb.Component.LinkButton
   alias PanWeb.Pad
 
   def mount(%{"id" => slug}, session, socket) do

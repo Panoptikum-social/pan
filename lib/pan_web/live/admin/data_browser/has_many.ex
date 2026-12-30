@@ -1,7 +1,7 @@
 defmodule PanWeb.Live.Admin.Databrowser.HasMany do
   use PanWeb, :admin_live_view
-  alias PanWeb.Admin.Naming
   alias PanWeb.Admin.IndexGrid
+  alias PanWeb.Admin.Naming
 
   def mount(
         %{

@@ -2,17 +2,17 @@ defmodule PanWeb.Admin.ActionButtons do
   use PanWeb, :html
 
   alias PanWeb.{
-    Endpoint,
-    Podcast,
-    User,
-    Feed,
-    Image,
-    Episode,
-    Persona,
     Category,
+    Endpoint,
+    Episode,
+    Feed,
+    FeedBacklog,
+    Image,
     Invoice,
     Opml,
-    FeedBacklog
+    Persona,
+    Podcast,
+    User
   }
 
   alias PanWeb.Component.LinkButton

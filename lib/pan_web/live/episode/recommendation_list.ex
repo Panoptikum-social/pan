@@ -1,8 +1,8 @@
 defmodule PanWeb.Live.Episode.RecommendationList do
   use PanWeb, :live_component
-  alias PanWeb.Live.Episode.RecommendForm
   alias PanWeb.Component.UserButton
   alias PanWeb.{Endpoint, Recommendation}
+  alias PanWeb.Live.Episode.RecommendForm
   import PanWeb.Router.Helpers
   import PanWeb.ViewHelpers, only: [truncate_string: 2]
 

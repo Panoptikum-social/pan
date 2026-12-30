@@ -1,7 +1,7 @@
 defmodule PanWeb.EpisodeController do
   use PanWeb, :controller
-  alias PanWeb.{PageFrontendView, Episode}
   alias Pan.Search
+  alias PanWeb.{Episode, PageFrontendView}
   require Logger
 
   plug(:scrub_params, "episode" when action in [:create, :update])

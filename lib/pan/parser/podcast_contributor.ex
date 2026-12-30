@@ -1,7 +1,7 @@
 defmodule Pan.Parser.PodcastContributor do
   import Ecto.Query
-  alias Pan.Repo
   alias Pan.Parser.Persona
+  alias Pan.Repo
   alias PanWeb.Engagement
 
   def get_or_insert(podcast_contributor_map, role, podcast_id) do

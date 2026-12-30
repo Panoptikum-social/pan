@@ -2,13 +2,13 @@ defmodule PanWeb.Live.Persona.Show do
   use PanWeb, :live_view
   import PanWeb.Router.Helpers
   on_mount PanWeb.Live.AssignUserAndAdmin
-  alias PanWeb.{Endpoint, Persona, Delegation, Gig, Image, Engagement, User}
-  alias PanWeb.Component.Panel
-  alias PanWeb.Component.Pill
+  alias PanWeb.Component.EpisodeButton
   alias PanWeb.Component.FollowButton
   alias PanWeb.Component.LikeButton
-  alias PanWeb.Component.EpisodeButton
+  alias PanWeb.Component.Panel
+  alias PanWeb.Component.Pill
   alias PanWeb.Component.PodcastButton
+  alias PanWeb.{Delegation, Endpoint, Engagement, Gig, Image, Persona, User}
 
   def mount(%{"pid" => pid}, _session, socket) do
     current_user =

@@ -1,8 +1,8 @@
 defmodule PanWeb.Admin.DataTable do
   use PanWeb, :html
 
-  alias PanWeb.Admin.SortLink
   alias PanWeb.Admin.GridPresenterWithDetails
+  alias PanWeb.Admin.SortLink
   require Integer
 
   # PanWeb.Journal's :after column (the "new value" side of a before/after

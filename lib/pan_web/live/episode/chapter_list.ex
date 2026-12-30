@@ -1,7 +1,7 @@
 defmodule PanWeb.Live.Episode.ChapterList do
   use PanWeb, :html
   alias PanWeb.Component.LikeButton
-  alias PanWeb.Live.Chapter.{RecommendForm, RecommendationList}
+  alias PanWeb.Live.Chapter.{RecommendationList, RecommendForm}
 
   attr :current_user_id, :integer, required: true
   attr :changeset, :map, required: true

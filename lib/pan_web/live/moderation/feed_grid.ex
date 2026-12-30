@@ -1,9 +1,9 @@
 defmodule PanWeb.Live.Moderation.FeedGrid do
   use PanWeb, :moderation_live_view
   on_mount PanWeb.Live.AssignUserAndAdmin
-  alias PanWeb.{Moderation, Podcast, Feed}
-  alias PanWeb.Admin.ModerationLabels
   alias PanWeb.Admin.ModerationGrid
+  alias PanWeb.Admin.ModerationLabels
+  alias PanWeb.{Feed, Moderation, Podcast}
   alias PanWeb.Router.Helpers, as: Routes
 
   def mount(%{"id" => slug, "podcast_id" => podcast_id}, session, socket) do

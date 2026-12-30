@@ -1,10 +1,10 @@
 defmodule PanWeb.Live.Recommendation.Index do
   use PanWeb, :live_view
-  alias PanWeb.Recommendation
   alias PanWeb.Component.EpisodeButton
+  alias PanWeb.Component.Icon
   alias PanWeb.Component.PodcastButton
   alias PanWeb.Component.UserButton
-  alias PanWeb.Component.Icon
+  alias PanWeb.Recommendation
 
   def mount(_params, _session, socket) do
     recommendations = Recommendation.latest(1, 21)

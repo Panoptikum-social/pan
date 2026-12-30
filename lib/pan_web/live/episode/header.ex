@@ -1,12 +1,12 @@
 defmodule PanWeb.Live.Episode.Header do
   use PanWeb, :live_component
-  alias PanWeb.{User, Episode}
-  alias PanWeb.Component.Pill
-  alias PanWeb.Component.LikeButton
   alias PanWeb.Component.EpisodeButton
-  alias PanWeb.Component.PersonaButton
-  alias PanWeb.Component.PodcastButton
   alias PanWeb.Component.Icon
+  alias PanWeb.Component.LikeButton
+  alias PanWeb.Component.PersonaButton
+  alias PanWeb.Component.Pill
+  alias PanWeb.Component.PodcastButton
+  alias PanWeb.{Episode, User}
   alias PanWeb.Live.Episode.ClaimButton
 
   def mount(socket) do

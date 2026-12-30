@@ -2,8 +2,8 @@ defmodule PanWeb.Component.PodcastButton do
   use PanWeb, :html
   import PanWeb.ViewHelpers, only: [truncate_string: 2]
   alias PanWeb.Component.EntityLink
-  alias PanWeb.Router.Helpers, as: Routes
   alias PanWeb.Endpoint
+  alias PanWeb.Router.Helpers, as: Routes
 
   attr :id, :integer, default: nil
   attr :title, :string, default: nil

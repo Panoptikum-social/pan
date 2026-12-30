@@ -2,7 +2,7 @@ defmodule PanWeb.Live.Admin.Category.Merge do
   use PanWeb, :admin_live_view
   alias Pan.Repo
   alias PanWeb.{Category, CategoryMapping, Endpoint}
-  alias PanWeb.Component.{Tree, Icon}
+  alias PanWeb.Component.{Icon, Tree}
 
   @empty_class "bg-warning/40"
   @best_candidate_class "bg-info/70"

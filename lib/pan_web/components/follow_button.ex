@@ -1,6 +1,6 @@
 defmodule PanWeb.Component.FollowButton do
   use PanWeb, :live_component
-  alias PanWeb.{Follow, User, Podcast, Category, Community, Persona}
+  alias PanWeb.{Category, Community, Follow, Persona, Podcast, User}
   alias PanWeb.Component.Icon
 
   def update(assigns, socket) do

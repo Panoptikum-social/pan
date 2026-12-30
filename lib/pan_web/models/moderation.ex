@@ -1,7 +1,7 @@
 defmodule PanWeb.Moderation do
   use PanWeb, :model
-  alias PanWeb.Moderation
   alias Pan.Repo
+  alias PanWeb.Moderation
 
   @primary_key false
 

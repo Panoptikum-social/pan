@@ -2,8 +2,8 @@ defmodule PanWeb.Live.Podcast.Show do
   use PanWeb, :live_view
   on_mount PanWeb.Live.AssignUserAndAdmin
 
-  alias PanWeb.{Category, Recommendation, Podcast, Episode, Image}
-  alias PanWeb.Live.Podcast.{Header, RecommendationList, EpisodeList}
+  alias PanWeb.{Category, Episode, Image, Podcast, Recommendation}
+  alias PanWeb.Live.Podcast.{EpisodeList, Header, RecommendationList}
 
   def mount(%{"id" => id}, _session, socket) do
     id = PanWeb.PathId.to_integer!(id, Podcast)

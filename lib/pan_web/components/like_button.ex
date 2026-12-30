@@ -1,6 +1,6 @@
 defmodule PanWeb.Component.LikeButton do
   use PanWeb, :live_component
-  alias PanWeb.{Like, Chapter, Episode, Podcast, Persona, Category, User}
+  alias PanWeb.{Category, Chapter, Episode, Like, Persona, Podcast, User}
   alias PanWeb.Component.Icon
 
   def update(assigns, socket) do

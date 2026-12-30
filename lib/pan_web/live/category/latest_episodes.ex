@@ -1,9 +1,9 @@
 defmodule PanWeb.Live.Category.LatestEpisodes do
   use PanWeb, :live_view
-  alias PanWeb.{Category, Podcast, Episode}
+  alias PanWeb.{Category, Episode, Podcast}
+  alias PanWeb.Component.EpisodeCard
   alias PanWeb.Component.Panel
   alias PanWeb.Component.PodcastButton
-  alias PanWeb.Component.EpisodeCard
 
   def mount(%{"id" => id}, _session, socket) do
     id = PanWeb.PathId.to_integer!(id, Category)

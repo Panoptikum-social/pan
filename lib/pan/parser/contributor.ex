@@ -1,7 +1,7 @@
 defmodule Pan.Parser.Contributor do
   import Ecto.Query
-  alias Pan.Repo
   alias Pan.Parser.Persona
+  alias Pan.Repo
   alias PanWeb.{Engagement, Gig}
 
   def persist_many(nil, _), do: nil

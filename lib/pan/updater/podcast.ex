@@ -1,6 +1,6 @@
 defmodule Pan.Updater.Podcast do
-  alias Pan.Repo
   alias Pan.Parser.{Download, Feed, Persistor}
+  alias Pan.Repo
   alias Pan.Updater.{RssFeed, Succession}
   alias PanWeb.Podcast
   import Pan.Parser.MyDateTime, only: [now: 0, time_shift: 2]

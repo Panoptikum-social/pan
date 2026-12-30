@@ -1,13 +1,13 @@
 defmodule PanWeb.Admin.RecordForm do
   use PanWeb, :live_component
 
-  alias PanWeb.Endpoint
   alias Pan.Repo
+  alias PanWeb.Endpoint
 
   import PanWeb.CoreComponents
 
-  alias PanWeb.Admin.Naming
   alias PanWeb.Admin.ColumnsFilter
+  alias PanWeb.Admin.Naming
 
   alias PanWeb.Components.Admin.{
     CheckBoxField,

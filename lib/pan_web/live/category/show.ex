@@ -2,14 +2,14 @@ defmodule PanWeb.Live.Category.Show do
   use PanWeb, :live_view
   on_mount PanWeb.Live.AssignUserAndAdmin
 
-  alias PanWeb.{Category, Podcast, Language}
+  alias PanWeb.{Category, Language, Podcast}
 
-  alias PanWeb.Component.Panel
-  alias PanWeb.Component.FollowButton
-  alias PanWeb.Component.LikeButton
   alias PanWeb.Component.CategoryLink
-  alias PanWeb.Component.PodcastButton
+  alias PanWeb.Component.FollowButton
   alias PanWeb.Component.Icon
+  alias PanWeb.Component.LikeButton
+  alias PanWeb.Component.Panel
+  alias PanWeb.Component.PodcastButton
 
   def mount(%{"id" => id}, session, socket) do
     socket = assign(socket, current_user_id: session["user_id"])

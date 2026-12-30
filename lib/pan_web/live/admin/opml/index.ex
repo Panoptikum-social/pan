@@ -1,10 +1,10 @@
 defmodule PanWeb.Live.Admin.Opml.Index do
   use PanWeb, :admin_live_view
 
-  alias PanWeb.{Opml, Endpoint}
-  alias PanWeb.Component.LinkButton
-  alias PanWeb.Admin.SortLink
   alias PanWeb.Admin.Pagination
+  alias PanWeb.Admin.SortLink
+  alias PanWeb.Component.LinkButton
+  alias PanWeb.{Endpoint, Opml}
   import PanWeb.Router.Helpers
 
   def mount(_params, _session, socket) do

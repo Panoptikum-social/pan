@@ -1,11 +1,11 @@
 defmodule PanWeb.Live.Admin.Dashboard do
   use PanWeb, :admin_live_view
-  alias PanWeb.Router.Helpers, as: Routes
-  alias PanWeb.Admin.Tools
   alias PanWeb.Admin.Explorer
   alias PanWeb.Admin.Naming
+  alias PanWeb.Admin.Tools
   alias PanWeb.Component.LinkButton
   alias PanWeb.Endpoint
+  alias PanWeb.Router.Helpers, as: Routes
   import PanWeb.Router.Helpers
 
   def mount(_params, _session, socket) do

@@ -1,7 +1,7 @@
 defmodule PanWeb.Image do
   use PanWeb, :model
-  alias PanWeb.{Image, Persona, Podcast}
   alias Pan.Repo
+  alias PanWeb.{Image, Persona, Podcast}
   require Logger
 
   schema "images" do

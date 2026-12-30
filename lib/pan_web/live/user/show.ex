@@ -1,16 +1,16 @@
 defmodule PanWeb.Live.User.Show do
   use PanWeb, :live_view
   on_mount PanWeb.Live.AssignUserAndAdmin
-  alias PanWeb.{Category, User, Like}
+  alias PanWeb.{Category, Like, User}
 
-  alias PanWeb.Component.Panel
-  alias PanWeb.Component.FollowButton
-  alias PanWeb.Component.LikeButton
-  alias PanWeb.Component.EpisodeButton
-  alias PanWeb.Component.UserButton
   alias PanWeb.Component.CategoryLink
-  alias PanWeb.Component.PodcastButton
+  alias PanWeb.Component.EpisodeButton
+  alias PanWeb.Component.FollowButton
   alias PanWeb.Component.Icon
+  alias PanWeb.Component.LikeButton
+  alias PanWeb.Component.Panel
+  alias PanWeb.Component.PodcastButton
+  alias PanWeb.Component.UserButton
 
   def mount(%{"id" => id}, _session, socket) do
     id = PanWeb.PathId.to_integer!(id, User)

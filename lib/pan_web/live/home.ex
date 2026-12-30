@@ -1,11 +1,11 @@
 defmodule PanWeb.Live.Home do
   use PanWeb, :live_view
-  alias PanWeb.Component.Panel
   alias PanWeb.Component.EpisodeCard
-  alias PanWeb.Component.TopList
+  alias PanWeb.Component.Panel
   alias PanWeb.Component.PodcastCard
   alias PanWeb.Component.RecommendationCard
-  alias PanWeb.{Podcast, Episode, Recommendation, Endpoint}
+  alias PanWeb.Component.TopList
+  alias PanWeb.{Endpoint, Episode, Podcast, Recommendation}
 
   def mount(_params, _session, socket) do
     {:ok,

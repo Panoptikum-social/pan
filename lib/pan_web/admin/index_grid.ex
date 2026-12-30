@@ -1,14 +1,14 @@
 defmodule PanWeb.Admin.IndexGrid do
   use PanWeb, :live_component
-  alias PanWeb.Endpoint
-  alias PanWeb.Admin.Naming
-  alias PanWeb.Admin.Tools
-  alias PanWeb.Admin.QueryBuilder
-  alias PanWeb.Admin.PerPageLink
-  alias PanWeb.Admin.Pagination
-  alias PanWeb.Admin.DataTable
-  alias PanWeb.Router.Helpers, as: Routes
   alias Pan.Repo
+  alias PanWeb.Admin.DataTable
+  alias PanWeb.Admin.Naming
+  alias PanWeb.Admin.Pagination
+  alias PanWeb.Admin.PerPageLink
+  alias PanWeb.Admin.QueryBuilder
+  alias PanWeb.Admin.Tools
+  alias PanWeb.Endpoint
+  alias PanWeb.Router.Helpers, as: Routes
 
   def mount(socket) do
     {:ok,

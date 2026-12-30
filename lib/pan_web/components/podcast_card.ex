@@ -1,8 +1,8 @@
 defmodule PanWeb.Component.PodcastCard do
   use PanWeb, :html
+  alias PanWeb.Component.Icon
   alias PanWeb.Component.PersonaButton
   alias PanWeb.Component.PodcastButton
-  alias PanWeb.Component.Icon
   import PanWeb.ViewHelpers
 
   attr :for, :map, required: true

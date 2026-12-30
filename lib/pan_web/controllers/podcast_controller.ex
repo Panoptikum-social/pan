@@ -1,8 +1,8 @@
 defmodule PanWeb.PodcastController do
   use PanWeb, :controller
 
-  alias PanWeb.{Category, FormerPodcast, Podcast, PageFrontendView}
   alias Pan.Search
+  alias PanWeb.{Category, FormerPodcast, PageFrontendView, Podcast}
   require Logger
 
   plug(:scrub_params, "podcast" when action in [:create, :update])

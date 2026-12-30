@@ -1,8 +1,8 @@
 defmodule PanWeb.Live.Admin.Podcast.Stale do
   use PanWeb, :admin_live_view
-  alias PanWeb.{Podcast, Endpoint}
   alias PanWeb.Admin.SortLink
   alias PanWeb.Component.LinkButton
+  alias PanWeb.{Endpoint, Podcast}
   import PanWeb.Router.Helpers
 
   def mount(_params, _session, socket) do

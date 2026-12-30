@@ -3,8 +3,8 @@ defmodule PanWeb.Live.Persona.Edit do
   on_mount PanWeb.Live.Auth
   import PanWeb.CoreComponents
 
-  alias PanWeb.{Manifestation, Persona, Endpoint, User, Image}
   alias PanWeb.Component.OvertypeField
+  alias PanWeb.{Endpoint, Image, Manifestation, Persona, User}
   import PanWeb.Router.Helpers
 
   def mount(%{"id" => id}, _session, %{assigns: assigns} = socket) do

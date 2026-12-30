@@ -1,7 +1,7 @@
 defmodule PanWeb.Opml do
   use PanWeb, :model
-  alias PanWeb.Opml
   alias Pan.Repo
+  alias PanWeb.Opml
 
   schema "opmls" do
     field(:content_type, :string)

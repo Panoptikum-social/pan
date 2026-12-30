@@ -1,7 +1,7 @@
 defmodule PanWeb.Component.TopList do
   use PanWeb, :html
-  alias PanWeb.Component.PodcastButton
   alias PanWeb.Component.Icon
+  alias PanWeb.Component.PodcastButton
 
   def prepare_for_toplist(items) do
     items

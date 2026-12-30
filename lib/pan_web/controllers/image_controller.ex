@@ -1,6 +1,6 @@
 defmodule PanWeb.ImageController do
   use PanWeb, :controller
-  alias PanWeb.{PageFrontendView, Image}
+  alias PanWeb.{Image, PageFrontendView}
 
   def new(conn, _params) do
     changeset = Image.changeset(%Image{})

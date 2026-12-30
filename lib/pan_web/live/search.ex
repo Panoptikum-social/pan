@@ -3,11 +3,11 @@ defmodule PanWeb.Live.Search do
   on_mount(PanWeb.Live.AssignUserAndAdmin)
   import PanWeb.Router.Helpers
   import PanWeb.ViewHelpers, only: [icon: 2]
-  alias PanWeb.Component.Pill
-  alias PanWeb.Component.{CategoryLink, PersonaButton, PodcastButton}
-  alias Pan.Search
   alias Pan.Repo
+  alias Pan.Search
   alias PanWeb.{Category, Endpoint, Language, User}
+  alias PanWeb.Component.{CategoryLink, PersonaButton, PodcastButton}
+  alias PanWeb.Component.Pill
 
   # only these two indices carry language_ids in Manticore (see
   # Pan.Search.Podcast/Episode) - categories/personas aren't language-specific

@@ -10,7 +10,7 @@ defmodule PanWeb.Live.User.New do
   use Phoenix.LiveView, container: {:div, class: "flex-1 flex justify-center"}
   use Gettext, backend: PanWeb.Gettext
   on_mount PanWeb.Locale
-  alias PanWeb.{User, Endpoint}
+  alias PanWeb.{Endpoint, User}
   alias Phoenix.Component
   import PanWeb.CoreComponents
   import PanWeb.Router.Helpers

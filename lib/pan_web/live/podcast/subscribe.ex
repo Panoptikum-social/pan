@@ -1,6 +1,6 @@
 defmodule PanWeb.Live.Podcast.Subscribe do
   use PanWeb, :live_view
-  alias PanWeb.{Podcast, Image}
+  alias PanWeb.{Image, Podcast}
   alias PanWeb.Live.Podcast.PodloveSubscribeButton
 
   def mount(%{"id" => id}, _session, socket) do

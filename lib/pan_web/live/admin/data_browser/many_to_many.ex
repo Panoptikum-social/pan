@@ -1,11 +1,11 @@
 defmodule PanWeb.Live.Admin.Databrowser.ManyToMany do
   use PanWeb, :admin_live_view
-  alias PanWeb.Admin.Naming
   alias PanWeb.Admin.IndexGrid
+  alias PanWeb.Admin.Naming
   import Ecto.Query
   alias Pan.Repo
-  alias PanWeb.Router.Helpers, as: Routes
   alias PanWeb.Endpoint
+  alias PanWeb.Router.Helpers, as: Routes
 
   def mount(
         %{

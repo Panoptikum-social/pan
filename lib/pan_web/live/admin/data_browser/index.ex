@@ -1,9 +1,9 @@
 defmodule PanWeb.Live.Admin.Databrowser.Index do
   use PanWeb, :admin_live_view
 
-  alias PanWeb.Admin.Naming
   alias PanWeb.Admin.ActionButtons
   alias PanWeb.Admin.IndexGrid
+  alias PanWeb.Admin.Naming
 
   def mount(%{"resource" => resource}, _session, socket) do
     model = Naming.model_from_resource(resource)

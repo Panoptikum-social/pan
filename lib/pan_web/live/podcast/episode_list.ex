@@ -2,8 +2,8 @@ defmodule PanWeb.Live.Podcast.EpisodeList do
   use PanWeb, :html
   import PanWeb.ViewHelpers, only: [truncate_string: 2]
   alias PanWeb.Component.EpisodeButton
-  alias PanWeb.Component.PersonaButton
   alias PanWeb.Component.Icon
+  alias PanWeb.Component.PersonaButton
 
   attr :episodes, :any, required: false, default: []
   attr :page, :integer, required: false, default: 1

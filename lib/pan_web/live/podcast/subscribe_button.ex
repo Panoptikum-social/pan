@@ -1,7 +1,7 @@
 defmodule PanWeb.Live.Podcast.SubscribeButton do
   use PanWeb, :live_component
-  alias PanWeb.{Subscription, Podcast}
   alias PanWeb.Component.Icon
+  alias PanWeb.{Podcast, Subscription}
 
   def mount(socket) do
     {:ok, assign(socket, subscribed: false)}

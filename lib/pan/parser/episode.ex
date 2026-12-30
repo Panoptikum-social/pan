@@ -1,7 +1,7 @@
 defmodule Pan.Parser.Episode do
   import Ecto.Query
-  alias Pan.Repo
   alias Pan.Parser.{Author, Chapter, Contributor, Enclosure}
+  alias Pan.Repo
   require Logger
   import Pan.Parser.MyDateTime, only: [now: 0, time_shift: 2]
 

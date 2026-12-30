@@ -1,6 +1,6 @@
 defmodule Pan.Parser.Feed do
-  alias Pan.Repo
   alias Pan.Parser.{AlternateFeed, Download, Helpers}
+  alias Pan.Repo
   alias PanWeb.Feed
 
   def get_or_insert(feed_map, podcast_id) do

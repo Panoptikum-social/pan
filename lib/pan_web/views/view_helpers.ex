@@ -1,6 +1,6 @@
 defmodule PanWeb.ViewHelpers do
-  alias Phoenix.HTML
   alias PanWeb.Live.Icon
+  alias Phoenix.HTML
 
   def icon(name), do: icon(name, class: "h-5 w-5 inline")
 

@@ -3,18 +3,13 @@ defmodule PanWeb.Component.Moderation.RecordForm do
 
   import PanWeb.CoreComponents
 
-  alias PanWeb.Admin.Naming
-  alias PanWeb.Admin.ColumnsFilter
   alias Pan.Repo
+  alias PanWeb.Admin.ColumnsFilter
+  alias PanWeb.Admin.Naming
 
   alias PanWeb.Component.Moderation.NumberField
 
-  alias PanWeb.Components.Admin.{
-    CheckBoxField,
-    DateTimeSelect,
-    TextAreaField,
-    TextField
-  }
+  alias PanWeb.Components.Admin.{CheckBoxField, DateTimeSelect, TextAreaField, TextField}
 
   def update(assigns, socket) do
     columns = if assigns.cols == [], do: assigns.slot_columns, else: assigns.cols

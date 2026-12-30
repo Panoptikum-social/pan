@@ -1,8 +1,8 @@
 defmodule PanWeb.Component.CategoryLink do
   use PanWeb, :html
   alias PanWeb.Component.EntityLink
-  alias PanWeb.Router.Helpers, as: Routes
   alias PanWeb.Endpoint
+  alias PanWeb.Router.Helpers, as: Routes
 
   # A category as a link with its icon in the category color (backlog.md
   # #439). Only top level categories have a color, subcategories use their

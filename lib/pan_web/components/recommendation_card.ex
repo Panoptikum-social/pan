@@ -1,9 +1,9 @@
 defmodule PanWeb.Component.RecommendationCard do
   use PanWeb, :html
   alias PanWeb.Component.EpisodeButton
+  alias PanWeb.Component.Icon
   alias PanWeb.Component.PodcastButton
   alias PanWeb.Component.UserButton
-  alias PanWeb.Component.Icon
 
   attr :for, :any, required: true
 

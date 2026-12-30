@@ -1,9 +1,9 @@
 defmodule PanWeb.Live.Admin.Databrowser.Edit do
   use PanWeb, :admin_live_view
 
+  alias Pan.Repo
   alias PanWeb.Admin.Naming
   alias PanWeb.Admin.RecordForm
-  alias Pan.Repo
   alias PanWeb.Router.Helpers, as: Routes
 
   def mount(%{"resource" => resource, "id" => id}, _session, socket) do
