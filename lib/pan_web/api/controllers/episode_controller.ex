@@ -1,8 +1,20 @@
 defmodule PanWeb.Api.EpisodeController do
   use PanWeb, :controller
   use JaSerializer
-  alias PanWeb.{Api.Helpers, Episode}
+  use OpenApiSpex.ControllerSpecs
+  alias PanWeb.{Api.Helpers, Api.Schemas, Episode}
   import Pan.Parser.MyDateTime, only: [now: 0]
+
+  tags ["episodes"]
+
+  operation :index,
+    operation_id: "listEpisodes",
+    summary: "All published episodes, newest first",
+    description: "Includes the podcasts, gigs and contributors.",
+    parameters: [page: Schemas.page_parameter()],
+    responses: [
+      ok: Schemas.response("Episodes", Schemas.EpisodeListDocument)
+    ]
 
   def index(conn, params) do
     page =
@@ -59,6 +71,17 @@ defmodule PanWeb.Api.EpisodeController do
     )
   end
 
+  operation :show,
+    operation_id: "getEpisode",
+    summary: "An episode",
+    description:
+      "Includes the podcast, chapters, recommendations, enclosures, gigs and contributors.",
+    parameters: [id: Schemas.id_parameter()],
+    responses: [
+      ok: Schemas.response("The episode", Schemas.EpisodeDocument),
+      not_found: Schemas.not_found("No such episode")
+    ]
+
   def show(conn, %{"id" => id}) do
     episode =
       Repo.get(Episode, id)
@@ -80,6 +103,25 @@ defmodule PanWeb.Api.EpisodeController do
       Helpers.send_404(conn)
     end
   end
+
+  operation :search,
+    operation_id: "searchEpisodes",
+    summary: "Search episodes",
+    description: "Includes the podcasts, gigs and contributors.",
+    parameters: [
+      filter: [
+        in: :query,
+        type: :string,
+        required: true,
+        description: "The search term",
+        example: "science"
+      ],
+      page: Schemas.page_parameter()
+    ],
+    responses: [
+      ok: Schemas.response("Episodes", Schemas.EpisodeListDocument),
+      not_found: Schemas.response("Nothing found", Schemas.ErrorDocument)
+    ]
 
   def search(conn, params) do
     page =

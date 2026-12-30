@@ -10,7 +10,15 @@ defmodule PanWeb.Live.Docs.Api do
   alias PanWeb.Api.{ApiSpec, Docs}
   alias PanWeb.Component.Panel
 
-  @purposes %{"categories" => "category", "podcasts" => "podcast", "users" => "user"}
+  @purposes %{
+    "categories" => "category",
+    "chapters" => "episode",
+    "enclosures" => "episode",
+    "episodes" => "episode",
+    "feeds" => "podcast",
+    "podcasts" => "podcast",
+    "users" => "user"
+  }
 
   @explanations [
     {"introduction", "Introduction"},

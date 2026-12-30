@@ -30,6 +30,13 @@ defmodule PanWeb.Api.Schemas do
     ]
   end
 
+  @doc "The `id` in the path."
+  def id_parameter,
+    do: [in: :path, type: :integer, required: true, description: "Panoptikum ID"]
+
+  @doc "The response for an unknown ID."
+  def not_found(description), do: response(description, __MODULE__.ErrorDocument)
+
   @doc """
   A JSON:API resource object. `relationships` are the names of its to-many
   relationships, or `{name, :one}` for a to-one relationship.
@@ -517,6 +524,277 @@ defmodule PanWeb.Api.Schemas.PlainFeed do
       "last-page-url": :string,
       "hub-link-url": :string,
       "feed-generator": :string
+    )
+  end
+end
+
+defmodule PanWeb.Api.Schemas.PlainPodcast do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  @impl true
+  def schema do
+    PanWeb.Api.Schemas.resource("PlainPodcast", "podcast",
+      title: :string,
+      website: :string,
+      description: :string,
+      "image-title": :string,
+      "orig-image-url": :string,
+      "latest-episode-publishing-date": :datetime
+    )
+  end
+end
+
+defmodule PanWeb.Api.Schemas.Episode do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  @impl true
+  def schema do
+    PanWeb.Api.Schemas.resource(
+      "Episode",
+      "episode",
+      [
+        "orig-link": :string,
+        title: :string,
+        "publishing-date": :datetime,
+        guid: :string,
+        description: :string,
+        shownotes: :string,
+        "payment-link-title": :string,
+        "payment-link-url": :string,
+        "deep-link": :string,
+        duration: :string,
+        subtitle: :string,
+        summary: :string,
+        "like-count": :integer,
+        "image-title": :string,
+        "orig-image-url": :string,
+        "duration-in-s": :integer
+      ],
+      [{:podcast, :one}, :chapters, :recommendations, :enclosures, :gigs, :contributors]
+    )
+  end
+end
+
+defmodule PanWeb.Api.Schemas.EpisodeDocument do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema do
+    Schemas.document("EpisodeDocument", Schemas.Episode, [
+      Schemas.PlainPodcast,
+      Schemas.PlainChapter,
+      Schemas.PodcastRecommendation,
+      Schemas.PlainEnclosure,
+      Schemas.PlainGig,
+      Schemas.PlainPersona
+    ])
+  end
+end
+
+defmodule PanWeb.Api.Schemas.EpisodeListDocument do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema do
+    Schemas.list_document("EpisodeListDocument", Schemas.Episode, [
+      Schemas.PlainPodcast,
+      Schemas.PlainGig,
+      Schemas.PlainPersona
+    ])
+  end
+end
+
+defmodule PanWeb.Api.Schemas.PlainGig do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  @impl true
+  def schema do
+    PanWeb.Api.Schemas.resource("PlainGig", "gig",
+      "from-in-s": :integer,
+      "until-in-s": :integer,
+      comment: :string,
+      "publishing-date": :datetime,
+      role: :string,
+      "self-proclaimed": :boolean,
+      "persona-id": :integer,
+      "episode-id": :integer,
+      created: :boolean,
+      deleted: :boolean
+    )
+  end
+end
+
+defmodule PanWeb.Api.Schemas.Chapter do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  @impl true
+  def schema do
+    PanWeb.Api.Schemas.resource(
+      "Chapter",
+      "chapter",
+      [
+        start: :string,
+        title: :string,
+        "like-count": :integer
+      ],
+      [{:episode, :one}, :recommendations]
+    )
+  end
+end
+
+defmodule PanWeb.Api.Schemas.ChapterDocument do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema do
+    Schemas.document("ChapterDocument", Schemas.Chapter, [
+      Schemas.PlainEpisode,
+      Schemas.PodcastRecommendation
+    ])
+  end
+end
+
+defmodule PanWeb.Api.Schemas.PlainChapter do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  @impl true
+  def schema do
+    PanWeb.Api.Schemas.resource("PlainChapter", "chapter",
+      start: :string,
+      title: :string
+    )
+  end
+end
+
+defmodule PanWeb.Api.Schemas.Enclosure do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  @impl true
+  def schema do
+    PanWeb.Api.Schemas.resource(
+      "Enclosure",
+      "enclosure",
+      [
+        "orig-url": :string,
+        "file-size": :string,
+        "enclosure-type": :string,
+        guid: :string,
+        "mime-type": :string
+      ],
+      [{:episode, :one}]
+    )
+  end
+end
+
+defmodule PanWeb.Api.Schemas.EnclosureDocument do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema do
+    Schemas.document("EnclosureDocument", Schemas.Enclosure, [
+      Schemas.PlainEpisode
+    ])
+  end
+end
+
+defmodule PanWeb.Api.Schemas.Feed do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  @impl true
+  def schema do
+    PanWeb.Api.Schemas.resource(
+      "Feed",
+      "feed",
+      [
+        "self-link-title": :string,
+        "self-link-url": :string,
+        "next-page-url": :string,
+        "prev-page-url": :string,
+        "first-page-url": :string,
+        "last-page-url": :string,
+        "hub-link-url": :string,
+        "feed-generator": :string
+      ],
+      [{:podcast, :one}, :"alternate-feeds"]
+    )
+  end
+end
+
+defmodule PanWeb.Api.Schemas.FeedDocument do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema do
+    Schemas.document("FeedDocument", Schemas.Feed, [
+      Schemas.PlainPodcast,
+      Schemas.PlainAlternateFeed
+    ])
+  end
+end
+
+defmodule PanWeb.Api.Schemas.AlternateFeed do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  @impl true
+  def schema do
+    PanWeb.Api.Schemas.resource(
+      "AlternateFeed",
+      "alternate_feed",
+      [
+        title: :string,
+        "orig-url": :string
+      ],
+      [{:feed, :one}]
+    )
+  end
+end
+
+defmodule PanWeb.Api.Schemas.AlternateFeedDocument do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema do
+    Schemas.document("AlternateFeedDocument", Schemas.AlternateFeed, [
+      Schemas.PlainFeed
+    ])
+  end
+end
+
+defmodule PanWeb.Api.Schemas.PlainAlternateFeed do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  @impl true
+  def schema do
+    PanWeb.Api.Schemas.resource("PlainAlternateFeed", "alternate_feed",
+      title: :string,
+      "orig-url": :string
     )
   end
 end

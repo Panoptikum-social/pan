@@ -23,9 +23,9 @@ Claude's per-machine memory) so they survive across computers. Last synced
   from the qed site into the app: own page `/docs/api` without external
   viewer (#795), built with #796, not linked yet. Until #798, api.md stays
   the valid documentation. Still open:
-  - **#797 Describe the other 62 routes**, with schema tests, in four
-    packages: a) episodes, chapters, enclosures, feeds, alternate feeds;
-    b) personas, gigs, engagements, delegations; c) categories, languages,
+  - **#797 Describe the remaining routes**, with schema tests, in packages
+    (a, episodes, chapters, enclosures and feeds, is done): b) personas,
+    gigs, engagements, delegations; c) categories, languages,
     recommendations, search, users, login; d) likes, follows, subscriptions,
     OPML, feed backlog, own podcasts. Actions without a description are
     marked `operation :name, false` in the user, podcast and category

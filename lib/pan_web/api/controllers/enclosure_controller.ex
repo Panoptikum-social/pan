@@ -1,7 +1,20 @@
 defmodule PanWeb.Api.EnclosureController do
   use PanWeb, :controller
   use JaSerializer
-  alias PanWeb.{Api.Helpers, Enclosure}
+  use OpenApiSpex.ControllerSpecs
+  alias PanWeb.{Api.Helpers, Api.Schemas, Enclosure}
+
+  tags ["enclosures"]
+
+  operation :show,
+    operation_id: "getEnclosure",
+    summary: "An enclosure: a media file of an episode",
+    description: "Includes the episode.",
+    parameters: [id: Schemas.id_parameter()],
+    responses: [
+      ok: Schemas.response("The enclosure", Schemas.EnclosureDocument),
+      not_found: Schemas.not_found("No such enclosure")
+    ]
 
   def show(conn, %{"id" => id}) do
     enclosure =

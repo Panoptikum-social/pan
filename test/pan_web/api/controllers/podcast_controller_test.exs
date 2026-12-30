@@ -4,11 +4,11 @@ defmodule PanWeb.Api.PodcastControllerTest do
   import Ecto.Query, only: [from: 2]
   import OpenApiSpex.TestAssertions
   import Pan.Parser.MyDateTime, only: [now: 0, time_shift: 2]
+  import PanWeb.ApiSpecHelpers
 
   alias Pan.Repo
 
   alias PanWeb.{
-    Api.ApiSpec,
     ApiRequestError,
     Category,
     Enclosure,
@@ -108,15 +108,6 @@ defmodule PanWeb.Api.PodcastControllerTest do
     podcast
   end
 
-  defp get_with_spec(conn, path) do
-    conn
-    |> put_req_header("accept", "application/vnd.api+json")
-    |> get(path)
-    |> OpenApiSpex.Plug.PutApiSpec.call(ApiSpec)
-  end
-
-  defp included_types(response), do: response["included"] |> Enum.map(& &1["type"]) |> Enum.uniq()
-
   setup [:insert_user]
 
   # searchPodcasts needs Manticore, so only its schema is shared with the others
@@ -126,7 +117,7 @@ defmodule PanWeb.Api.PodcastControllerTest do
       conn = get_with_spec(conn, "/jsonapi/podcasts/#{podcast.id}")
 
       # every included type has to be there, or its schema isn't checked
-      assert conn |> json_response(200) |> included_types() |> Enum.sort() ==
+      assert conn |> json_response(200) |> included_types() ==
                ~w(category enclosure engagement episode feed language persona recommendation)
 
       assert_operation_response(conn, "getPodcast")
@@ -153,7 +144,7 @@ defmodule PanWeb.Api.PodcastControllerTest do
       insert_full_podcast(user)
       conn = get_with_spec(conn, "/jsonapi/podcasts?page[number]=1&page[size]=1")
 
-      assert conn |> json_response(200) |> included_types() |> Enum.sort() ==
+      assert conn |> json_response(200) |> included_types() ==
                ~w(category engagement language persona)
 
       assert_operation_response(conn, "listPodcasts")
