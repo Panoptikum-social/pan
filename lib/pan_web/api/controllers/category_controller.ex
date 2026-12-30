@@ -1,11 +1,27 @@
 defmodule PanWeb.Api.CategoryController do
   use PanWeb, :controller
   use JaSerializer
-  alias PanWeb.{Api.Helpers, Category, CategoryPodcast, Podcast, Subscription}
+  use OpenApiSpex.ControllerSpecs
+  alias PanWeb.{Api.Helpers, Api.Schemas, Category, CategoryPodcast, Podcast, Subscription}
+
+  tags ["categories"]
+
+  # not part of the OpenAPI spec yet (#768)
+  operation :show, false
+  operation :search, false
+  operation :my, false
 
   def action(conn, _) do
     apply(__MODULE__, action_name(conn), [conn, conn.params, conn.assigns.current_user])
   end
+
+  operation :index,
+    operation_id: "listCategories",
+    summary: "The tree of categories",
+    description: "The top-level categories by title, with their subcategories in `children`.",
+    responses: [
+      ok: Schemas.response("Categories", Schemas.CategoryListDocument)
+    ]
 
   def index(conn, _params, _user) do
     categories =

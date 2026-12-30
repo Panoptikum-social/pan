@@ -30,7 +30,10 @@ defmodule PanWeb.Api.Schemas do
     ]
   end
 
-  @doc "A JSON:API resource object. `relationships` are the names of its to-many relationships."
+  @doc """
+  A JSON:API resource object. `relationships` are the names of its to-many
+  relationships, or `{name, :one}` for a to-one relationship.
+  """
   def resource(title, type, attributes, relationships \\ []) do
     object(title, %{
       id: %Schema{type: :string, example: "42"},
@@ -88,7 +91,7 @@ defmodule PanWeb.Api.Schemas do
   defp put_relationships(schema, []), do: schema
 
   defp put_relationships(schema, names) do
-    relationships = object(nil, Map.new(names, &{&1, relationship()}))
+    relationships = object(nil, Map.new(names, &relationship/1))
 
     put_optional(schema, :relationships, %{
       relationships
@@ -107,11 +110,14 @@ defmodule PanWeb.Api.Schemas do
     })
   end
 
-  defp relationship do
-    identifier =
-      object(nil, %{id: %Schema{type: :string}, type: %Schema{type: :string}})
+  defp relationship({name, :one}),
+    do: {name, object(nil, %{data: %{identifier() | nullable: true}})}
 
-    object(nil, %{data: %Schema{type: :array, items: identifier}})
+  defp relationship(name),
+    do: {name, object(nil, %{data: %Schema{type: :array, items: identifier()}})}
+
+  defp identifier do
+    object(nil, %{id: %Schema{type: :string}, type: %Schema{type: :string}})
   end
 
   defp attribute(%Schema{} = schema), do: schema
@@ -384,6 +390,31 @@ defmodule PanWeb.Api.Schemas.PlainEnclosure do
       guid: :string,
       "mime-type": :string
     )
+  end
+end
+
+defmodule PanWeb.Api.Schemas.Category do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  @impl true
+  def schema do
+    PanWeb.Api.Schemas.resource("Category", "category", [title: :string], [
+      :children,
+      {:parent, :one}
+    ])
+  end
+end
+
+defmodule PanWeb.Api.Schemas.CategoryListDocument do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema do
+    Schemas.list_document("CategoryListDocument", Schemas.Category, [Schemas.PlainCategory])
   end
 end
 

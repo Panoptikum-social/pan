@@ -14,6 +14,7 @@ defmodule PanWeb.Api.ApiSpecTest do
       for {path, item} <- spec["paths"], {verb, _operation} <- item, do: "#{verb} #{path}"
 
     assert Enum.sort(operations) == [
+             "get /jsonapi/categories",
              "get /jsonapi/podcasts",
              "get /jsonapi/podcasts/last_updated",
              "get /jsonapi/podcasts/most_liked",

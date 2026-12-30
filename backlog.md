@@ -17,22 +17,17 @@ Claude's per-machine memory) so they survive across computers. Last synced
   (#777–#781): `open_api_spex` next to the controller actions, API
   responses checked against the schema in tests, request validation with
   `CastAndValidate` not part of this (it changes the API's behaviour and
-  needs its own decision). The pilot is built (2026-12-30): `POST /users` and
-  the 6 public podcast GET routes, served at `/jsonapi/openapi.json`; code in
+  needs its own decision). The pilot is built (2026-12-30): `POST /users`,
+  the 6 public podcast GET routes and `GET /categories`, served at `/jsonapi/openapi.json`; code in
   `lib/pan_web/api/api_spec.ex` and `schemas.ex`. Still open:
   - The other 62 routes; actions without a description are marked
-    `operation :name, false` in the two pilot controllers.
+    `operation :name, false` in the user, podcast and category controllers.
   - Choose the viewer (Swagger UI, Redoc or Scalar): self-hosted, no CDN
     (CSP, no third-party loads); api.md then links to it.
 
 - **#791 Bigger dependency jumps** (2026-12-30), deferred; read the
   changelogs first: ecto/ecto_sql 3.15, bcrypt_elixir 4.0, y_ex 0.16,
   gettext 1.1, eqrcode 0.3, test_server 1.0, topbar 3.0.
-
-- **#787 `GET /jsonapi/categories` has no route** (2026-12-30): the
-  `index` action (tree of categories) exists in the API's
-  `CategoryController`, but the router only has `:show`. Removed from
-  api.md; add the route or delete the action.
 
 - **#788 Check findings that predate the #768 pilot** (2026-12-30):
   - `mix gettext.extract --check-up-to-date` fails: line references to
