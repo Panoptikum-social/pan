@@ -11,12 +11,12 @@ msgstr ""
 "Language: de\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: lib/pan_web/components/moderation/record_form.ex:43
+#: lib/pan_web/components/moderation/record_form.ex:38
 #, elixir-autogen, elixir-format
 msgid "%{model} created."
 msgstr "%{model} angelegt."
 
-#: lib/pan_web/components/moderation/record_form.ex:40
+#: lib/pan_web/components/moderation/record_form.ex:35
 #, elixir-autogen, elixir-format
 msgid "%{model} updated."
 msgstr "%{model} aktualisiert."
@@ -82,7 +82,7 @@ msgstr "Zuweisen fehlgeschlagen."
 msgid "Back to the moderation"
 msgstr "Zurück zur Moderation"
 
-#: lib/pan_web/components/moderation/record_form.ex:140
+#: lib/pan_web/components/moderation/record_form.ex:135
 #, elixir-autogen, elixir-format
 msgid "Boolean Fields"
 msgstr "Ja/Nein-Felder"
@@ -117,13 +117,13 @@ msgstr "Kurator:innen"
 msgid "Curators of my communities"
 msgstr "Kurator:innen meiner Communities"
 
-#: lib/pan_web/components/moderation/record_form.ex:128
+#: lib/pan_web/components/moderation/record_form.ex:123
 #, elixir-autogen, elixir-format
 msgid "Date & Time Fields"
 msgstr "Datums- und Zeitfelder"
 
 #: lib/pan_web/admin/index_grid.ex:412
-#: lib/pan_web/components/moderation/record_form.ex:92
+#: lib/pan_web/components/moderation/record_form.ex:87
 #, elixir-autogen, elixir-format
 msgid "Edit"
 msgstr "Bearbeiten:"
@@ -240,7 +240,7 @@ msgstr "Keine fehlgeschlagenen API-Anfragen in den letzten 24 Stunden."
 msgid "No user \"%{username}\" found."
 msgstr "Kein:e Benutzer:in „%{username}“ gefunden."
 
-#: lib/pan_web/components/moderation/record_form.ex:116
+#: lib/pan_web/components/moderation/record_form.ex:111
 #, elixir-autogen, elixir-format
 msgid "Numeric Fields"
 msgstr "Zahlenfelder"
@@ -356,7 +356,7 @@ msgstr "Wiederherstellen"
 msgid "Restore a previous URL"
 msgstr "Eine frühere URL wiederherstellen"
 
-#: lib/pan_web/components/moderation/record_form.ex:179
+#: lib/pan_web/components/moderation/record_form.ex:174
 #, elixir-autogen, elixir-format
 msgid "Save"
 msgstr "Speichern"
@@ -382,12 +382,12 @@ msgstr "Auf der Website zeigen"
 msgid "Status"
 msgstr "Status"
 
-#: lib/pan_web/components/moderation/record_form.ex:155
+#: lib/pan_web/components/moderation/record_form.ex:150
 #, elixir-autogen, elixir-format
 msgid "String Fields"
 msgstr "Textfelder (kurz)"
 
-#: lib/pan_web/components/moderation/record_form.ex:167
+#: lib/pan_web/components/moderation/record_form.ex:162
 #, elixir-autogen, elixir-format
 msgid "Text Fields"
 msgstr "Textfelder (lang)"
@@ -426,7 +426,7 @@ msgstr "Das ist keine Ihrer Moderationen."
 msgid "This podcast/category combination is not within your moderations."
 msgstr "Diese Kombination aus Podcast und Kategorie gehört nicht zu Ihren Moderationen."
 
-#: lib/pan_web/components/moderation/record_form.ex:110
+#: lib/pan_web/components/moderation/record_form.ex:105
 #, elixir-autogen, elixir-format
 msgid "This record is not valid. Please check the errors below!"
 msgstr "Dieser Eintrag ist nicht gültig. Bitte prüfen Sie die Fehler unten!"

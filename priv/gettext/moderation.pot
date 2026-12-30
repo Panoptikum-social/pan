@@ -11,12 +11,12 @@
 msgid ""
 msgstr ""
 
-#: lib/pan_web/components/moderation/record_form.ex:43
+#: lib/pan_web/components/moderation/record_form.ex:38
 #, elixir-autogen, elixir-format
 msgid "%{model} created."
 msgstr ""
 
-#: lib/pan_web/components/moderation/record_form.ex:40
+#: lib/pan_web/components/moderation/record_form.ex:35
 #, elixir-autogen, elixir-format
 msgid "%{model} updated."
 msgstr ""
@@ -82,7 +82,7 @@ msgstr ""
 msgid "Back to the moderation"
 msgstr ""
 
-#: lib/pan_web/components/moderation/record_form.ex:140
+#: lib/pan_web/components/moderation/record_form.ex:135
 #, elixir-autogen, elixir-format
 msgid "Boolean Fields"
 msgstr ""
@@ -117,13 +117,13 @@ msgstr ""
 msgid "Curators of my communities"
 msgstr ""
 
-#: lib/pan_web/components/moderation/record_form.ex:128
+#: lib/pan_web/components/moderation/record_form.ex:123
 #, elixir-autogen, elixir-format
 msgid "Date & Time Fields"
 msgstr ""
 
 #: lib/pan_web/admin/index_grid.ex:412
-#: lib/pan_web/components/moderation/record_form.ex:92
+#: lib/pan_web/components/moderation/record_form.ex:87
 #, elixir-autogen, elixir-format
 msgid "Edit"
 msgstr ""
@@ -240,7 +240,7 @@ msgstr ""
 msgid "No user \"%{username}\" found."
 msgstr ""
 
-#: lib/pan_web/components/moderation/record_form.ex:116
+#: lib/pan_web/components/moderation/record_form.ex:111
 #, elixir-autogen, elixir-format
 msgid "Numeric Fields"
 msgstr ""
@@ -356,7 +356,7 @@ msgstr ""
 msgid "Restore a previous URL"
 msgstr ""
 
-#: lib/pan_web/components/moderation/record_form.ex:179
+#: lib/pan_web/components/moderation/record_form.ex:174
 #, elixir-autogen, elixir-format
 msgid "Save"
 msgstr ""
@@ -382,12 +382,12 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: lib/pan_web/components/moderation/record_form.ex:155
+#: lib/pan_web/components/moderation/record_form.ex:150
 #, elixir-autogen, elixir-format
 msgid "String Fields"
 msgstr ""
 
-#: lib/pan_web/components/moderation/record_form.ex:167
+#: lib/pan_web/components/moderation/record_form.ex:162
 #, elixir-autogen, elixir-format
 msgid "Text Fields"
 msgstr ""
@@ -426,7 +426,7 @@ msgstr ""
 msgid "This podcast/category combination is not within your moderations."
 msgstr ""
 
-#: lib/pan_web/components/moderation/record_form.ex:110
+#: lib/pan_web/components/moderation/record_form.ex:105
 #, elixir-autogen, elixir-format
 msgid "This record is not valid. Please check the errors below!"
 msgstr ""
