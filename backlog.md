@@ -25,12 +25,20 @@ Claude's per-machine memory) so they survive across computers. Last synced
   - Choose the viewer (Swagger UI, Redoc or Scalar): self-hosted, no CDN
     (CSP, no third-party loads); api.md then links to it.
 
-- **#786 Update the dependencies** (2026-12-30): due anyway, and `mix
-  hex.audit` / `npm audit` report advisories: plug 1.20.4 (2 high: EEF-CVE-2026-135639 multipart
-  header lines, EEF-CVE-2026-130409 nested parameter keys; 1 low:
-  EEF-CVE-2026-155471), mint 1.12.1 (medium: EEF-CVE-2026-155482),
-  postcss-selector-parser via @tailwindcss/typography (moderate, npm only
-  offers a breaking downgrade to 0.5.4). Newer: plug 1.21.0, mint 1.12.2.
+- **#786 Update the dependencies** (2026-12-30), after the security updates
+  (#789, done):
+  - **#790** What works without raising a version limit in mix.exs:
+    bandit 1.16, finch 0.25, phoenix_ecto, mochiweb, ranch, websock,
+    circular_buffer; hackney 4.15.1 with h2, quic and webtransport (then
+    fetch some feeds on dev); mdex 0.16.1 with mdex_native 0.5.1 (mdex 0.16
+    needs `mdex_native` as its own entry in mix.exs); mogrify 0.10 (breaking
+    changes only in `create`/`canvas`, unused here); sobelow 0.20 (new
+    engine, may report new findings), igniter, tidewave, lazy_html,
+    tailwind, sourceror, rewrite, spitfire. npm: Alpine, CodeMirror,
+    Tailwind, daisyUI, lib0 (then real clicks in the pad editor).
+  - **#791** Bigger jumps, deferred; read the changelogs first: ecto/ecto_sql
+    3.15, bcrypt_elixir 4.0, y_ex 0.16, gettext 1.1, eqrcode 0.3,
+    test_server 1.0, topbar 3.0.
 
 - **#787 `GET /jsonapi/categories` has no route** (2026-12-30): the
   `index` action (tree of categories) exists in the API's
