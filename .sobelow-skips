@@ -85,7 +85,6 @@ XSS.Raw: XSS,lib/pan/activity_pub/view.ex:17,F8DFC4
 XSS.Raw: XSS,lib/pan/activity_pub/view.ex:22,1E83427
 XSS.Raw: XSS,lib/pan/activity_pub/view.ex:26,55482B9
 XSS.Raw: XSS,lib/pan/search.ex:314,5B92349
-XSS.Raw: XSS,lib/pan_web/admin/show_presenter.ex:22,73503FD
 XSS.Raw: XSS,lib/pan_web/admin/show_presenter.ex:38,54E205
 XSS.Raw: XSS,lib/pan_web/admin/show_presenter.ex:41,66895F2
 XSS.Raw: XSS,lib/pan_web/admin/show_presenter.ex:50,7911CC8

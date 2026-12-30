@@ -18,8 +18,8 @@ defmodule PanWeb.Admin.ShowPresenter do
 
   def present(:string, data) do
     if String.starts_with?(data, ["http://", "https://"]) do
-      ~s(<a class="underline hover:text-primary" href="#{data}">#{data}</a>)
-      |> raw
+      assigns = %{uri: data}
+      ~H"<.external_link href={@uri}>{@uri}</.external_link>"
     else
       data
     end
