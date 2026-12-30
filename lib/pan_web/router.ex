@@ -292,7 +292,8 @@ defmodule PanWeb.Router do
     get("/vienna-beamers", MaintenanceController, :vienna_beamers)
     get("/2016/:month/:day/:file", MaintenanceController, :blog_2016)
     get("/2017/:month/:day/:file", MaintenanceController, :blog_2017)
-    live("/docs/api", Live.Docs.Api, :api, as: :docs)
+    live("/docs/api", Live.Docs.Api, :overview, as: :docs)
+    live("/docs/api/:section", Live.Docs.Api, :section, as: :docs)
     live("/:pid", Live.Persona.Show, :persona, as: :persona_frontend)
   end
 

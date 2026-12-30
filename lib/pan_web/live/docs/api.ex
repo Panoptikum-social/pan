@@ -3,6 +3,9 @@ defmodule PanWeb.Live.Docs.Api do
   The documentation of the JSON API. The endpoints and objects come from the
   OpenAPI spec (`PanWeb.Api.ApiSpec`), the explanations are written here.
 
+  `/docs/api` has the explanations and a list of all endpoints, the details are
+  on one page per area (`/docs/api/podcasts`), the objects on `/docs/api/objects`.
+
   The API is English only, so this page is too: no gettext.
   """
   use PanWeb, :live_view
@@ -26,18 +29,26 @@ defmodule PanWeb.Live.Docs.Api do
     {"etag", "ETag"},
     {"errors", "Errors"},
     {"token", "Login and token"},
-    {"examples", "Examples with a token"}
+    {"examples", "Examples with a token"},
+    {"endpoints", "All endpoints"}
   ]
 
-  def mount(_params, _session, socket) do
+  def mount(params, _session, socket) do
     spec = ApiSpec.spec()
+    groups = Docs.endpoints(spec)
+    section = params["section"]
+
+    if section not in [nil, "objects" | Enum.map(groups, &elem(&1, 0))] do
+      raise Ecto.NoResultsError, queryable: "sections of the API documentation"
+    end
 
     {:ok,
      assign(socket,
-       page_title: "API documentation",
+       page_title: page_title(section),
+       section: section,
        explanations: @explanations,
        url: hd(spec.servers).url <> "/jsonapi",
-       groups: Docs.endpoints(spec),
+       groups: groups,
        objects: Docs.objects(spec)
      ), temporary_assigns: [groups: [], objects: []]}
   end
@@ -49,86 +60,150 @@ defmodule PanWeb.Live.Docs.Api do
         aria-label="Table of contents"
         class="mb-6 text-sm lg:order-last lg:sticky lg:top-4 lg:self-start lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto"
       >
-        <Panel.render heading="Contents" purpose="info" content_class="p-4">
-          <ul>
-            <li :for={{id, title} <- @explanations}><.toc_link id={id}>{title}</.toc_link></li>
-          </ul>
-          <div :for={{tag, endpoints} <- @groups} class="mt-3">
-            <.toc_link id={tag}>
-              <span class="font-semibold">{String.capitalize(tag)}</span>
-            </.toc_link>
-            <ul class="ml-3">
-              <li :for={endpoint <- endpoints}>
-                <.toc_link id={endpoint.id}>{endpoint.summary}</.toc_link>
-              </li>
-            </ul>
-          </div>
-          <div class="mt-3">
-            <.toc_link id="objects"><span class="font-semibold">Objects</span></.toc_link>
-          </div>
+        <Panel.render heading="Contents" purpose="info" content_class="p-4 space-y-1">
+          <.toc_page section={nil} current={@section} entries={@explanations} />
+          <.toc_page
+            :for={{tag, endpoints} <- @groups}
+            section={tag}
+            current={@section}
+            entries={Enum.map(endpoints, &{&1.id, &1.summary})}
+          />
+          <.toc_page
+            section="objects"
+            current={@section}
+            entries={Enum.map(@objects, &{object_id(&1.name), &1.name})}
+          />
         </Panel.render>
       </nav>
 
       <div class="space-y-6">
-        <h1 class="text-3xl">API documentation</h1>
-
-        <Panel.render
-          :for={{id, title} <- @explanations}
-          id={id}
-          heading={title}
-          purpose="info"
-          class="scroll-mt-4"
-          content_class="p-4"
-        >
-          <div class="prose max-w-none">{markdown(explanation(id, @url))}</div>
-        </Panel.render>
-
+        <h1 class="text-3xl">{page_title(@section)}</h1>
+        <.overview
+          :if={@section == nil}
+          explanations={@explanations}
+          url={@url}
+          groups={@groups}
+        />
+        <.objects :if={@section == "objects"} objects={@objects} />
         <Panel.render
           :for={{tag, endpoints} <- @groups}
-          id={tag}
-          heading={String.capitalize(tag)}
+          :if={tag == @section}
+          heading="Endpoints"
           purpose={purpose(tag)}
-          class="scroll-mt-4"
           content_class="px-4 divide-y divide-base-300"
         >
           <.endpoint :for={endpoint <- endpoints} endpoint={endpoint} />
-        </Panel.render>
-
-        <Panel.render
-          id="objects"
-          heading="Objects"
-          class="scroll-mt-4"
-          content_class="px-4 divide-y divide-base-300"
-        >
-          <p class="py-4">
-            The attributes of all objects in <code>data</code>
-            and <code>included</code>. Any of them can be <code>null</code>. The objects whose
-            name starts with "Plain" are the shorter form used in <code>included</code>.
-          </p>
-          <section :for={object <- @objects} id={object_id(object.name)} class="py-4 scroll-mt-4">
-            <h2 class="text-lg font-semibold">{object.name}</h2>
-            <p class="text-sm">
-              <code>type</code>: <code>{object.type}</code>
-              <span :if={object.relationships != []}>
-                · relationships: {Enum.join(object.relationships, ", ")}
-              </span>
-            </p>
-            <.fields fields={object.fields} />
-          </section>
         </Panel.render>
       </div>
     </div>
     """
   end
 
-  attr :id, :string, required: true
-  slot :inner_block, required: true
+  attr :explanations, :list, required: true
+  attr :url, :string, required: true
+  attr :groups, :list, required: true
 
-  defp toc_link(assigns) do
+  defp overview(assigns) do
     ~H"""
-    <a href={"##{@id}"} class="block py-0.5 hover:underline hover:text-primary">
-      {render_slot(@inner_block)}
-    </a>
+    <Panel.render
+      :for={{id, title} <- @explanations}
+      id={id}
+      heading={title}
+      purpose="info"
+      class="scroll-mt-4"
+      content_class="p-4"
+    >
+      <div :if={id != "endpoints"} class="prose max-w-none">
+        {markdown(explanation(id, @url))}
+      </div>
+      <div :if={id == "endpoints"} class="overflow-x-auto">
+        <table class="table table-sm">
+          <tbody :for={{tag, endpoints} <- @groups}>
+            <tr>
+              <th colspan="3" class="pt-4">
+                <.link navigate={section_path(tag)} class="underline hover:text-primary">
+                  {section_title(tag)}
+                </.link>
+              </th>
+            </tr>
+            <tr :for={endpoint <- endpoints}>
+              <td class="w-20"><.method method={endpoint.method} /></td>
+              <td><code>{endpoint.path}</code></td>
+              <td>
+                <.link
+                  navigate={section_path(tag, endpoint.id)}
+                  class="underline hover:text-primary"
+                >
+                  {endpoint.summary}
+                </.link>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </Panel.render>
+    """
+  end
+
+  attr :objects, :list, required: true
+
+  defp objects(assigns) do
+    ~H"""
+    <Panel.render
+      heading="Objects"
+      purpose="info"
+      content_class="px-4 divide-y divide-base-300"
+    >
+      <p class="py-4">
+        The attributes of all objects in <code>data</code>
+        and <code>included</code>. Any of them can be <code>null</code>. The objects whose
+        name starts with "Plain" are the shorter form used in <code>included</code>.
+      </p>
+      <section :for={object <- @objects} id={object_id(object.name)} class="py-4 scroll-mt-4">
+        <h2 class="text-lg font-semibold">{object.name}</h2>
+        <p class="text-sm">
+          <code>type</code>: <code>{object.type}</code>
+          <span :if={object.relationships != []}>
+            · relationships: {Enum.join(object.relationships, ", ")}
+          </span>
+        </p>
+        <.fields fields={object.fields} />
+      </section>
+    </Panel.render>
+    """
+  end
+
+  attr :section, :any, required: true, doc: "nil is the overview"
+  attr :current, :any, required: true
+  attr :entries, :list, required: true, doc: "`{id, title}`, shown for the current page only"
+
+  defp toc_page(assigns) do
+    ~H"""
+    <div>
+      <.link
+        navigate={section_path(@section)}
+        aria-current={@section == @current && "page"}
+        class={[
+          "block py-0.5 hover:underline hover:text-primary",
+          @section == @current && "font-semibold"
+        ]}
+      >
+        {section_title(@section)}
+      </.link>
+      <ul :if={@section == @current} class="ml-3 mb-2">
+        <li :for={{id, title} <- @entries}>
+          <a href={"##{id}"} class="block py-0.5 hover:underline hover:text-primary">{title}</a>
+        </li>
+      </ul>
+    </div>
+    """
+  end
+
+  attr :method, :string, required: true
+
+  defp method(assigns) do
+    ~H"""
+    <span class={["badge badge-outline", method_class(@method)]}>{@method}</span>
     """
   end
 
@@ -139,13 +214,15 @@ defmodule PanWeb.Live.Docs.Api do
     <section id={@endpoint.id} class="py-5 space-y-3 scroll-mt-4">
       <h2 class="text-lg font-semibold">{@endpoint.summary}</h2>
       <p class="flex flex-wrap items-center gap-2">
-        <span class={["badge badge-outline", method_class(@endpoint.method)]}>
-          {@endpoint.method}
-        </span>
+        <.method method={@endpoint.method} />
         <code class="break-all">{@endpoint.path}</code>
-        <a :if={@endpoint.token?} href="#token" class="badge badge-outline badge-warning">
+        <.link
+          :if={@endpoint.token?}
+          navigate={section_path(nil, "token")}
+          class="badge badge-outline badge-warning"
+        >
           needs a token
-        </a>
+        </.link>
         <span :if={!@endpoint.token?} class="text-sm text-base-content/70">no token needed</span>
       </p>
 
@@ -195,9 +272,13 @@ defmodule PanWeb.Live.Docs.Api do
           {@response.status}
         </span>
         <div class="prose max-w-none">{markdown(@response.description)}</div>
-        <a :if={@response.error?} href="#errors" class="text-sm underline hover:text-primary">
+        <.link
+          :if={@response.error?}
+          navigate={section_path(nil, "errors")}
+          class="text-sm underline hover:text-primary"
+        >
           error format
-        </a>
+        </.link>
       </div>
       <p :for={{name, description} <- @response.headers} class="mt-1 text-sm">
         Header <code>{name}</code>: {description}
@@ -226,7 +307,11 @@ defmodule PanWeb.Live.Docs.Api do
 
   defp object_link(assigns) do
     ~H"""
-    <a href={"##{object_id(@name)}"} class="underline hover:text-primary" phx-no-format>{@name}</a>{if @comma,
+    <.link
+      navigate={section_path("objects", object_id(@name))}
+      class="underline hover:text-primary"
+      phx-no-format
+    >{@name}</.link>{if @comma,
       do: ","}
     """
   end
@@ -258,6 +343,16 @@ defmodule PanWeb.Live.Docs.Api do
       </table>
     </div>
     """
+  end
+
+  defp page_title(nil), do: "API documentation"
+  defp page_title(section), do: "API documentation: " <> section_title(section)
+
+  defp section_title(nil), do: "Overview"
+  defp section_title(section), do: String.capitalize(section)
+
+  defp section_path(section, id \\ nil) do
+    Enum.join(["/docs/api" | List.wrap(section)], "/") <> if(id, do: "#" <> id, else: "")
   end
 
   defp object_id(name), do: "object-" <> name

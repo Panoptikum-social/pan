@@ -5,36 +5,60 @@ defmodule PanWeb.Live.Docs.ApiTest do
 
   alias PanWeb.Api.{ApiSpec, Docs}
 
-  test "shows every endpoint and object of the spec", %{conn: conn} do
-    {:ok, view, _html} = live(conn, "/docs/api")
-    spec = ApiSpec.spec()
+  defp sections, do: Enum.map(Docs.endpoints(ApiSpec.spec()), &elem(&1, 0))
 
-    for {_tag, endpoints} <- Docs.endpoints(spec), endpoint <- endpoints do
-      assert has_element?(view, "section##{endpoint.id}", endpoint.path)
-      assert has_element?(view, "nav a[href='##{endpoint.id}']")
+  test "the overview lists every endpoint, the page of its area describes it", %{conn: conn} do
+    {:ok, overview, _html} = live(conn, "/docs/api")
+
+    for {tag, endpoints} <- Docs.endpoints(ApiSpec.spec()) do
+      {:ok, view, _html} = live(conn, "/docs/api/#{tag}")
+
+      for endpoint <- endpoints do
+        assert has_element?(overview, "a[href='/docs/api/#{tag}##{endpoint.id}']")
+        assert has_element?(view, "section##{endpoint.id}", endpoint.path)
+        assert has_element?(view, "nav a[href='##{endpoint.id}']")
+      end
     end
+  end
 
-    for object <- Docs.objects(spec) do
+  test "the objects have their own page", %{conn: conn} do
+    {:ok, view, _html} = live(conn, "/docs/api/objects")
+
+    for object <- Docs.objects(ApiSpec.spec()) do
       assert has_element?(view, "section#object-#{object.name}")
     end
   end
 
-  test "all links within the page have a target", %{conn: conn} do
-    html = conn |> get("/docs/api") |> html_response(200)
-    document = LazyHTML.from_document(html)
-    ids = document |> LazyHTML.query("[id]") |> LazyHTML.attribute("id")
+  test "404 for an unknown area", %{conn: conn} do
+    assert_error_sent(404, fn -> get(conn, "/docs/api/nonsense") end)
+  end
+
+  test "all links within the documentation have a target", %{conn: conn} do
+    pages = ["/docs/api", "/docs/api/objects" | Enum.map(sections(), &"/docs/api/#{&1}")]
+
+    documents =
+      Map.new(pages, fn page ->
+        {page, conn |> get(page) |> html_response(200) |> LazyHTML.from_document()}
+      end)
 
     targets =
-      for "#" <> target when target != "" <-
-            document |> LazyHTML.query("[lang=en] a") |> LazyHTML.attribute("href"),
-          do: target
+      for {page, document} <- documents,
+          href <- document |> LazyHTML.query("div[lang=en] a") |> LazyHTML.attribute("href"),
+          %URI{host: nil} = uri <- [URI.parse(href)],
+          uniq: true,
+          do: {uri.path || page, uri.fragment}
 
-    assert targets != []
-    assert Enum.uniq(targets) -- ids == []
+    assert length(targets) > length(pages)
+
+    for {page, id} <- targets do
+      assert document = documents[page], "no page #{page}"
+      ids = document |> LazyHTML.query("[id]") |> LazyHTML.attribute("id")
+      assert is_nil(id) or id in ids, "no #{id} on #{page}"
+    end
   end
 
   test "shows parameters, responses and errors of an endpoint", %{conn: conn} do
-    {:ok, view, _html} = live(conn, "/docs/api")
+    {:ok, view, _html} = live(conn, "/docs/api/podcasts")
 
     search = view |> element("section#searchPodcasts") |> render()
     assert search =~ "filter"
@@ -49,6 +73,7 @@ defmodule PanWeb.Live.Docs.ApiTest do
     refute most_liked =~ "included"
     refute most_liked =~ "links"
 
+    {:ok, view, _html} = live(conn, "/docs/api/users")
     sign_up = view |> element("section#createUser") |> render()
     assert sign_up =~ "string, 10–100 characters"
     assert sign_up =~ "422"

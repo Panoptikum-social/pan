@@ -20,8 +20,8 @@ Claude's per-machine memory) so they survive across computers. Last synced
   needs its own decision). The pilot is built (2026-12-30): `POST /users`,
   the 6 public podcast GET routes and `GET /categories`, served at `/jsonapi/openapi.json`; code in
   `lib/pan_web/api/api_spec.ex` and `schemas.ex`. The documentation moves
-  from the qed site into the app: own page `/docs/api` without external
-  viewer (#795), built with #796, not linked yet. Until #798, api.md stays
+  from the qed site into the app: own pages under `/docs/api` without external
+  viewer (#795), built with #796 and #800, not linked yet. Until #798, api.md stays
   the valid documentation. Still open:
   - **#797 Describe the remaining routes**, with schema tests, in packages
     (a, episodes, chapters, enclosures and feeds, is done): b) personas,
@@ -35,10 +35,6 @@ Claude's per-machine memory) so they survive across computers. Last synced
     (manuals and blog posts link to it), the "being built up" notes in the
     page's introduction and in `ApiSpec` go, a test makes sure that every API
     route is described.
-
-- **#799 `created-at` is always null in the login response** (2026-12-30):
-  `Api.SessionController` puts the time into `inserted_at`, `SessionView`
-  reads `created_at`. Found while checking the texts for #796.
 
 - **#791 Bigger dependency jumps** (2026-12-30), deferred; read the
   changelogs first: ecto/ecto_sql 3.15, bcrypt_elixir 4.0, y_ex 0.16,
