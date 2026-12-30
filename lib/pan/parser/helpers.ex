@@ -323,7 +323,7 @@ defmodule Pan.Parser.Helpers do
       if String.starts_with?(xml, ["<?xml"]) do
         xml
       else
-        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" <> xml
+        ~s(<?xml version="1.0" encoding="UTF-8"?>) <> xml
       end
 
     {:ok, xml}
@@ -573,15 +573,13 @@ defmodule Pan.Parser.Helpers do
   def scrub(value) when is_nil(value), do: ""
 
   def scrub(value) when is_binary(value) do
-    try do
-      HtmlSanitizeEx.Scrubber.BasicHTMLReduced.sanitize(value)
-    rescue
-      # mochiweb raises for invalid Unicode codepoints (e.g. &#2013265935;) —
-      # RuntimeError on older mochiweb, FunctionClauseError in :mochiutf8
-      # since the mochiweb 3.5.0 bump for OTP 28 (see mix.lock)
-      _error in [RuntimeError, FunctionClauseError] ->
-        String.replace(value, ~r/<[^>]+>/, "")
-    end
+    HtmlSanitizeEx.Scrubber.BasicHTMLReduced.sanitize(value)
+  rescue
+    # mochiweb raises for invalid Unicode codepoints (e.g. &#2013265935;) —
+    # RuntimeError on older mochiweb, FunctionClauseError in :mochiutf8
+    # since the mochiweb 3.5.0 bump for OTP 28 (see mix.lock)
+    _error in [RuntimeError, FunctionClauseError] ->
+      String.replace(value, ~r/<[^>]+>/, "")
   end
 
   # Mixed content, e.g. <description>text<a href="...">more text<span>...</span></a></description>

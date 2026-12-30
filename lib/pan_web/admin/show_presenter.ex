@@ -18,7 +18,7 @@ defmodule PanWeb.Admin.ShowPresenter do
 
   def present(:string, data) do
     if String.starts_with?(data, ["http://", "https://"]) do
-      "<a class=\"underline hover:text-primary\" href=\"#{data}\">#{data}</a>"
+      ~s(<a class="underline hover:text-primary" href="#{data}">#{data}</a>)
       |> raw
     else
       data
