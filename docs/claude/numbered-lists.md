@@ -108,3 +108,5 @@ On 2026-10-01 the user asked "number the list, so it's easier to reference". Aft
 **2026-12-30 (#797c done):** categories, languages, recommendations, search, users and login described (17 routes). `/get_token` is an alias of `/login` like PUT of PATCH: missing in the spec (`ApiSpec.paths/0`), mentioned in the description. Findings #809–#813 → backlog.md. New items continue at #814.
 
 **2026-12-30 (#809–#813 done):** recommendation list links lead to recommendations; `user-name` filled; the random recommendation has its category, skips blocked podcasts and those without a category or episodes; `update_user` answers with the new values; creating a recommendation answers 404, 412 or 422 instead of a 500 and takes JSON. #797d agreed: clear bugs get fixed right away in their own commit, only real decisions go to the user.
+
+**2026-12-30 (random recommendation of the API):** weighted by the number of episodes, the user's wish ("a reward for diligence"): `Podcast.random/0`. On dev the 1,000 podcasts with the most episodes (3.5 %) get 54 % of the draws. The dozen on the website (`Podcast.random/1`) stays unweighted.

@@ -162,8 +162,15 @@ defmodule PanWeb.Api.RecommendationControllerTest do
   end
 
   test "getRandomRecommendation", %{conn: conn, podcast: podcast} do
+    podcast = podcast |> Ecto.Changeset.change(episodes_count: 1) |> Repo.update!()
+
     # has no category (#811)
-    Repo.insert!(%Podcast{title: "Stray", update_intervall: 24, next_update: now()})
+    Repo.insert!(%Podcast{
+      title: "Stray",
+      update_intervall: 24,
+      next_update: now(),
+      episodes_count: 9
+    })
 
     response =
       conn

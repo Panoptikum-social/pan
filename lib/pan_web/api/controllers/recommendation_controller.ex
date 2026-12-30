@@ -7,7 +7,6 @@ defmodule PanWeb.Api.RecommendationController do
   alias PanWeb.{
     Api.Helpers,
     Api.Schemas,
-    CategoryPodcast,
     Chapter,
     Episode,
     Podcast,
@@ -103,7 +102,8 @@ defmodule PanWeb.Api.RecommendationController do
     operation_id: "getRandomRecommendation",
     summary: "A random recommendation",
     description:
-      "Picks an episode by chance. Includes it, its podcast and a category of the podcast. " <>
+      "Picks an episode by chance, so podcasts with many episodes come up more often. " <>
+        "Includes the episode, its podcast and a category of the podcast. " <>
         "The recommendation itself isn't stored, its ID is `random`.",
     responses: [
       ok: Schemas.response("The recommendation", Schemas.RecommendationDocument),
@@ -111,18 +111,7 @@ defmodule PanWeb.Api.RecommendationController do
     ]
 
   def random(conn, _params, _user) do
-    podcast =
-      from(p in Podcast,
-        as: :podcast,
-        where: not p.blocked or is_nil(p.blocked),
-        where:
-          exists(from(c in CategoryPodcast, where: c.podcast_id == parent_as(:podcast).id)) and
-            exists(from(e in Episode, where: e.podcast_id == parent_as(:podcast).id)),
-        order_by: fragment("RANDOM()"),
-        limit: 1,
-        preload: :categories
-      )
-      |> Repo.one()
+    podcast = Podcast.random()
 
     if podcast do
       episode =

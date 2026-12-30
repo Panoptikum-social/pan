@@ -668,11 +668,26 @@ defmodule PanWeb.Podcast do
     Repo.all(Podcast, order_by: :title)
   end
 
+  @doc """
+  A random podcast with a category, or nil. Each episode is a ticket in the
+  draw: diligence is rewarded, a podcast with twice as many episodes comes up
+  twice as often.
+  """
   def random() do
     from(p in Podcast,
-      order_by: fragment("RANDOM()"),
+      as: :podcast,
+      where: p.episodes_count > 0 and (not p.blocked or is_nil(p.blocked)),
+      where:
+        exists(
+          from(cp in "categories_podcasts",
+            where: cp.podcast_id == parent_as(:podcast).id,
+            select: 1
+          )
+        ),
+      # weighted random sampling (Efraimidis and Spirakis)
+      order_by: fragment("-ln(1 - random()) / ?", p.episodes_count),
       limit: 1,
-      preload: [:episodes, :categories]
+      preload: :categories
     )
     |> Repo.one()
   end
