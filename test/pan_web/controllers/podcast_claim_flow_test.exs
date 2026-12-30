@@ -7,7 +7,7 @@ defmodule PanWeb.PodcastClaimFlowTest do
   alias Pan.Repo
   alias PanWeb.{Engagement, Journal, Persona, Podcast, User}
 
-  defp insert_user(attrs \\ []) do
+  defp insert_user(attrs) do
     n = System.unique_integer([:positive])
 
     %User{name: "Claimer", username: "claimflow_#{n}", email: "claimflow_#{n}@example.com"}
