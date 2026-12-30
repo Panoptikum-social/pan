@@ -105,7 +105,7 @@ defmodule PanWeb.Api.UserController do
         user = Repo.preload(user, :personas)
 
         conn
-        |> put_view(MyUserApiView)
+        |> put_view(MyUserView)
         |> render("show.json-api",
           data: user,
           opts: [include: "personas"]
