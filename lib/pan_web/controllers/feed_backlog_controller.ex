@@ -1,5 +1,6 @@
 defmodule PanWeb.FeedBacklogController do
   use PanWeb, :controller
+  alias Pan.Parser
   alias PanWeb.{Feed, FeedBacklog, PageFrontendView}
   require Logger
 
@@ -90,7 +91,7 @@ defmodule PanWeb.FeedBacklogController do
   def import(conn, %{"id" => id}) do
     feed_backlog = Repo.get!(FeedBacklog, id)
 
-    case Pan.Parser.RssFeed.initial_import(feed_backlog.url, id) do
+    case Parser.RssFeed.initial_import(feed_backlog.url, id) do
       {:ok, podcast_id} ->
         conn
         |> put_flash(:info, "Feed imported successfully.")
@@ -100,7 +101,7 @@ defmodule PanWeb.FeedBacklogController do
       # import again
       {:error, {:known_feed, podcast_id}} ->
         conn
-        |> put_flash(:error, Pan.Parser.Podcast.known_feed_message(podcast_id))
+        |> put_flash(:error, Parser.Podcast.known_feed_message(podcast_id))
         |> redirect(to: feed_backlog_path(conn, :show, feed_backlog))
 
       {:error, error} ->
@@ -135,7 +136,7 @@ defmodule PanWeb.FeedBacklogController do
         PanWeb.FeedBacklog.changeset(backlog_feed, %{in_progress: true})
         |> Repo.update()
 
-        Pan.Parser.RssFeed.initial_import(backlog_feed.url, backlog_feed.id)
+        Parser.RssFeed.initial_import(backlog_feed.url, backlog_feed.id)
       rescue
         _ ->
           Logger.error("Error importing: " <> backlog_feed.url)

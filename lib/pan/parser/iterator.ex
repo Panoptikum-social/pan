@@ -76,7 +76,7 @@ defmodule Pan.Parser.Iterator do
   def parse(map, "contributor", [head | tail], guid) do
     contributor_map = Analyzer.call("contributor", [head[:name], head[:attr], head[:value]])
 
-    Pan.Parser.Helpers.deep_merge(map, %{contributors: %{guid => contributor_map}})
+    Helpers.deep_merge(map, %{contributors: %{guid => contributor_map}})
     |> parse("contributor", tail, guid)
   end
 

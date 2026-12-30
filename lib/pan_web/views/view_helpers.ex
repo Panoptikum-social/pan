@@ -1,4 +1,5 @@
 defmodule PanWeb.ViewHelpers do
+  alias HtmlSanitizeEx.Scrubber.MarkdownWithoutImages
   alias PanWeb.Live.Icon
   alias Phoenix.HTML
 
@@ -24,7 +25,7 @@ defmodule PanWeb.ViewHelpers do
       extension: [table: true, strikethrough: true, autolink: true],
       render: [sourcepos: Keyword.get(options, :sourcepos, false)]
     )
-    |> HtmlSanitizeEx.Scrubber.MarkdownWithoutImages.sanitize()
+    |> MarkdownWithoutImages.sanitize()
     |> HTML.raw()
   end
 

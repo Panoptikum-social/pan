@@ -1,6 +1,7 @@
 defmodule Pan.Email do
   import Swoosh.Email
   use Gettext, backend: PanWeb.Gettext
+  alias PanWeb.Router.Helpers, as: Routes
 
   # Languages (#583): login link and verification go out in the current page
   # language (sent during the request), the retention notice in the
@@ -9,7 +10,7 @@ defmodule Pan.Email do
   # Error mails stay English.
 
   def login_link_html_email(token, email_address) do
-    url = PanWeb.Router.Helpers.session_url(PanWeb.Endpoint, :login_via_token, token: token)
+    url = Routes.session_url(PanWeb.Endpoint, :login_via_token, token: token)
 
     new(
       to: email_address,
@@ -41,7 +42,7 @@ defmodule Pan.Email do
   end
 
   defp retention_notice(user, token, reasons, delete_after) do
-    url = PanWeb.Router.Helpers.session_url(PanWeb.Endpoint, :login_via_notice, token: token)
+    url = Routes.session_url(PanWeb.Endpoint, :login_via_notice, token: token)
 
     reason_items =
       Enum.map_join(reasons, fn
@@ -79,7 +80,7 @@ defmodule Pan.Email do
   end
 
   def email_verification_link_html_email(token, email_address) do
-    url = PanWeb.Router.Helpers.session_url(PanWeb.Endpoint, :verify_email, token: token)
+    url = Routes.session_url(PanWeb.Endpoint, :verify_email, token: token)
 
     new(
       to: email_address,
@@ -120,12 +121,10 @@ defmodule Pan.Email do
     do: persona.id |> PanWeb.Persona.language_codes() |> PanWeb.Locale.from_language_codes()
 
   defp persona_claim(token, user, email_address) do
-    profile_url = PanWeb.Router.Helpers.user_frontend_url(PanWeb.Endpoint, :show, user)
+    profile_url = Routes.user_frontend_url(PanWeb.Endpoint, :show, user)
 
     grant_url =
-      PanWeb.Router.Helpers.persona_frontend_url(PanWeb.Endpoint, :grant_access, user,
-        token: token
-      )
+      Routes.persona_frontend_url(PanWeb.Endpoint, :grant_access, user, token: token)
 
     new(
       to: email_address,
@@ -168,9 +167,7 @@ defmodule Pan.Email do
 
   defp podcast_claim(token, user, podcast, email_address) do
     grant_url =
-      PanWeb.Router.Helpers.podcast_frontend_url(PanWeb.Endpoint, :confirm_ownership, podcast,
-        token: token
-      )
+      Routes.podcast_frontend_url(PanWeb.Endpoint, :confirm_ownership, podcast, token: token)
 
     new(
       to: email_address,

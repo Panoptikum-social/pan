@@ -3,7 +3,7 @@ defmodule PanWeb.Live.Podcast.CheckFeed do
   on_mount PanWeb.Live.Auth
 
   alias Pan.FeedProbe
-  alias Pan.Parser.{Download, Feed, Leniency}
+  alias Pan.Parser.{Download, Feed, FeedXml, Leniency, XmlNames}
   alias PanWeb.Component.Pill
   alias PanWeb.Podcast
   import PanWeb.Router.Helpers
@@ -235,7 +235,7 @@ defmodule PanWeb.Live.Podcast.CheckFeed do
          url = String.trim(feed.self_link_url),
          {:ok, %HTTPoison.Response{status_code: 200, body: body}} <-
            Download.get(url, follow_redirect: true),
-         :ok <- Pan.Parser.XmlNames.check(body) do
+         :ok <- XmlNames.check(body) do
       {reads, leniency} = read_by_panoptikum(body, url)
       {:ok, url, CheckMyFeed.check(body, locale: locale), reads, leniency}
     else
@@ -265,7 +265,7 @@ defmodule PanWeb.Live.Podcast.CheckFeed do
   # feed it can't read just leaves the sections out.
   defp read_by_panoptikum(body, url) do
     reads =
-      case Pan.Parser.FeedXml.parse_xml(body, url) do
+      case FeedXml.parse_xml(body, url) do
         {:ok, map} -> map
         {:error, _reason} -> nil
       end

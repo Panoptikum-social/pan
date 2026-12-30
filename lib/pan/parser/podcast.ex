@@ -1,5 +1,5 @@
 defmodule Pan.Parser.Podcast do
-  alias Pan.Parser.{Feed, Language, Persistor, RssFeed}
+  alias Pan.Parser.{Feed, Language, Persistor, PodcastContributor, RssFeed}
   alias Pan.Repo
   alias Pan.Updater.Succession
   alias PanWeb.Podcast
@@ -141,7 +141,7 @@ defmodule Pan.Parser.Podcast do
   def fix_owner(id) do
     with {:ok, feed} <- Feed.get_by_podcast_id(id),
          {:ok, map} <- RssFeed.import_to_map(feed.self_link_url, id) do
-      Pan.Parser.PodcastContributor.get_or_insert(map[:owner], "owner", id)
+      PodcastContributor.get_or_insert(map[:owner], "owner", id)
       {:ok, "Updated owner successfully for #{id}"}
     end
   end

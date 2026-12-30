@@ -284,9 +284,11 @@ defmodule PanWeb.Api.Schemas.MyUser do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource(
+    Schemas.resource(
       "MyUser",
       "user",
       [
@@ -309,19 +311,21 @@ defmodule PanWeb.Api.Schemas.MyUserDocument do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
-  alias PanWeb.Api.Schemas.{MyUser, PlainPersona}
+  alias PanWeb.Api.Schemas
 
   @impl true
-  def schema, do: PanWeb.Api.Schemas.document("MyUserDocument", MyUser, [PlainPersona])
+  def schema, do: Schemas.document("MyUserDocument", Schemas.MyUser, [Schemas.PlainPersona])
 end
 
 defmodule PanWeb.Api.Schemas.Podcast do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource(
+    Schemas.resource(
       "Podcast",
       "podcast",
       [
@@ -422,9 +426,11 @@ defmodule PanWeb.Api.Schemas.PlainEpisode do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource(
+    Schemas.resource(
       "PlainEpisode",
       "episode",
       [
@@ -449,9 +455,11 @@ defmodule PanWeb.Api.Schemas.PlainEnclosure do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource("PlainEnclosure", "enclosure",
+    Schemas.resource("PlainEnclosure", "enclosure",
       "orig-url": :string,
       "file-size": :string,
       "enclosure-type": :string,
@@ -465,9 +473,11 @@ defmodule PanWeb.Api.Schemas.Category do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource("Category", "category", [title: :string], [
+    Schemas.resource("Category", "category", [title: :string], [
       :children,
       :podcasts,
       {:parent, :one}
@@ -491,9 +501,11 @@ defmodule PanWeb.Api.Schemas.PlainCategory do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource("PlainCategory", "category", title: :string)
+    Schemas.resource("PlainCategory", "category", title: :string)
   end
 end
 
@@ -501,9 +513,11 @@ defmodule PanWeb.Api.Schemas.Language do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource("Language", "language",
+    Schemas.resource("Language", "language",
       name: :string,
       shortcode: :string,
       emoji: :string
@@ -515,9 +529,11 @@ defmodule PanWeb.Api.Schemas.PlainEngagement do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource("PlainEngagement", "engagement",
+    Schemas.resource("PlainEngagement", "engagement",
       from: :date,
       until: :date,
       comment: :string,
@@ -553,9 +569,11 @@ defmodule PanWeb.Api.Schemas.PodcastRecommendation do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource("PodcastRecommendation", "recommendation",
+    Schemas.resource("PodcastRecommendation", "recommendation",
       comment: :string,
       "user-name": :string,
       "inserted-at": :datetime
@@ -567,9 +585,11 @@ defmodule PanWeb.Api.Schemas.PlainFeed do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource("PlainFeed", "feed",
+    Schemas.resource("PlainFeed", "feed",
       "self-link-title": :string,
       "self-link-url": :string,
       "next-page-url": :string,
@@ -586,9 +606,11 @@ defmodule PanWeb.Api.Schemas.PlainPodcast do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource("PlainPodcast", "podcast",
+    Schemas.resource("PlainPodcast", "podcast",
       title: :string,
       website: :string,
       description: :string,
@@ -603,9 +625,11 @@ defmodule PanWeb.Api.Schemas.Episode do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource(
+    Schemas.resource(
       "Episode",
       "episode",
       [
@@ -670,9 +694,11 @@ defmodule PanWeb.Api.Schemas.PlainGig do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource("PlainGig", "gig",
+    Schemas.resource("PlainGig", "gig",
       "from-in-s": :integer,
       "until-in-s": :integer,
       comment: :string,
@@ -691,9 +717,11 @@ defmodule PanWeb.Api.Schemas.Chapter do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource(
+    Schemas.resource(
       "Chapter",
       "chapter",
       [
@@ -725,9 +753,11 @@ defmodule PanWeb.Api.Schemas.PlainChapter do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource("PlainChapter", "chapter",
+    Schemas.resource("PlainChapter", "chapter",
       start: :string,
       title: :string
     )
@@ -738,9 +768,11 @@ defmodule PanWeb.Api.Schemas.Enclosure do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource(
+    Schemas.resource(
       "Enclosure",
       "enclosure",
       [
@@ -773,9 +805,11 @@ defmodule PanWeb.Api.Schemas.Feed do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource(
+    Schemas.resource(
       "Feed",
       "feed",
       [
@@ -812,9 +846,11 @@ defmodule PanWeb.Api.Schemas.AlternateFeed do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource(
+    Schemas.resource(
       "AlternateFeed",
       "alternate_feed",
       [
@@ -844,9 +880,11 @@ defmodule PanWeb.Api.Schemas.PlainAlternateFeed do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource("PlainAlternateFeed", "alternate_feed",
+    Schemas.resource("PlainAlternateFeed", "alternate_feed",
       title: :string,
       "orig-url": :string
     )
@@ -969,9 +1007,11 @@ defmodule PanWeb.Api.Schemas.Gig do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource(
+    Schemas.resource(
       "Gig",
       "gig",
       [
@@ -1010,9 +1050,11 @@ defmodule PanWeb.Api.Schemas.Engagement do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource(
+    Schemas.resource(
       "Engagement",
       "engagement",
       [
@@ -1047,9 +1089,11 @@ defmodule PanWeb.Api.Schemas.Delegation do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource(
+    Schemas.resource(
       "Delegation",
       "delegation",
       [
@@ -1119,9 +1163,11 @@ defmodule PanWeb.Api.Schemas.Recommendation do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource(
+    Schemas.resource(
       "Recommendation",
       "recommendation",
       [
@@ -1172,9 +1218,11 @@ defmodule PanWeb.Api.Schemas.User do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource(
+    Schemas.resource(
       "User",
       "user",
       [
@@ -1220,9 +1268,11 @@ defmodule PanWeb.Api.Schemas.PlainUser do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource(
+    Schemas.resource(
       "PlainUser",
       "user",
       [
@@ -1241,10 +1291,11 @@ defmodule PanWeb.Api.Schemas.UserUpdate do
   @behaviour OpenApiSpex.Schema
 
   alias OpenApiSpex.Schema
+  alias PanWeb.Api.Schemas
 
   @impl true
   def schema do
-    registration = PanWeb.Api.Schemas.UserRegistration.schema()
+    registration = Schemas.UserRegistration.schema()
     flags = [:podcaster, :share_subscriptions, :share_follows]
 
     %Schema{
@@ -1264,10 +1315,11 @@ defmodule PanWeb.Api.Schemas.PasswordUpdate do
   @behaviour OpenApiSpex.Schema
 
   alias OpenApiSpex.Schema
+  alias PanWeb.Api.Schemas
 
   @impl true
   def schema do
-    registration = PanWeb.Api.Schemas.UserRegistration.schema()
+    registration = Schemas.UserRegistration.schema()
     passwords = [:password, :password_confirmation]
 
     %Schema{
@@ -1284,10 +1336,12 @@ defmodule PanWeb.Api.Schemas.Session do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
     session =
-      PanWeb.Api.Schemas.resource("Session", "session",
+      Schemas.resource("Session", "session",
         token: :string,
         "created-at": :datetime,
         "valid-for": :string,
@@ -1318,9 +1372,11 @@ defmodule PanWeb.Api.Schemas.Like do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource(
+    Schemas.resource(
       "Like",
       "like",
       [
@@ -1382,9 +1438,11 @@ defmodule PanWeb.Api.Schemas.Follow do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource(
+    Schemas.resource(
       "Follow",
       "follow",
       [
@@ -1434,9 +1492,11 @@ defmodule PanWeb.Api.Schemas.Subscription do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource(
+    Schemas.resource(
       "Subscription",
       "subscription",
       [
@@ -1482,9 +1542,11 @@ defmodule PanWeb.Api.Schemas.Opml do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource(
+    Schemas.resource(
       "Opml",
       "opml",
       [
@@ -1526,9 +1588,11 @@ defmodule PanWeb.Api.Schemas.FeedBacklog do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource(
+    Schemas.resource(
       "FeedBacklog",
       "feed_backlog",
       [

@@ -1,11 +1,12 @@
 defmodule PanWeb.Admin.QueryBuilder do
   import Ecto.Query
   alias Pan.Repo
+  alias Pan.Search
 
   def delete(model, record) do
     # a persona's gigs/engagements go with it, episode/podcast docs still
     # list them
-    copy_ids = if model == PanWeb.Persona, do: Pan.Search.Persona.copy_ids(record.id)
+    copy_ids = if model == PanWeb.Persona, do: Search.Persona.copy_ids(record.id)
 
     Repo.delete(record)
     if model == PanWeb.Podcast, do: PanWeb.Podcast.clear_lonely_namesake(record.title)
@@ -16,7 +17,7 @@ defmodule PanWeb.Admin.QueryBuilder do
       search_module.delete_index(record.id)
     end
 
-    if copy_ids, do: Pan.Search.Persona.reset_copies(copy_ids)
+    if copy_ids, do: Search.Persona.reset_copies(copy_ids)
   end
 
   @doc """
@@ -35,29 +36,29 @@ defmodule PanWeb.Admin.QueryBuilder do
 
   # podcast and episode docs carry copies of category titles
   defp reset_copies(PanWeb.Category, id, %{title: _}) do
-    Pan.Search.Category.reset_podcasts(Pan.Search.Category.podcast_ids(id))
+    Search.Category.reset_podcasts(Search.Category.podcast_ids(id))
   end
 
   # episode and persona docs carry copies of the podcast title; episodes of
   # a (un)blocked podcast have to leave (re-enter) the index with it
   defp reset_copies(PanWeb.Podcast, id, changes) when is_map_key(changes, :title) do
-    Pan.Search.Episode.reset_for_podcast(id)
-    Pan.Search.Persona.reset(Pan.Search.Persona.ids_for_podcast(id))
+    Search.Episode.reset_for_podcast(id)
+    Search.Persona.reset(Search.Persona.ids_for_podcast(id))
   end
 
   defp reset_copies(PanWeb.Podcast, id, %{blocked: _}) do
-    Pan.Search.Episode.reset_for_podcast(id)
+    Search.Episode.reset_for_podcast(id)
   end
 
   # episode and podcast docs carry copies of persona names
   defp reset_copies(PanWeb.Persona, id, %{name: _}) do
-    Pan.Search.Persona.reset_copies(Pan.Search.Persona.copy_ids(id))
+    Search.Persona.reset_copies(Search.Persona.copy_ids(id))
   end
 
   defp reset_copies(_model, _id, _changes), do: :ok
 
   # e.g. PanWeb.Category -> Pan.Search.Category (may not exist)
-  defp search_module(model), do: Module.concat(Pan.Search, model |> Module.split() |> List.last())
+  defp search_module(model), do: Module.concat(Search, model |> Module.split() |> List.last())
 
   def load(model, criteria, cols) do
     from(r in model)

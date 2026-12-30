@@ -1,6 +1,7 @@
 defmodule PanWeb.Auth do
   import Plug.Conn
   import Bcrypt, only: [verify_pass: 2, no_user_verify: 0]
+  alias Pan.Parser.MyDateTime
   alias Pan.Repo
   alias PanWeb.User
 
@@ -149,7 +150,7 @@ defmodule PanWeb.Auth do
     user
     |> Ecto.Changeset.change(
       email_verified: true,
-      last_login_at: Pan.Parser.MyDateTime.now(),
+      last_login_at: MyDateTime.now(),
       marked_for_deletion_at: nil
     )
     |> Repo.update!()

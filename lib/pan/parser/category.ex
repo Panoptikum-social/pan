@@ -1,6 +1,9 @@
 defmodule Pan.Parser.Category do
   import Ecto.Query
+  alias Pan.Parser.Helpers
+  alias Pan.Parser.Iterator
   alias Pan.Parser.SsrfGuard
+  alias Pan.Parser.XmlNames
   alias Pan.Repo
   alias PanWeb.{Category, CategoryMapping}
 
@@ -109,15 +112,15 @@ defmodule Pan.Parser.Category do
             HTTPoison.get!(feed.self_link_url, headers, options)
 
           feed_map =
-            Pan.Parser.Helpers.fix_encoding(feed_xml)
-            |> Pan.Parser.Helpers.remove_doctype()
-            |> Pan.Parser.Helpers.remove_duplicate_xml_declarations()
-            |> Pan.Parser.Helpers.normalize_nbsp()
+            Helpers.fix_encoding(feed_xml)
+            |> Helpers.remove_doctype()
+            |> Helpers.remove_duplicate_xml_declarations()
+            |> Helpers.normalize_nbsp()
 
-          :ok = Pan.Parser.XmlNames.check(feed_map)
+          :ok = XmlNames.check(feed_map)
           feed_map = Quinn.parse(feed_map)
 
-          map = Pan.Parser.Iterator.parse(%{}, feed_map)
+          map = Iterator.parse(%{}, feed_map)
           podcast = Pan.Repo.preload(feed, :podcast).podcast
           Pan.Parser.Category.persist_many(map[:categories], podcast)
         catch

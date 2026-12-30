@@ -1,4 +1,5 @@
 defmodule Pan.Parser.Helpers do
+  alias HtmlSanitizeEx.Scrubber.BasicHTMLReduced
   alias Pan.Parser.MyDateTime
   require Logger
 
@@ -573,7 +574,7 @@ defmodule Pan.Parser.Helpers do
   def scrub(value) when is_nil(value), do: ""
 
   def scrub(value) when is_binary(value) do
-    HtmlSanitizeEx.Scrubber.BasicHTMLReduced.sanitize(value)
+    BasicHTMLReduced.sanitize(value)
   rescue
     # mochiweb raises for invalid Unicode codepoints (e.g. &#2013265935;) —
     # RuntimeError on older mochiweb, FunctionClauseError in :mochiutf8

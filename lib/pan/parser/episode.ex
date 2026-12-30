@@ -1,5 +1,6 @@
 defmodule Pan.Parser.Episode do
   import Ecto.Query
+  alias HtmlSanitizeEx.Scrubber.BasicHTMLReduced
   alias Pan.Parser.{Author, Chapter, Contributor, Enclosure}
   alias Pan.Repo
   require Logger
@@ -127,8 +128,8 @@ defmodule Pan.Parser.Episode do
     for episode <- episodes do
       episode
       |> PanWeb.Episode.changeset(%{
-        description: HtmlSanitizeEx.Scrubber.BasicHTMLReduced.sanitize(episode.description),
-        summary: HtmlSanitizeEx.Scrubber.BasicHTMLReduced.sanitize(episode.summary)
+        description: BasicHTMLReduced.sanitize(episode.description),
+        summary: BasicHTMLReduced.sanitize(episode.summary)
       })
       |> Repo.update()
     end

@@ -1,6 +1,7 @@
 defmodule PanWeb.Live.Moderation.Moderate do
   use PanWeb, :moderation_live_view
   on_mount PanWeb.Live.AssignUserAndAdmin
+  alias Pan.Parser.RssFeed
   alias PanWeb.Admin.ModerationGrid
   alias PanWeb.Admin.ModerationLabels
   alias PanWeb.{CategoryPodcast, Feed, Moderation, Podcast}
@@ -104,7 +105,7 @@ defmodule PanWeb.Live.Moderation.Moderate do
     socket =
       case Feed.clean_and_direct_matching(url) do
         nil ->
-          case Pan.Parser.RssFeed.initial_import(url) do
+          case RssFeed.initial_import(url) do
             {:ok, podcast_id} ->
               CategoryPodcast.get_or_insert(category_id, podcast_id)
               podcast = Podcast.get_by_id(podcast_id)

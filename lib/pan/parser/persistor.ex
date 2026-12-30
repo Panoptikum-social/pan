@@ -1,5 +1,6 @@
 defmodule Pan.Parser.Persistor do
   alias Pan.Repo
+  alias Pan.Search
   alias PanWeb.Image
   import Pan.Parser.MyDateTime, only: [now: 0]
 
@@ -71,7 +72,7 @@ defmodule Pan.Parser.Persistor do
       if map[:episodes] do
         Episode.persist_many(map.episodes, podcast)
         # new episodes bring new gigs, i.e. new episode_ids in persona docs
-        Pan.Search.Persona.reset(Pan.Search.Persona.ids_for_podcast(podcast.id))
+        Search.Persona.reset(Search.Persona.ids_for_podcast(podcast.id))
       end
 
       Feed.update_with_redirect_target(podcast.id, map[:new_feed_url])
@@ -108,8 +109,8 @@ defmodule Pan.Parser.Persistor do
     feed_map = Map.drop(map[:feed], [:alternate_feeds])
     alternate_feeds_map = map[:feed][:alternate_feeds]
 
-    episode_podcast_data = Pan.Search.Episode.podcast_data(podcast.id)
-    persona_ids = Pan.Search.Persona.ids_for_podcast(podcast.id)
+    episode_podcast_data = Search.Episode.podcast_data(podcast.id)
+    persona_ids = Search.Persona.ids_for_podcast(podcast.id)
     {:ok, feed} = Feed.get_by_podcast_id(podcast.id)
     shared_feed = PanWeb.Feed.other_feed_with_same_url(feed)
 
@@ -118,13 +119,13 @@ defmodule Pan.Parser.Persistor do
       result =
         continue_update_from_feed(podcast, map, feed_map, alternate_feeds_map, image_url, opts)
 
-      if Pan.Search.Episode.podcast_data(podcast.id) != episode_podcast_data do
-        Pan.Search.Episode.reset_for_podcast(podcast.id)
+      if Search.Episode.podcast_data(podcast.id) != episode_podcast_data do
+        Search.Episode.reset_for_podcast(podcast.id)
       end
 
       # personas before and after: gigs/engagements may have been added or
       # dropped, and the podcast title in their docs may have changed
-      Pan.Search.Persona.reset(persona_ids ++ Pan.Search.Persona.ids_for_podcast(podcast.id))
+      Search.Persona.reset(persona_ids ++ Search.Persona.ids_for_podcast(podcast.id))
 
       result
     else

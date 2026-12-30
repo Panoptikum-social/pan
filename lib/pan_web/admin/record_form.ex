@@ -2,6 +2,7 @@ defmodule PanWeb.Admin.RecordForm do
   use PanWeb, :live_component
 
   alias Pan.Repo
+  alias PanWeb.Admin.QueryBuilder
   alias PanWeb.Endpoint
 
   import PanWeb.CoreComponents
@@ -70,7 +71,7 @@ defmodule PanWeb.Admin.RecordForm do
 
     case response do
       {:ok, saved_record} ->
-        PanWeb.Admin.QueryBuilder.update_index(model, saved_record, changeset.changes)
+        QueryBuilder.update_index(model, saved_record, changeset.changes)
 
         send(
           self(),

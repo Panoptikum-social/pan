@@ -1,5 +1,6 @@
 defmodule Pan.OpmlParser.Opml do
   alias Pan.OpmlParser.{FeedBacklog, Iterator}
+  alias Pan.Parser.Helpers
   alias Pan.Parser.XmlNames
   require Logger
 
@@ -26,10 +27,10 @@ defmodule Pan.OpmlParser.Opml do
     # directly attacker-controlled — strip any DOCTYPE before it reaches
     # xmerl. See Pan.Parser.Helpers.remove_doctype/1 for why.
     feed_xml =
-      Pan.Parser.Helpers.fix_encoding(feed_xml)
-      |> Pan.Parser.Helpers.remove_doctype()
-      |> Pan.Parser.Helpers.remove_duplicate_xml_declarations()
-      |> Pan.Parser.Helpers.normalize_nbsp()
+      Helpers.fix_encoding(feed_xml)
+      |> Helpers.remove_doctype()
+      |> Helpers.remove_duplicate_xml_declarations()
+      |> Helpers.normalize_nbsp()
 
     try do
       with :ok <- XmlNames.check(feed_xml),

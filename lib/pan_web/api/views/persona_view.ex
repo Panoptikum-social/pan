@@ -1,6 +1,7 @@
 defmodule PanWeb.Api.PersonaView do
   use PanWeb, :view
   use JaSerializer.PhoenixView
+  alias PanWeb.Api.Helpers
 
   def type(_, _), do: "persona"
 
@@ -29,7 +30,7 @@ defmodule PanWeb.Api.PersonaView do
     api_persona_url(conn, :show, persona)
   end
 
-  def email(persona, conn), do: PanWeb.Api.Helpers.persona_email(persona, conn)
+  def email(persona, conn), do: Helpers.persona_email(persona, conn)
 
   def orig_image_url(persona, _conn) do
     persona.image_url
@@ -39,6 +40,7 @@ end
 defmodule PanWeb.Api.PlainPersonaView do
   use PanWeb, :view
   use JaSerializer.PhoenixView
+  alias PanWeb.Api.Helpers
 
   def type(_, _), do: "persona"
 
@@ -59,7 +61,7 @@ defmodule PanWeb.Api.PlainPersonaView do
     api_persona_url(conn, :show, persona)
   end
 
-  def email(persona, conn), do: PanWeb.Api.Helpers.persona_email(persona, conn)
+  def email(persona, conn), do: Helpers.persona_email(persona, conn)
 
   def orig_image_url(persona, _conn) do
     persona.image_url

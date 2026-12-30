@@ -1,6 +1,7 @@
 defmodule PanWeb.Podcast do
   use PanWeb, :model
   import Pan.Parser.MyDateTime, only: [now: 0, time_shift: 2, time_diff: 3]
+  alias Pan.Parser.Download
   alias Pan.{Repo, Search}
   require Logger
 
@@ -928,13 +929,13 @@ defmodule PanWeb.Podcast do
 
     feed_status_code =
       case Pan.Parser.Feed.get_by_podcast_id(dp.id) do
-        {:ok, feed} -> probe_url(&Pan.Parser.Download.get/2, feed.self_link_url)
+        {:ok, feed} -> probe_url(&Download.get/2, feed.self_link_url)
         {:error, _reason} -> nil
       end
 
     # HEAD only: the status code is all we need, and a GET would download
     # the entire audio file.
-    episode_status_code = probe_url(&Pan.Parser.Download.head/2, Enum.at(dp.episodes, 0).url)
+    episode_status_code = probe_url(&Download.head/2, Enum.at(dp.episodes, 0).url)
 
     dp
     |> Map.put(:feed_status_code, feed_status_code)

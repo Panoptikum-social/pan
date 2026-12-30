@@ -16,13 +16,16 @@ Config.CSWH: Cross-Site Websocket Hijacking,lib/pan_web/endpoint.ex:40,3F9997A
 Config.CSWH: Cross-Site Websocket Hijacking,lib/pan_web/endpoint.ex:41,5D82996
 Config.TLSVerify: TLS Certificate Verification Disabled,daten/DATA/phoenix/pan/lib/pan/parser/category.ex:96,2501EDB
 Config.TLSVerify: TLS Certificate Verification Disabled,daten/DATA/phoenix/pan/lib/pan/updater/feed.ex:33,703A72C
+Config.TLSVerify: TLS Certificate Verification Disabled,lib/pan/parser/category.ex:99,5A0F745
 Crypto.WeakHash: Weak or Inappropriate Hash,lib/pan/parser/helpers.ex:618,41F5493
 Crypto.WeakHash: Weak or Inappropriate Hash,lib/pan/parser/helpers.ex:619,8C2511
 Crypto.WeakHash: Weak or Inappropriate Hash,lib/pan/parser/helpers.ex:620,2AF16A
 Crypto.WeakHash: Weak or Inappropriate Hash,lib/pan/parser/helpers.ex:621,61916A3
 Crypto.WeakHash: Weak or Inappropriate Hash,lib/pan_web/api/helpers.ex:46,78F48DD
 Crypto.WeakHash: Weak or Inappropriate Hash,lib/pan_web/api/helpers.ex:66,1D6DEEC
+Crypto.WeakHash: Weak or Inappropriate Hash,lib/pan_web/api/helpers.ex:67,96E6E6
 DOS.ModuleConcat: Atom Creation in Dynamic Module Names,lib/pan_web/admin/query_builder.ex:60,531FE94
+DOS.ModuleConcat: Atom Creation in Dynamic Module Names,lib/pan_web/admin/query_builder.ex:61,2600D1
 DOS.Regex: Potential Resource Risk in Dynamic Regex Compilation,lib/pan/parser/leniency.ex:55,19E0F31
 DOS.StringToAtom: Unsafe `String.to_atom`,lib/pan_web/admin/index_grid.ex:88,250802
 DOS.StringToAtom: Unsafe `String.to_atom`,lib/pan_web/admin/index_grid.ex:104,4B3A245
@@ -40,6 +43,7 @@ DOS.StringToAtom: Unsafe `String.to_atom`,lib/pan_web/live/admin/opml/index.ex:5
 DOS.StringToAtom: Unsafe `String.to_atom`,lib/pan_web/live/admin/podcast/stale.ex:39,2CAD667
 DOS.StringToAtom: Unsafe `String.to_atom`,lib/pan_web/live/admin/podcast/stale.ex:40,5D7A379
 SQL.Query: SQL injection,lib/pan_web/live/admin/data_browser/db_index.ex:16,5937EBD
+SQL.Query: SQL injection,lib/pan_web/live/admin/data_browser/db_index.ex:17,7933197
 SQL.Query: SQL injection,lib/pan_web/models/podcast_duplicates.ex:34,2EF63F0
 SQL.Query: SQL injection,lib/pan_web/models/podcast_merge.ex:227,4976B6C
 SQL.Query: SQL injection,lib/pan_web/models/podcast_merge.ex:241,3231AE5
@@ -52,6 +56,7 @@ Traversal.FileModule: Directory Traversal in `File.cp`,lib/pan_web/controllers/o
 Traversal.FileModule: Directory Traversal in `File.cp`,lib/pan_web/frontend_controller/opml_frontend_controller.ex:27,945C29
 Traversal.FileModule: Directory Traversal in `File.mkdir_p!`,lib/pan_web/controllers/opml_controller.ex:30,77E43A8
 Traversal.FileModule: Directory Traversal in `File.mkdir_p!`,lib/pan_web/models/image.ex:82,20EFB84
+Traversal.FileModule: Directory Traversal in `File.mkdir_p!`,lib/pan_web/models/image.ex:83,7F6AF52
 Traversal.FileModule: Directory Traversal in `File.mkdir_p`,lib/pan_web/api/controllers/opml_controller.ex:41,46C2E71
 Traversal.FileModule: Directory Traversal in `File.mkdir_p`,lib/pan_web/api/controllers/opml_controller.ex:90,4C49720
 Traversal.FileModule: Directory Traversal in `File.mkdir_p`,lib/pan_web/controllers/image_controller.ex:19,4630BFE
@@ -61,6 +66,7 @@ Traversal.FileModule: Directory Traversal in `File.mkdir_p`,lib/pan_web/frontend
 Traversal.FileModule: Directory Traversal in `File.read!`,lib/pan_web/live/icon.ex:150,6F95CF1
 Traversal.FileModule: Directory Traversal in `File.read`,lib/pan/opml_parser/opml.ex:14,3281D13
 Traversal.FileModule: Directory Traversal in `File.read`,lib/pan/opml_parser/opml.ex:15,344A648
+Traversal.FileModule: Directory Traversal in `File.read`,lib/pan/opml_parser/opml.ex:15,549FA79
 Traversal.FileModule: Directory Traversal in `File.rm`,lib/pan/feed_probe.ex:103,728630E
 Traversal.FileModule: Directory Traversal in `File.rm`,lib/pan/feed_probe.ex:112,39E9739
 Traversal.FileModule: Directory Traversal in `File.rm`,lib/pan/feed_probe.ex:185,72D72E4
@@ -73,12 +79,14 @@ Traversal.FileModule: Directory Traversal in `File.rm`,lib/pan_web/controllers/o
 Traversal.FileModule: Directory Traversal in `File.rm`,lib/pan_web/controllers/opml_controller.ex:81,4BDAC45
 Traversal.FileModule: Directory Traversal in `File.rm`,lib/pan_web/frontend_controller/opml_frontend_controller.ex:61,46A272A
 Traversal.FileModule: Directory Traversal in `File.rm`,lib/pan_web/models/image.ex:61,14F806B
+Traversal.FileModule: Directory Traversal in `File.rm`,lib/pan_web/models/image.ex:62,EA3948
 Traversal.FileModule: Directory Traversal in `File.write!`,lib/pan/feed_probe.ex:94,7A3F48F
 Traversal.FileModule: Directory Traversal in `File.write!`,lib/pan/feed_probe.ex:103,7B051CC
 Traversal.FileModule: Directory Traversal in `File.write!`,lib/pan/feed_probe.ex:183,4D07C85
 Traversal.FileModule: Directory Traversal in `File.write!`,lib/pan/feed_probe.ex:192,5E74245
 Traversal.FileModule: Directory Traversal in `File.write!`,lib/pan/feed_probe.ex:193,5F7A46F
 Traversal.FileModule: Directory Traversal in `File.write!`,lib/pan_web/models/image.ex:83,629A55B
+Traversal.FileModule: Directory Traversal in `File.write!`,lib/pan_web/models/image.ex:84,132CC1A
 Traversal.SendFile: Directory Traversal in `send_file`,lib/pan_web/frontend_controller/invoice_frontend_controller.ex:21,3AD5907
 Traversal.SendFile: Directory Traversal in `send_file`,lib/pan_web/frontend_controller/opml_frontend_controller.ex:81,4D6E7B6
 XSS.Raw: XSS,lib/pan/activity_pub/view.ex:17,F8DFC4
@@ -105,7 +113,9 @@ XSS.Raw: XSS,lib/pan_web/live/search.ex:321,7DF295E
 XSS.Raw: XSS,lib/pan_web/templates/podcast_frontend/grant_ownership.html.heex:6,1B4718B
 XSS.Raw: XSS,lib/pan_web/views/layout_view.ex:11,40E1FFB
 XSS.Raw: XSS,lib/pan_web/views/view_helpers.ex:9,3DDBD31
+XSS.Raw: XSS,lib/pan_web/views/view_helpers.ex:10,52BCF98
 XSS.Raw: XSS,lib/pan_web/views/view_helpers.ex:22,2D7FAE
 XSS.Raw: XSS,lib/pan_web/views/view_helpers.ex:28,C3EC09
+XSS.Raw: XSS,lib/pan_web/views/view_helpers.ex:29,26F1EC1
 XSS.SendResp: XSS in `send_resp`,lib/pan_web/frontend_controller/qrcode_frontend_controller.ex:12,695DBDA
 XSS.SendResp: XSS in `send_resp`,lib/pan_web/frontend_controller/qrcode_frontend_controller.ex:22,22248B7

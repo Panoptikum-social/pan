@@ -2,6 +2,7 @@ defmodule PanWeb.Category do
   use PanWeb, :model
   alias Pan.{Repo, Search}
   alias PanWeb.{Category, CategoryMapping, Community, Follow, Like}
+  alias PanWeb.Live.Icon
 
   schema "categories" do
     field(:title, :string)
@@ -36,7 +37,7 @@ defmodule PanWeb.Category do
     |> cast(params, [:title, :parent_id, :full_text, :apple, :icon, :color])
     |> validate_required([:title])
     |> validate_change(:icon, fn :icon, icon ->
-      if PanWeb.Live.Icon.exists?(icon), do: [], else: [icon: "is not a Tabler icon"]
+      if Icon.exists?(icon), do: [], else: [icon: "is not a Tabler icon"]
     end)
     |> validate_inclusion(:color, @colors)
   end

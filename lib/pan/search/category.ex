@@ -1,5 +1,6 @@
 defmodule Pan.Search.Category do
   alias Pan.Repo
+  alias Pan.Search.ReflagQueue
   import Ecto.Query, only: [from: 2]
   alias PanWeb.Category
   require Logger
@@ -69,7 +70,7 @@ defmodule Pan.Search.Category do
   re-flagging for Pan.Job.PushMissingSearchIndex (Pan.Search.ReflagQueue),
   as a big category spans millions of episodes.
   """
-  def reset_podcasts(podcast_ids), do: Pan.Search.ReflagQueue.add(podcast_ids)
+  def reset_podcasts(podcast_ids), do: ReflagQueue.add(podcast_ids)
 
   def delete_index(id) do
     %{index: "categories", id: id}

@@ -1,5 +1,6 @@
 defmodule PanWeb.Feed do
   use PanWeb, :model
+  alias Pan.Parser.MyDateTime
   alias Pan.Repo
   alias PanWeb.{AlternateFeed, Category, Feed, Podcast}
 
@@ -186,7 +187,7 @@ defmodule PanWeb.Feed do
     })
 
     from(p in Podcast, where: p.id == ^feed.podcast_id)
-    |> Repo.update_all(set: [next_update: Pan.Parser.MyDateTime.now()])
+    |> Repo.update_all(set: [next_update: MyDateTime.now()])
 
     feed
     |> Feed.changeset(%{

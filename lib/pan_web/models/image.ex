@@ -1,5 +1,6 @@
 defmodule PanWeb.Image do
   use PanWeb, :model
+  alias Pan.Parser.Download
   alias Pan.Repo
   alias PanWeb.{Image, Persona, Podcast}
   require Logger
@@ -75,7 +76,7 @@ defmodule PanWeb.Image do
     with {:ok, url} <- not_empty(url),
          {:ok, _} <- not_empty(URI.parse(url).host),
          {:ok, url} <- starts_with_http(url),
-         {:ok, response} <- URI.encode(url) |> Pan.Parser.Download.get(),
+         {:ok, response} <- URI.encode(url) |> Download.get(),
          {:ok, _} <- not_empty(response.body),
          {:ok, path} <- extract_path(response),
          {:ok, filename} <- not_empty(Path.basename(path)) do

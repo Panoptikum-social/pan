@@ -1,6 +1,7 @@
 defmodule PanWeb.Live.Admin.Databrowser.DbIndex do
   use PanWeb, :admin_live_view
 
+  alias Ecto.Adapters.SQL
   alias PanWeb.Admin.Naming
   require Integer
 
@@ -13,7 +14,7 @@ defmodule PanWeb.Live.Admin.Databrowser.DbIndex do
     table_name = Naming.table_name(assigns.model)
 
     response =
-      Ecto.Adapters.SQL.query(
+      SQL.query(
         Pan.Repo,
         "SELECT indexname, indexdef FROM pg_indexes WHERE tablename = '#{table_name}' ORDER BY indexname;"
       )

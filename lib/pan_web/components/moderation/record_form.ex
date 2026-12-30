@@ -6,6 +6,7 @@ defmodule PanWeb.Component.Moderation.RecordForm do
   alias Pan.Repo
   alias PanWeb.Admin.ColumnsFilter
   alias PanWeb.Admin.Naming
+  alias PanWeb.Admin.QueryBuilder
 
   alias PanWeb.Component.Moderation.NumberField
 
@@ -63,7 +64,7 @@ defmodule PanWeb.Component.Moderation.RecordForm do
 
     case response do
       {:ok, saved_record} ->
-        PanWeb.Admin.QueryBuilder.update_index(model, saved_record, changeset.changes)
+        QueryBuilder.update_index(model, saved_record, changeset.changes)
         send(self(), {:saved, %{message: saved_message(model, record_state)}})
         {:noreply, socket}
 

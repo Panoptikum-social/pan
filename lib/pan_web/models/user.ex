@@ -1,6 +1,8 @@
 defmodule PanWeb.User do
   use PanWeb, :model
+  alias Pan.Parser.MyDateTime
   alias Pan.Repo
+  alias PanWeb.Admin.QueryBuilder
 
   alias PanWeb.{
     Category,
@@ -471,7 +473,7 @@ defmodule PanWeb.User do
     )
   end
 
-  defp days_ago(days), do: NaiveDateTime.add(Pan.Parser.MyDateTime.now(), -days, :day)
+  defp days_ago(days), do: NaiveDateTime.add(MyDateTime.now(), -days, :day)
 
   # Every filter restricts the users further, so a list of filters is an AND.
   # `search` is a text that has to be contained in the username or the email.
@@ -539,7 +541,7 @@ defmodule PanWeb.User do
   def mark_for_deletion(ids) do
     {count, _} =
       from(u in regular_users(), where: u.id in ^ids and is_nil(u.marked_for_deletion_at))
-      |> Repo.update_all(set: [marked_for_deletion_at: Pan.Parser.MyDateTime.now()])
+      |> Repo.update_all(set: [marked_for_deletion_at: MyDateTime.now()])
 
     count
   end
@@ -627,7 +629,7 @@ defmodule PanWeb.User do
   def delete_deletable(ids) do
     from(u in retention_query([:deletable]), where: u.id in ^ids)
     |> Repo.all()
-    |> Enum.map(&PanWeb.Admin.QueryBuilder.delete(User, &1))
+    |> Enum.map(&QueryBuilder.delete(User, &1))
     |> length()
   end
 end

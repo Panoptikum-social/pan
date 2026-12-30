@@ -1,4 +1,5 @@
 defmodule PanWeb.Api.Helpers do
+  alias JaSerializer.Builder.PaginationLinks
   alias PanWeb.Api.ErrorView
   import Phoenix.Controller, only: [put_view: 2, render: 2, render: 3]
   import Plug.Conn, only: [put_status: 2, halt: 1, put_private: 3]
@@ -38,7 +39,7 @@ defmodule PanWeb.Api.Helpers do
 
   def pagination_links(base_url, {page, size, total_pages}, conn) do
     %{number: page, size: size, total: total_pages, base_url: base_url}
-    |> JaSerializer.Builder.PaginationLinks.build(conn)
+    |> PaginationLinks.build(conn)
   end
 
   @redacted "redacted"
