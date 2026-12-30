@@ -99,7 +99,9 @@ defmodule Pan.MixProject do
       {:swoosh, "~> 1.21"},
       {:gen_smtp, "~> 1.3.0"},
       # Markdown parser
-      {:mdex, "~> 0.13"},
+      {:mdex, "~> 0.16"},
+      # the parser behind mdex (NIF, precompiled)
+      {:mdex_native, "~> 0.5"},
       # Jsonapi.org serializer
       {:ja_serializer, "~> 0.15"},
       # OpenAPI 3 spec of the JSON API, generated from the controllers

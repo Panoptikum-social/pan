@@ -204,7 +204,16 @@ defmodule Pan.FeedProbe do
 
   defp first_bytes(url, hops) do
     headers = [{"Range", "bytes=0-#{@audio_bytes - 1}"}, {"User-Agent", @user_agent}]
-    options = [stream_to: self(), async: :once, recv_timeout: 10_000, timeout: 10_000]
+
+    # no pool: hackney would reuse the connection after a redirect, and with it
+    # the id, so the redirect's late AsyncEnd would end the next download
+    options = [
+      stream_to: self(),
+      async: :once,
+      recv_timeout: 10_000,
+      timeout: 10_000,
+      hackney: [pool: false]
+    ]
 
     with :ok <- SsrfGuard.check(url),
          {:ok, %HTTPoison.AsyncResponse{id: id} = response} <-
