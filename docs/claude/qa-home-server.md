@@ -1,4 +1,4 @@
-The QA Docker stack (DOCKER.md, docker-compose.yml) runs on the user's home server, reached as port 4001 of the home server (by its LAN name or IP). The user pulls `main` there and runs `docker compose build && docker compose up -d`; `.env` should have `PAN_HOST=<the home server's LAN name>`.
+The QA Docker stack (docs/DOCKER.md, docker-compose.yml) runs on the user's home server, reached as port 4001 of the home server (by its LAN name or IP). The user pulls `main` there and runs `docker compose build && docker compose up -d`; `.env` should have `PAN_HOST=<the home server's LAN name>`.
 
 **Why:** prod (panoptikum.social) sends HSTS with includeSubdomains, so browsers force `qa.panoptikum.social:4001` to https, which QA doesn't serve (found 2026-10-19). QA's endpoint uses `check_origin: :conn` (debf88a7) so name and IP both work for websockets.
 

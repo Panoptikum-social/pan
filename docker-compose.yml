@@ -38,7 +38,7 @@ services:
       - db_data:/var/lib/postgresql/data
       # seeds a baseline schema + demo data on first init (empty data dir
       # only) — running the full migration history from a truly empty DB
-      # fails partway through, see DOCKER.md
+      # fails partway through, see docs/DOCKER.md
       - ./materials/pan_dev.sql.gz:/docker-entrypoint-initdb.d/01-pan_dev.sql.gz:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]

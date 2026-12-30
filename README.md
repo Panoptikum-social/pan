@@ -52,7 +52,7 @@ If you are interested and want to get in touch, write an email to [Stefan](mailt
 ## 🐳 QA environment
 
 To stand up a disposable QA deployment on a separate server via Docker
-Compose, see [DOCKER.md](DOCKER.md).
+Compose, see [docs/DOCKER.md](docs/DOCKER.md).
 
 ### ✨ Bonus
 
@@ -98,7 +98,7 @@ by others. Thank you.
 
 * [Linux Mint](https://linuxmint.com) — development OS
 * [Visual Studio Code](https://code.visualstudio.com) — editor
-* [Docker](https://www.docker.com) & [Docker Compose](https://docs.docker.com/compose/) — QA environment, see [DOCKER.md](DOCKER.md)
+* [Docker](https://www.docker.com) & [Docker Compose](https://docs.docker.com/compose/) — QA environment, see [docs/DOCKER.md](docs/DOCKER.md)
 * [Node.js](https://nodejs.org) & [npm](https://www.npmjs.com) — frontend asset tooling
 * [esbuild](https://esbuild.github.io) — JS bundling
 * [Credo](https://hexdocs.pm/credo) — static code analysis
