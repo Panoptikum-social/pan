@@ -1,7 +1,17 @@
 defmodule PanWeb.Api.UserController do
   use PanWeb, :controller
   use JaSerializer
-  alias PanWeb.{Api.Helpers, Api.MyUserView, User}
+  use OpenApiSpex.ControllerSpecs
+  alias PanWeb.{Api.Helpers, Api.MyUserView, Api.Schemas, User}
+
+  tags ["users"]
+
+  # not part of the OpenAPI spec yet (#768)
+  operation :index, false
+  operation :show, false
+  operation :my, false
+  operation :update_password, false
+  operation :update_user, false
 
   def action(conn, _) do
     apply(__MODULE__, action_name(conn), [conn, conn.params, conn.assigns.current_user])
@@ -138,6 +148,20 @@ defmodule PanWeb.Api.UserController do
         |> render(:errors, data: changeset)
     end
   end
+
+  operation :create,
+    operation_id: "createUser",
+    summary: "Sign up",
+    description:
+      "Creates a user and sends a verification link to the email address. " <>
+        "A token is only available once the address is verified.",
+    request_body:
+      {"The new user", %{"application/json" => [], "application/x-www-form-urlencoded" => []},
+       Schemas.UserRegistration, required: true},
+    responses: [
+      ok: Schemas.response("The new user", Schemas.MyUserDocument),
+      unprocessable_entity: Schemas.response("Invalid parameters", Schemas.ErrorDocument)
+    ]
 
   def create(conn, params, _user) do
     changeset = User.registration_changeset(%User{}, params)

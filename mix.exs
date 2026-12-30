@@ -102,6 +102,8 @@ defmodule Pan.MixProject do
       {:mdex, "~> 0.13"},
       # Jsonapi.org serializer
       {:ja_serializer, "~> 0.15"},
+      # OpenAPI 3 spec of the JSON API, generated from the controllers
+      {:open_api_spex, "~> 3.22"},
       # See https://github.com/nurugger07/inflex/pull/99, why we have to pull this from githab
       {:inflex, github: "warmwaffles/inflex", branch: "master", override: true},
       # Unicode converter

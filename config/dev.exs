@@ -43,6 +43,9 @@ config :pan, :children, [
   PanWeb.Endpoint
 ]
 
+# Rebuild the OpenAPI spec on every request, so it follows code changes
+config :open_api_spex, :cache_adapter, OpenApiSpex.Plug.NoneCache
+
 # Set a higher stacktrace during development.
 config :phoenix, :stacktrace_depth, 20
 

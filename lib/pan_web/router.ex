@@ -52,11 +52,19 @@ defmodule PanWeb.Router do
 
   pipeline :api do
     plug(:accepts, ["json"])
+    plug(OpenApiSpex.Plug.PutApiSpec, module: PanWeb.Api.ApiSpec)
   end
 
   pipeline :admin_layout do
     plug(:put_layout, html: {PanWeb.LayoutView, :admin})
     plug(PanWeb.Locale, force: "en")
+  end
+
+  # not in :json_api, which only accepts the JSON:API media type
+  scope "/jsonapi" do
+    pipe_through(:api)
+
+    get("/openapi.json", OpenApiSpex.Plug.RenderSpec, [])
   end
 
   scope "/jsonapi", PanWeb.Api, as: :api do

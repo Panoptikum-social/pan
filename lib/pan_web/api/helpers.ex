@@ -46,6 +46,6 @@ defmodule PanWeb.Api.Helpers do
       :crypto.hash(:md5, json)
       |> Base.encode16()
 
-    Plug.Conn.put_resp_header(conn, "ETag", md5_hash)
+    Plug.Conn.put_resp_header(conn, "etag", md5_hash)
   end
 end

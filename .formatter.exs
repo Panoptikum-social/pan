@@ -1,6 +1,6 @@
 [
   plugins: [Phoenix.LiveView.HTMLFormatter],
-  import_deps: [:ecto, :ecto_sql, :phoenix],
+  import_deps: [:ecto, :ecto_sql, :open_api_spex, :phoenix],
   inputs: [
     ".claude.exs",
     "*.{heex,ex,exs}",

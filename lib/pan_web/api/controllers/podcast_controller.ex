@@ -1,9 +1,11 @@
 defmodule PanWeb.Api.PodcastController do
   use PanWeb, :controller
   use JaSerializer
+  use OpenApiSpex.ControllerSpecs
 
   alias PanWeb.{
     Api.Helpers,
+    Api.Schemas,
     ApiRequestError,
     Episode,
     FormerPodcast,
@@ -18,12 +20,32 @@ defmodule PanWeb.Api.PodcastController do
   import Pan.Parser.MyDateTime,
     only: [now: 0, time_shift: 2, time_diff: 3, in_the_past?: 1]
 
+  tags ["podcasts"]
+
+  # not part of the OpenAPI spec yet (#768)
+  operation :trigger_update, false
+  operation :trigger_episode_update, false
+  operation :i_like, false
+  operation :i_follow, false
+  operation :i_subscribed, false
+  operation :also_listened_to, false
+  operation :also_liked, false
+
   # the two endpoints wisspod.de polls, for the moderators' API error page
   plug(:record_errors when action in [:show, :trigger_episode_update])
 
   def action(conn, _) do
     apply(__MODULE__, action_name(conn), [conn, conn.params, conn.assigns.current_user])
   end
+
+  operation :index,
+    operation_id: "listPodcasts",
+    summary: "All podcasts, latest additions first",
+    description: "Includes categories, engagements, contributors and languages.",
+    parameters: [page: Schemas.page_parameter()],
+    responses: [
+      ok: Schemas.response("Podcasts", Schemas.PodcastListDocument)
+    ]
 
   def index(conn, params, _user) do
     page =
@@ -71,6 +93,33 @@ defmodule PanWeb.Api.PodcastController do
       opts: [page: links, include: "categories,engagements,contributors,languages"]
     )
   end
+
+  operation :show,
+    operation_id: "getPodcast",
+    summary: "A podcast with its episodes",
+    description:
+      "Includes a page of episodes (latest first) with their enclosures, categories, " <>
+        "languages, engagements, contributors, recommendations and feeds.",
+    parameters: [
+      id: [in: :path, type: :integer, required: true, description: "Panoptikum ID"],
+      page: Schemas.page_parameter("Pagination of the episodes")
+    ],
+    responses: [
+      ok:
+        Schemas.response("The podcast", Schemas.PodcastDocument,
+          headers: %{
+            "ETag" => %OpenApiSpex.Header{
+              description: "MD5 hash of the content; a HEAD request returns it without the body",
+              schema: %OpenApiSpex.Schema{type: :string}
+            }
+          }
+        ),
+      not_found:
+        Schemas.response(
+          "No such podcast; after a merge, `meta.new_id` of the error is the podcast's new ID",
+          Schemas.ErrorDocument
+        )
+    ]
 
   def show(conn, %{"id" => id} = params, _user) do
     page =
@@ -288,6 +337,14 @@ defmodule PanWeb.Api.PodcastController do
     end
   end
 
+  operation :last_updated,
+    operation_id: "listLastUpdatedPodcasts",
+    summary: "Podcasts by their latest episode, newest first",
+    parameters: [page: Schemas.page_parameter()],
+    responses: [
+      ok: Schemas.response("Podcasts", Schemas.PodcastListDocument)
+    ]
+
   def last_updated(conn, params, _user) do
     page =
       if is_map(params["page"]) do
@@ -342,6 +399,13 @@ defmodule PanWeb.Api.PodcastController do
     )
   end
 
+  operation :most_subscribed,
+    operation_id: "listMostSubscribedPodcasts",
+    summary: "The 10 podcasts with the most subscriptions",
+    responses: [
+      ok: Schemas.response("Podcasts", Schemas.PodcastListDocument)
+    ]
+
   def most_subscribed(conn, _params, _user) do
     podcasts =
       from(p in Podcast,
@@ -354,6 +418,13 @@ defmodule PanWeb.Api.PodcastController do
     render(conn, "index.json-api", data: podcasts)
   end
 
+  operation :most_liked,
+    operation_id: "listMostLikedPodcasts",
+    summary: "The 10 podcasts with the most likes",
+    responses: [
+      ok: Schemas.response("Podcasts", Schemas.PodcastListDocument)
+    ]
+
   def most_liked(conn, _params, _user) do
     podcasts =
       from(p in Podcast,
@@ -365,6 +436,19 @@ defmodule PanWeb.Api.PodcastController do
 
     render(conn, "index.json-api", data: podcasts)
   end
+
+  operation :search,
+    operation_id: "searchPodcasts",
+    summary: "Search podcasts",
+    description: "Includes categories, engagements, contributors and languages.",
+    parameters: [
+      filter: [in: :query, type: :string, required: true, description: "The search term"],
+      page: Schemas.page_parameter()
+    ],
+    responses: [
+      ok: Schemas.response("Podcasts", Schemas.PodcastListDocument),
+      not_found: Schemas.response("Nothing found", Schemas.ErrorDocument)
+    ]
 
   def search(conn, params, _user) do
     page =

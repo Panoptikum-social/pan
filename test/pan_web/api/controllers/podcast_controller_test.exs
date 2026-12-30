@@ -2,10 +2,26 @@ defmodule PanWeb.Api.PodcastControllerTest do
   use PanWeb.ConnCase
 
   import Ecto.Query, only: [from: 2]
+  import OpenApiSpex.TestAssertions
   import Pan.Parser.MyDateTime, only: [now: 0, time_shift: 2]
 
   alias Pan.Repo
-  alias PanWeb.{ApiRequestError, Category, Feed, FormerPodcast, Podcast, User}
+
+  alias PanWeb.{
+    Api.ApiSpec,
+    ApiRequestError,
+    Category,
+    Enclosure,
+    Engagement,
+    Episode,
+    Feed,
+    FormerPodcast,
+    Language,
+    Persona,
+    Podcast,
+    Recommendation,
+    User
+  }
 
   defp insert_user(_context) do
     user =
@@ -45,7 +61,119 @@ defmodule PanWeb.Api.PodcastControllerTest do
 
   defp first_error(conn, status), do: json_response(conn, status)["errors"] |> List.first()
 
+  # one of everything the podcast endpoints include
+  defp insert_full_podcast(user) do
+    unique = System.unique_integer([:positive])
+
+    podcast =
+      insert_podcast(%{
+        description: "About tests",
+        latest_episode_publishing_date: time_shift(now(), hours: -1),
+        publication_frequency: 7.5,
+        last_error_occured: now()
+      })
+      |> Ecto.Changeset.change(
+        subscriptions_count: 1_000_000,
+        likes_count: 1_000_000,
+        unique_identifier: Ecto.UUID.generate()
+      )
+      |> Repo.update!()
+
+    episode =
+      Repo.insert!(%Episode{
+        podcast_id: podcast.id,
+        title: "Episode",
+        link: "https://example.com/1",
+        publishing_date: now(),
+        duration: "01:02:03"
+      })
+
+    Repo.insert!(%Enclosure{episode_id: episode.id, url: "https://example.com/1.mp3"})
+    Repo.insert!(%Feed{podcast_id: podcast.id, self_link_url: "https://example.com/#{unique}"})
+    Repo.insert!(%Recommendation{podcast_id: podcast.id, user_id: user.id, comment: "Nice"})
+    persona = Repo.insert!(%Persona{pid: "persona-#{unique}", name: "Host"})
+
+    Repo.insert!(%Engagement{
+      podcast_id: podcast.id,
+      persona_id: persona.id,
+      role: "host",
+      from: ~D[2020-01-01]
+    })
+
+    category = Repo.insert!(%Category{title: "Category #{unique}"})
+    language = Repo.insert!(%Language{name: "Language #{unique}", shortcode: "x#{unique}"})
+    Repo.insert_all("categories_podcasts", [%{category_id: category.id, podcast_id: podcast.id}])
+    Repo.insert_all("languages_podcasts", [%{language_id: language.id, podcast_id: podcast.id}])
+
+    podcast
+  end
+
+  defp get_with_spec(conn, path) do
+    conn
+    |> put_req_header("accept", "application/vnd.api+json")
+    |> get(path)
+    |> OpenApiSpex.Plug.PutApiSpec.call(ApiSpec)
+  end
+
+  defp included_types(response), do: response["included"] |> Enum.map(& &1["type"]) |> Enum.uniq()
+
   setup [:insert_user]
+
+  # searchPodcasts needs Manticore, so only its schema is shared with the others
+  describe "responses match the OpenAPI spec" do
+    test "show", %{conn: conn, user: user} do
+      podcast = insert_full_podcast(user)
+      conn = get_with_spec(conn, "/jsonapi/podcasts/#{podcast.id}")
+
+      # every included type has to be there, or its schema isn't checked
+      assert conn |> json_response(200) |> included_types() |> Enum.sort() ==
+               ~w(category enclosure engagement episode feed language persona recommendation)
+
+      assert_operation_response(conn, "getPodcast")
+    end
+
+    test "show, for a podcast without anything", %{conn: conn} do
+      conn = get_with_spec(conn, "/jsonapi/podcasts/#{insert_podcast(%{}).id}")
+
+      assert json_response(conn, 200)
+      assert_operation_response(conn, "getPodcast")
+    end
+
+    test "show, 404 for unknown and merged podcasts", %{conn: conn} do
+      Repo.insert!(%FormerPodcast{id: 999_999_996, title: "Old Show", new_id: 42})
+
+      for id <- [999_999_999, 999_999_996] do
+        conn = get_with_spec(conn, "/jsonapi/podcasts/#{id}")
+        assert json_response(conn, 404)
+        assert_operation_response(conn, "getPodcast")
+      end
+    end
+
+    test "index", %{conn: conn, user: user} do
+      insert_full_podcast(user)
+      conn = get_with_spec(conn, "/jsonapi/podcasts?page[number]=1&page[size]=1")
+
+      assert conn |> json_response(200) |> included_types() |> Enum.sort() ==
+               ~w(category engagement language persona)
+
+      assert_operation_response(conn, "listPodcasts")
+    end
+
+    test "last_updated, most_subscribed and most_liked", %{conn: conn, user: user} do
+      podcast = insert_full_podcast(user)
+
+      for {path, operation_id} <- [
+            {"last_updated", "listLastUpdatedPodcasts"},
+            {"most_subscribed", "listMostSubscribedPodcasts"},
+            {"most_liked", "listMostLikedPodcasts"}
+          ] do
+        conn = get_with_spec(conn, "/jsonapi/podcasts/#{path}")
+        ids = Enum.map(json_response(conn, 200)["data"], & &1["id"])
+        assert to_string(podcast.id) in ids
+        assert_operation_response(conn, operation_id)
+      end
+    end
+  end
 
   describe "trigger_update/3" do
     test "returns 429 when the podcast was manually updated less than 5 minutes ago", %{
