@@ -26,7 +26,7 @@ msgstr ""
 msgid "%{username} is now a curator of this community."
 msgstr ""
 
-#: lib/pan_web/live/moderation/moderate.ex:246
+#: lib/pan_web/live/moderation/moderate.ex:250
 #, elixir-autogen, elixir-format
 msgid "...or search for an existing Panoptikum podcast by title"
 msgstr ""
@@ -41,7 +41,7 @@ msgstr ""
 msgid "API errors of the last 24 hours"
 msgstr ""
 
-#: lib/pan_web/live/moderation/moderate.ex:272
+#: lib/pan_web/live/moderation/moderate.ex:276
 #, elixir-autogen, elixir-format
 msgid "Add"
 msgstr ""
@@ -51,7 +51,7 @@ msgstr ""
 msgid "Add feed"
 msgstr ""
 
-#: lib/pan_web/live/moderation/moderate.ex:263
+#: lib/pan_web/live/moderation/moderate.ex:267
 #, elixir-autogen, elixir-format
 msgid "Already in your moderation"
 msgstr ""
@@ -82,7 +82,7 @@ msgstr ""
 msgid "Back to the moderation"
 msgstr ""
 
-#: lib/pan_web/components/moderation/record_form.ex:139
+#: lib/pan_web/components/moderation/record_form.ex:140
 #, elixir-autogen, elixir-format
 msgid "Boolean Fields"
 msgstr ""
@@ -117,7 +117,7 @@ msgstr ""
 msgid "Curators of my communities"
 msgstr ""
 
-#: lib/pan_web/components/moderation/record_form.ex:127
+#: lib/pan_web/components/moderation/record_form.ex:128
 #, elixir-autogen, elixir-format
 msgid "Date & Time Fields"
 msgstr ""
@@ -193,7 +193,7 @@ msgstr ""
 msgid "Listing Feeds for Podcast %{podcast}"
 msgstr ""
 
-#: lib/pan_web/live/moderation/moderate.ex:280
+#: lib/pan_web/live/moderation/moderate.ex:284
 #, elixir-autogen, elixir-format
 msgid "Listing Podcasts"
 msgstr ""
@@ -240,7 +240,7 @@ msgstr ""
 msgid "No user \"%{username}\" found."
 msgstr ""
 
-#: lib/pan_web/components/moderation/record_form.ex:115
+#: lib/pan_web/components/moderation/record_form.ex:116
 #, elixir-autogen, elixir-format
 msgid "Numeric Fields"
 msgstr ""
@@ -356,13 +356,13 @@ msgstr ""
 msgid "Restore a previous URL"
 msgstr ""
 
-#: lib/pan_web/components/moderation/record_form.ex:178
+#: lib/pan_web/components/moderation/record_form.ex:179
 #, elixir-autogen, elixir-format
 msgid "Save"
 msgstr ""
 
-#: lib/pan_web/admin/index_grid.ex:529
-#: lib/pan_web/admin/moderation_grid.ex:365
+#: lib/pan_web/admin/index_grid.ex:531
+#: lib/pan_web/admin/moderation_grid.ex:367
 #, elixir-autogen, elixir-format
 msgid "Search mode"
 msgstr ""
@@ -382,12 +382,12 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: lib/pan_web/components/moderation/record_form.ex:154
+#: lib/pan_web/components/moderation/record_form.ex:155
 #, elixir-autogen, elixir-format
 msgid "String Fields"
 msgstr ""
 
-#: lib/pan_web/components/moderation/record_form.ex:166
+#: lib/pan_web/components/moderation/record_form.ex:167
 #, elixir-autogen, elixir-format
 msgid "Text Fields"
 msgstr ""
@@ -426,7 +426,7 @@ msgstr ""
 msgid "This podcast/category combination is not within your moderations."
 msgstr ""
 
-#: lib/pan_web/components/moderation/record_form.ex:109
+#: lib/pan_web/components/moderation/record_form.ex:110
 #, elixir-autogen, elixir-format
 msgid "This record is not valid. Please check the errors below!"
 msgstr ""
@@ -441,20 +441,20 @@ msgstr ""
 msgid "You don't follow every community you moderate."
 msgstr ""
 
-#: lib/pan_web/admin/index_grid.ex:541
-#: lib/pan_web/admin/moderation_grid.ex:377
+#: lib/pan_web/admin/index_grid.ex:543
+#: lib/pan_web/admin/moderation_grid.ex:379
 #, elixir-autogen, elixir-format
 msgid "contains"
 msgstr ""
 
-#: lib/pan_web/admin/index_grid.ex:538
-#: lib/pan_web/admin/moderation_grid.ex:374
+#: lib/pan_web/admin/index_grid.ex:540
+#: lib/pan_web/admin/moderation_grid.ex:376
 #, elixir-autogen, elixir-format
 msgid "ends with"
 msgstr ""
 
-#: lib/pan_web/admin/index_grid.ex:532
-#: lib/pan_web/admin/moderation_grid.ex:368
+#: lib/pan_web/admin/index_grid.ex:534
+#: lib/pan_web/admin/moderation_grid.ex:370
 #, elixir-autogen, elixir-format
 msgid "exact"
 msgstr ""
@@ -474,8 +474,8 @@ msgstr ""
 msgid "none"
 msgstr ""
 
-#: lib/pan_web/admin/index_grid.ex:535
-#: lib/pan_web/admin/moderation_grid.ex:371
+#: lib/pan_web/admin/index_grid.ex:537
+#: lib/pan_web/admin/moderation_grid.ex:373
 #, elixir-autogen, elixir-format
 msgid "starts with"
 msgstr ""

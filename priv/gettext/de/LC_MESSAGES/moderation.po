@@ -26,7 +26,7 @@ msgstr "%{model} aktualisiert."
 msgid "%{username} is now a curator of this community."
 msgstr "%{username} ist jetzt Kurator:in dieser Community."
 
-#: lib/pan_web/live/moderation/moderate.ex:246
+#: lib/pan_web/live/moderation/moderate.ex:250
 #, elixir-autogen, elixir-format
 msgid "...or search for an existing Panoptikum podcast by title"
 msgstr "... oder nach einem Podcast suchen, den Panoptikum schon kennt (Titel)"
@@ -41,7 +41,7 @@ msgstr "API-Fehler in %{category}"
 msgid "API errors of the last 24 hours"
 msgstr "API-Fehler der letzten 24 Stunden"
 
-#: lib/pan_web/live/moderation/moderate.ex:272
+#: lib/pan_web/live/moderation/moderate.ex:276
 #, elixir-autogen, elixir-format
 msgid "Add"
 msgstr "Hinzufügen"
@@ -51,7 +51,7 @@ msgstr "Hinzufügen"
 msgid "Add feed"
 msgstr "Feed hinzufügen"
 
-#: lib/pan_web/live/moderation/moderate.ex:263
+#: lib/pan_web/live/moderation/moderate.ex:267
 #, elixir-autogen, elixir-format
 msgid "Already in your moderation"
 msgstr "Schon in Ihrer Moderation"
@@ -82,7 +82,7 @@ msgstr "Zuweisen fehlgeschlagen."
 msgid "Back to the moderation"
 msgstr "Zurück zur Moderation"
 
-#: lib/pan_web/components/moderation/record_form.ex:139
+#: lib/pan_web/components/moderation/record_form.ex:140
 #, elixir-autogen, elixir-format
 msgid "Boolean Fields"
 msgstr "Ja/Nein-Felder"
@@ -117,7 +117,7 @@ msgstr "Kurator:innen"
 msgid "Curators of my communities"
 msgstr "Kurator:innen meiner Communities"
 
-#: lib/pan_web/components/moderation/record_form.ex:127
+#: lib/pan_web/components/moderation/record_form.ex:128
 #, elixir-autogen, elixir-format
 msgid "Date & Time Fields"
 msgstr "Datums- und Zeitfelder"
@@ -193,7 +193,7 @@ msgstr "Episoden des Podcasts %{podcast}"
 msgid "Listing Feeds for Podcast %{podcast}"
 msgstr "Feeds des Podcasts %{podcast}"
 
-#: lib/pan_web/live/moderation/moderate.ex:280
+#: lib/pan_web/live/moderation/moderate.ex:284
 #, elixir-autogen, elixir-format
 msgid "Listing Podcasts"
 msgstr "Podcasts"
@@ -240,7 +240,7 @@ msgstr "Keine fehlgeschlagenen API-Anfragen in den letzten 24 Stunden."
 msgid "No user \"%{username}\" found."
 msgstr "Kein:e Benutzer:in „%{username}“ gefunden."
 
-#: lib/pan_web/components/moderation/record_form.ex:115
+#: lib/pan_web/components/moderation/record_form.ex:116
 #, elixir-autogen, elixir-format
 msgid "Numeric Fields"
 msgstr "Zahlenfelder"
@@ -356,13 +356,13 @@ msgstr "Wiederherstellen"
 msgid "Restore a previous URL"
 msgstr "Eine frühere URL wiederherstellen"
 
-#: lib/pan_web/components/moderation/record_form.ex:178
+#: lib/pan_web/components/moderation/record_form.ex:179
 #, elixir-autogen, elixir-format
 msgid "Save"
 msgstr "Speichern"
 
-#: lib/pan_web/admin/index_grid.ex:529
-#: lib/pan_web/admin/moderation_grid.ex:365
+#: lib/pan_web/admin/index_grid.ex:531
+#: lib/pan_web/admin/moderation_grid.ex:367
 #, elixir-autogen, elixir-format
 msgid "Search mode"
 msgstr "Suchmodus"
@@ -382,12 +382,12 @@ msgstr "Auf der Website zeigen"
 msgid "Status"
 msgstr "Status"
 
-#: lib/pan_web/components/moderation/record_form.ex:154
+#: lib/pan_web/components/moderation/record_form.ex:155
 #, elixir-autogen, elixir-format
 msgid "String Fields"
 msgstr "Textfelder (kurz)"
 
-#: lib/pan_web/components/moderation/record_form.ex:166
+#: lib/pan_web/components/moderation/record_form.ex:167
 #, elixir-autogen, elixir-format
 msgid "Text Fields"
 msgstr "Textfelder (lang)"
@@ -426,7 +426,7 @@ msgstr "Das ist keine Ihrer Moderationen."
 msgid "This podcast/category combination is not within your moderations."
 msgstr "Diese Kombination aus Podcast und Kategorie gehört nicht zu Ihren Moderationen."
 
-#: lib/pan_web/components/moderation/record_form.ex:109
+#: lib/pan_web/components/moderation/record_form.ex:110
 #, elixir-autogen, elixir-format
 msgid "This record is not valid. Please check the errors below!"
 msgstr "Dieser Eintrag ist nicht gültig. Bitte prüfen Sie die Fehler unten!"
@@ -441,20 +441,20 @@ msgstr "Sie moderieren diese Community nicht."
 msgid "You don't follow every community you moderate."
 msgstr "Sie folgen nicht allen Communities, die Sie moderieren."
 
-#: lib/pan_web/admin/index_grid.ex:541
-#: lib/pan_web/admin/moderation_grid.ex:377
+#: lib/pan_web/admin/index_grid.ex:543
+#: lib/pan_web/admin/moderation_grid.ex:379
 #, elixir-autogen, elixir-format
 msgid "contains"
 msgstr "enthält"
 
-#: lib/pan_web/admin/index_grid.ex:538
-#: lib/pan_web/admin/moderation_grid.ex:374
+#: lib/pan_web/admin/index_grid.ex:540
+#: lib/pan_web/admin/moderation_grid.ex:376
 #, elixir-autogen, elixir-format
 msgid "ends with"
 msgstr "endet mit"
 
-#: lib/pan_web/admin/index_grid.ex:532
-#: lib/pan_web/admin/moderation_grid.ex:368
+#: lib/pan_web/admin/index_grid.ex:534
+#: lib/pan_web/admin/moderation_grid.ex:370
 #, elixir-autogen, elixir-format
 msgid "exact"
 msgstr "genau"
@@ -474,8 +474,8 @@ msgstr "gibt es nicht mehr"
 msgid "none"
 msgstr "keine"
 
-#: lib/pan_web/admin/index_grid.ex:535
-#: lib/pan_web/admin/moderation_grid.ex:371
+#: lib/pan_web/admin/index_grid.ex:537
+#: lib/pan_web/admin/moderation_grid.ex:373
 #, elixir-autogen, elixir-format
 msgid "starts with"
 msgstr "beginnt mit"
