@@ -30,19 +30,19 @@ defmodule PanWeb.PodcastDeprecatedTest do
     test "shows status codes, also behind redirects, and recommends by them" do
       Application.put_env(:pan, :ssrf_guard_allowed_hosts, ["localhost"])
       on_exit(fn -> Application.delete_env(:pan, :ssrf_guard_allowed_hosts) end)
-      {:ok, _} = TestServer.start()
-      moved = TestServer.url("/moved.mp3")
+      {:ok, _} = TestServer.HTTP.start()
+      moved = TestServer.HTTP.url("/moved.mp3")
 
-      TestServer.add("/feed", via: :get, to: &Plug.Conn.resp(&1, 404, ""))
+      TestServer.HTTP.handle("/feed", method: :get, to: &Plug.Conn.resp(&1, 404, ""))
 
-      TestServer.add("/1.mp3",
-        via: :head,
+      TestServer.HTTP.handle("/1.mp3",
+        method: :head,
         to: &(&1 |> Plug.Conn.put_resp_header("location", moved) |> Plug.Conn.resp(302, ""))
       )
 
-      TestServer.add("/moved.mp3", via: :head, to: &Plug.Conn.resp(&1, 410, ""))
+      TestServer.HTTP.handle("/moved.mp3", method: :head, to: &Plug.Conn.resp(&1, 410, ""))
 
-      probed = TestServer.url() |> insert_retired_podcast() |> probe()
+      probed = TestServer.HTTP.url() |> insert_retired_podcast() |> probe()
 
       assert probed.feed_status_code == 404
       assert probed.episode_status_code == 410

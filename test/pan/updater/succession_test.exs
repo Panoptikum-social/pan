@@ -14,7 +14,7 @@ defmodule Pan.Updater.SuccessionTest do
   setup do
     Application.put_env(:pan, :ssrf_guard_allowed_hosts, ["localhost"])
     on_exit(fn -> Application.delete_env(:pan, :ssrf_guard_allowed_hosts) end)
-    {:ok, _} = TestServer.start()
+    {:ok, _} = TestServer.HTTP.start()
 
     podcast =
       Repo.insert!(%Podcast{
@@ -29,7 +29,7 @@ defmodule Pan.Updater.SuccessionTest do
       Repo.insert!(%Feed{
         podcast_id: podcast.id,
         no_headers_available: true,
-        self_link_url: TestServer.url("/feed.xml")
+        self_link_url: TestServer.HTTP.url("/feed.xml")
       })
 
     for title <- ["Old 1", "Old 2", "Old 3", "Old 4"] do
@@ -67,17 +67,18 @@ defmodule Pan.Updater.SuccessionTest do
   end
 
   defp redirect(path, to) do
-    location = TestServer.url(to)
+    location = TestServer.HTTP.url(to)
 
-    TestServer.add(path,
-      via: :get,
+    TestServer.HTTP.handle(path,
+      method: :get,
       to: fn conn ->
         conn |> Plug.Conn.put_resp_header("location", location) |> Plug.Conn.resp(301, "")
       end
     )
   end
 
-  defp serve(path, body), do: TestServer.add(path, via: :get, to: &Plug.Conn.resp(&1, 200, body))
+  defp serve(path, body),
+    do: TestServer.HTTP.handle(path, method: :get, to: &Plug.Conn.resp(&1, 200, body))
 
   defp feed_url(feed), do: Repo.get!(Feed, feed.id).self_link_url
   defp backlog_urls, do: from(b in FeedBacklog, select: b.url) |> Repo.all()
@@ -96,8 +97,8 @@ defmodule Pan.Updater.SuccessionTest do
 
       assert {:ok, _message} = Pan.Updater.Podcast.import_new_episodes(podcast)
 
-      assert feed_url(feed) == TestServer.url("/feed.xml")
-      assert TestServer.url("/sixers.xml") in backlog_urls()
+      assert feed_url(feed) == TestServer.HTTP.url("/feed.xml")
+      assert TestServer.HTTP.url("/sixers.xml") in backlog_urls()
       refute "New 1" in episode_titles(podcast)
 
       podcast = Repo.get!(Podcast, podcast.id)
@@ -112,7 +113,7 @@ defmodule Pan.Updater.SuccessionTest do
 
       assert {:ok, _message} = Pan.Updater.Podcast.import_new_episodes(podcast)
 
-      assert feed_url(feed) == TestServer.url("/renamed.xml")
+      assert feed_url(feed) == TestServer.HTTP.url("/renamed.xml")
       assert "New 1" in episode_titles(podcast)
       assert backlog_urls() == []
     end
@@ -127,7 +128,7 @@ defmodule Pan.Updater.SuccessionTest do
 
       log = capture_log(fn -> Pan.Updater.Podcast.import_new_episodes(podcast) end)
       assert log =~ "ReviewNeeded"
-      assert feed_url(feed) == TestServer.url("/feed.xml")
+      assert feed_url(feed) == TestServer.HTTP.url("/feed.xml")
       assert backlog_urls() == []
 
       # the test server answers each route once
@@ -148,7 +149,7 @@ defmodule Pan.Updater.SuccessionTest do
       podcast: podcast,
       feed: feed
     } do
-      new_feed_url = TestServer.url("/sixers.xml")
+      new_feed_url = TestServer.HTTP.url("/sixers.xml")
 
       serve(
         "/feed.xml",
@@ -163,13 +164,13 @@ defmodule Pan.Updater.SuccessionTest do
 
       assert {:ok, _message} = Pan.Updater.Podcast.import_new_episodes(podcast)
 
-      assert feed_url(feed) == TestServer.url("/feed.xml")
+      assert feed_url(feed) == TestServer.HTTP.url("/feed.xml")
       assert "Last 1" in episode_titles(podcast)
       assert new_feed_url in backlog_urls()
     end
 
     test "announcing a page that isn't a feed is not saved", %{podcast: podcast, feed: feed} do
-      new_feed_url = TestServer.url("/landing")
+      new_feed_url = TestServer.HTTP.url("/landing")
 
       serve(
         "/feed.xml",
@@ -184,12 +185,12 @@ defmodule Pan.Updater.SuccessionTest do
 
       assert {:ok, _message} = Pan.Updater.Podcast.import_new_episodes(podcast)
 
-      assert feed_url(feed) == TestServer.url("/feed.xml")
+      assert feed_url(feed) == TestServer.HTTP.url("/feed.xml")
       assert backlog_urls() == []
     end
 
     test "announcing the same show at a new address is saved", %{podcast: podcast, feed: feed} do
-      new_feed_url = TestServer.url("/moved.xml")
+      new_feed_url = TestServer.HTTP.url("/moved.xml")
 
       serve(
         "/feed.xml",
@@ -218,7 +219,7 @@ defmodule Pan.Updater.SuccessionTest do
 
     assert {:error, message} = Pan.Parser.Podcast.update_from_feed(podcast, skip_episodes: true)
     assert message =~ "a different show"
-    assert feed_url(feed) == TestServer.url("/feed.xml")
+    assert feed_url(feed) == TestServer.HTTP.url("/feed.xml")
     assert Repo.get!(Podcast, podcast.id).title == "Holding Court"
   end
 end

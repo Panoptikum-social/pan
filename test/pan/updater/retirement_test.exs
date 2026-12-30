@@ -14,8 +14,8 @@ defmodule Pan.Updater.RetirementTest do
   setup do
     Application.put_env(:pan, :ssrf_guard_allowed_hosts, ["localhost"])
     on_exit(fn -> Application.delete_env(:pan, :ssrf_guard_allowed_hosts) end)
-    {:ok, _} = TestServer.start()
-    TestServer.add("/feed.xml", via: :get, to: &Plug.Conn.resp(&1, 404, "Not Found"))
+    {:ok, _} = TestServer.HTTP.start()
+    TestServer.HTTP.handle("/feed.xml", method: :get, to: &Plug.Conn.resp(&1, 404, "Not Found"))
     :ok
   end
 
@@ -32,7 +32,7 @@ defmodule Pan.Updater.RetirementTest do
 
     # no_headers_available skips the HEAD check
     %Feed{podcast_id: podcast.id, no_headers_available: true}
-    |> Feed.changeset(%{self_link_url: TestServer.url("/feed.xml")})
+    |> Feed.changeset(%{self_link_url: TestServer.HTTP.url("/feed.xml")})
     |> Repo.insert!()
 
     podcast

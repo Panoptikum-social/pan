@@ -30,7 +30,7 @@ defmodule Pan.Updater.RedirectTest do
   setup do
     Application.put_env(:pan, :ssrf_guard_allowed_hosts, ["localhost"])
     on_exit(fn -> Application.delete_env(:pan, :ssrf_guard_allowed_hosts) end)
-    {:ok, _} = TestServer.start()
+    {:ok, _} = TestServer.HTTP.start()
 
     podcast =
       %Podcast{}
@@ -45,7 +45,7 @@ defmodule Pan.Updater.RedirectTest do
     # reach the server
     feed =
       %Feed{podcast_id: podcast.id, no_headers_available: true}
-      |> Feed.changeset(%{self_link_url: TestServer.url("/feed.xml")})
+      |> Feed.changeset(%{self_link_url: TestServer.HTTP.url("/feed.xml")})
       |> Repo.insert!()
 
     %{podcast: podcast, feed: feed}
@@ -53,10 +53,10 @@ defmodule Pan.Updater.RedirectTest do
 
   # the plug runs in the server process, so the URL is built up front
   defp redirect(path, to, status \\ 301) do
-    location = TestServer.url(to)
+    location = TestServer.HTTP.url(to)
 
-    TestServer.add(path,
-      via: :get,
+    TestServer.HTTP.handle(path,
+      method: :get,
       to: fn conn ->
         conn
         |> Plug.Conn.put_resp_header("location", location)
@@ -66,7 +66,7 @@ defmodule Pan.Updater.RedirectTest do
   end
 
   defp serve(path, body) do
-    TestServer.add(path, via: :get, to: &Plug.Conn.resp(&1, 200, body))
+    TestServer.HTTP.handle(path, method: :get, to: &Plug.Conn.resp(&1, 200, body))
   end
 
   defp feed_url(feed), do: Repo.get!(Feed, feed.id).self_link_url
@@ -85,7 +85,7 @@ defmodule Pan.Updater.RedirectTest do
 
       assert {:error, _} = Pan.Updater.Podcast.import_new_episodes(podcast)
 
-      assert feed_url(feed) == TestServer.url("/feed.xml")
+      assert feed_url(feed) == TestServer.HTTP.url("/feed.xml")
       assert alternate_urls(feed) == []
     end
 
@@ -95,8 +95,8 @@ defmodule Pan.Updater.RedirectTest do
 
       assert {:ok, _} = Pan.Updater.Podcast.import_new_episodes(podcast)
 
-      assert feed_url(feed) == TestServer.url("/new-feed.xml")
-      assert alternate_urls(feed) == [TestServer.url("/feed.xml")]
+      assert feed_url(feed) == TestServer.HTTP.url("/new-feed.xml")
+      assert alternate_urls(feed) == [TestServer.HTTP.url("/feed.xml")]
     end
 
     test "a 307 temporary redirect is followed like any other", %{podcast: podcast, feed: feed} do
@@ -105,19 +105,19 @@ defmodule Pan.Updater.RedirectTest do
 
       assert {:ok, _} = Pan.Updater.Podcast.import_new_episodes(podcast)
 
-      assert feed_url(feed) == TestServer.url("/new-feed.xml")
+      assert feed_url(feed) == TestServer.HTTP.url("/new-feed.xml")
     end
 
     test "a redirect without a location header is a feed error", %{
       podcast: podcast,
       feed: feed
     } do
-      TestServer.add("/feed.xml", via: :get, to: &Plug.Conn.resp(&1, 302, ""))
+      TestServer.HTTP.handle("/feed.xml", method: :get, to: &Plug.Conn.resp(&1, 302, ""))
 
       assert {:error, "redirect without location"} =
                Pan.Updater.Podcast.import_new_episodes(podcast)
 
-      assert feed_url(feed) == TestServer.url("/feed.xml")
+      assert feed_url(feed) == TestServer.HTTP.url("/feed.xml")
       assert Repo.get!(Podcast, podcast.id).failure_count == 1
     end
 
@@ -135,7 +135,7 @@ defmodule Pan.Updater.RedirectTest do
       assert {:ok, message} = Pan.Updater.Podcast.import_new_episodes(podcast)
       assert message =~ "nothing to do"
 
-      assert feed_url(feed) == TestServer.url("/new-feed.xml")
+      assert feed_url(feed) == TestServer.HTTP.url("/new-feed.xml")
     end
   end
 
@@ -149,7 +149,7 @@ defmodule Pan.Updater.RedirectTest do
 
       assert {:error, _} = Pan.Parser.Podcast.update_from_feed(podcast)
 
-      assert feed_url(feed) == TestServer.url("/feed.xml")
+      assert feed_url(feed) == TestServer.HTTP.url("/feed.xml")
       assert alternate_urls(feed) == []
     end
 
@@ -159,8 +159,8 @@ defmodule Pan.Updater.RedirectTest do
 
       assert {:ok, _} = Pan.Parser.Podcast.update_from_feed(podcast)
 
-      assert feed_url(feed) == TestServer.url("/new-feed.xml")
-      assert TestServer.url("/feed.xml") in alternate_urls(feed)
+      assert feed_url(feed) == TestServer.HTTP.url("/new-feed.xml")
+      assert TestServer.HTTP.url("/feed.xml") in alternate_urls(feed)
     end
   end
 end

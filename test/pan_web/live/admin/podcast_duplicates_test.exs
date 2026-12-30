@@ -193,10 +193,10 @@ defmodule PanWeb.Live.Admin.PodcastDuplicatesTest do
   test "fetches the current title of a shared feed on demand", %{conn: conn} do
     Application.put_env(:pan, :ssrf_guard_allowed_hosts, ["localhost"])
     on_exit(fn -> Application.delete_env(:pan, :ssrf_guard_allowed_hosts) end)
-    {:ok, _} = TestServer.start()
+    {:ok, _} = TestServer.HTTP.start()
 
-    TestServer.add("/sixers.xml",
-      via: :get,
+    TestServer.HTTP.handle("/sixers.xml",
+      method: :get,
       to:
         &Plug.Conn.resp(
           &1,
@@ -205,7 +205,7 @@ defmodule PanWeb.Live.Admin.PodcastDuplicatesTest do
         )
     )
 
-    url = TestServer.url("/sixers.xml")
+    url = TestServer.HTTP.url("/sixers.xml")
     insert_podcast("Holding Court", url)
     insert_podcast("Sixers Talk (old import)", url)
 

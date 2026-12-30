@@ -10,7 +10,7 @@ defmodule Pan.FeedProbeTest do
   setup do
     Application.put_env(:pan, :ssrf_guard_allowed_hosts, ["localhost"])
     on_exit(fn -> Application.delete_env(:pan, :ssrf_guard_allowed_hosts) end)
-    {:ok, _} = TestServer.start()
+    {:ok, _} = TestServer.HTTP.start()
     :ok
   end
 
@@ -23,10 +23,13 @@ defmodule Pan.FeedProbeTest do
   end
 
   test "measures the artwork and asks for the media files" do
-    TestServer.add("/cover.png", via: :get, to: &Plug.Conn.resp(&1, 200, png("1200x1000")))
+    TestServer.HTTP.handle("/cover.png",
+      method: :get,
+      to: &Plug.Conn.resp(&1, 200, png("1200x1000"))
+    )
 
-    TestServer.add("/1.mp3",
-      via: :head,
+    TestServer.HTTP.handle("/1.mp3",
+      method: :head,
       to: fn conn ->
         conn
         |> Plug.Conn.put_resp_header("content-type", "audio/mpeg")
@@ -36,13 +39,13 @@ defmodule Pan.FeedProbeTest do
     )
 
     reads = %{
-      image_url: TestServer.url("/cover.png"),
+      image_url: TestServer.HTTP.url("/cover.png"),
       episodes: %{
         "e1" => %{
           title: "Episode 1",
           publishing_date: ~N[2026-01-01 00:00:00],
           enclosures: %{
-            "x" => %{url: TestServer.url("/1.mp3"), length: "123", type: "audio/mpeg"}
+            "x" => %{url: TestServer.HTTP.url("/1.mp3"), length: "123", type: "audio/mpeg"}
           }
         }
       }
@@ -69,10 +72,10 @@ defmodule Pan.FeedProbeTest do
 
   # Both routes take HEAD only: a GET (whole file) would fail the test (#776).
   test "an enclosure behind a redirect is followed as HEAD to the media file" do
-    location = TestServer.url("/1.mp3")
+    location = TestServer.HTTP.url("/1.mp3")
 
-    TestServer.add("/old.mp3",
-      via: :head,
+    TestServer.HTTP.handle("/old.mp3",
+      method: :head,
       to: fn conn ->
         conn
         |> Plug.Conn.put_resp_header("location", location)
@@ -80,8 +83,8 @@ defmodule Pan.FeedProbeTest do
       end
     )
 
-    TestServer.add("/1.mp3",
-      via: :head,
+    TestServer.HTTP.handle("/1.mp3",
+      method: :head,
       to: fn conn ->
         conn
         |> Plug.Conn.put_resp_header("content-type", "audio/mpeg")
@@ -96,7 +99,7 @@ defmodule Pan.FeedProbeTest do
           title: "Episode 1",
           publishing_date: ~N[2026-01-01 00:00:00],
           enclosures: %{
-            "x" => %{url: TestServer.url("/old.mp3"), length: "999", type: "audio/mpeg"}
+            "x" => %{url: TestServer.HTTP.url("/old.mp3"), length: "999", type: "audio/mpeg"}
           }
         }
       }
@@ -115,9 +118,12 @@ defmodule Pan.FeedProbeTest do
   end
 
   test "an artwork that isn't there" do
-    TestServer.add("/missing.jpg", via: :get, to: &Plug.Conn.resp(&1, 404, "not found"))
+    TestServer.HTTP.handle("/missing.jpg",
+      method: :get,
+      to: &Plug.Conn.resp(&1, 404, "not found")
+    )
 
-    probes = Pan.FeedProbe.probe(%{image_url: TestServer.url("/missing.jpg"), episodes: %{}})
+    probes = Pan.FeedProbe.probe(%{image_url: TestServer.HTTP.url("/missing.jpg"), episodes: %{}})
     assert [%{result: {:error, "HTTP 404"}}] = probes.artwork
     assert probes.enclosures == []
   end
@@ -149,7 +155,7 @@ defmodule Pan.FeedProbeTest do
         "e1" => %{
           title: "Episode 1",
           publishing_date: ~N[2026-01-01 00:00:00],
-          enclosures: %{"x" => %{url: TestServer.url(path), length: "1", type: "audio/mpeg"}}
+          enclosures: %{"x" => %{url: TestServer.HTTP.url(path), length: "1", type: "audio/mpeg"}}
         }
       }
     }
@@ -160,10 +166,10 @@ defmodule Pan.FeedProbeTest do
     assert byte_size(mp3) > 2_000_000
 
     # the plug runs in the server process, so the URL is built up front
-    location = TestServer.url("/1.mp3")
+    location = TestServer.HTTP.url("/1.mp3")
 
-    TestServer.add("/old.mp3",
-      via: :get,
+    TestServer.HTTP.handle("/old.mp3",
+      method: :get,
       to: fn conn ->
         conn
         |> Plug.Conn.put_resp_header("location", location)
@@ -171,7 +177,7 @@ defmodule Pan.FeedProbeTest do
       end
     )
 
-    TestServer.add("/1.mp3", via: :get, to: &Plug.Conn.resp(&1, 200, mp3))
+    TestServer.HTTP.handle("/1.mp3", method: :get, to: &Plug.Conn.resp(&1, 200, mp3))
 
     assert %{audio: [%{label: "“Episode 1”", result: {:ok, audio}}]} =
              Pan.FeedProbe.probe_audio(audio_reads("/old.mp3"))
@@ -196,7 +202,7 @@ defmodule Pan.FeedProbeTest do
     m4a = audio_file("m4a", 120, ["-c:a", "aac", "-b:a", "128k"])
     assert byte_size(m4a) > 1_048_576
 
-    TestServer.add("/1.m4a", via: :get, to: &Plug.Conn.resp(&1, 200, m4a))
+    TestServer.HTTP.handle("/1.m4a", method: :get, to: &Plug.Conn.resp(&1, 200, m4a))
 
     assert %{audio: [%{result: {:error, :index_at_end}}]} =
              Pan.FeedProbe.probe_audio(audio_reads("/1.m4a"))
