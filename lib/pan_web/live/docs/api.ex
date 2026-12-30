@@ -387,9 +387,7 @@ defmodule PanWeb.Live.Docs.Api do
 
     Times are in UTC, without an offset: `2026-12-30T14:15:00`.
 
-    **This page is being built up and doesn't describe all endpoints yet.** The complete list is \
-    still [here](#{PanWeb.Blog.url("/api/")}). The machine-readable version of this page is an \
-    [OpenAPI 3 document](#{url}/openapi.json).
+    The machine-readable version of these pages is an [OpenAPI 3 document](#{url}/openapi.json).
     """
   end
 

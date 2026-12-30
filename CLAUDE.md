@@ -33,7 +33,7 @@ Panoptikum is a podcast discovery platform (panoptikum.social): OTP app `pan`, E
 
 ## Tools and environment
 
-- Bash: start mix commands with `export PATH=$HOME/.asdf/shims:$PATH;` and check the exit status, since empty grep output is not a clean compile. Check compiles with `mix compile 2>&1 | grep -iE "error|exception"` ([mix-path](docs/claude/mix-path.md), [compile-check](docs/claude/compile-check.md)).
+- Bash: start mix commands with `export PATH=$HOME/.asdf/shims:$PATH; export MIX_ENV=test;` and check the exit status, since empty grep output is not a clean compile. **Never compile in the dev environment**, only the user's dev server does that; this includes credo, sobelow, `gettext.extract` and `phx.routes`. Check compiles with `mix compile 2>&1 | grep -iE "error|exception"` ([mix-path](docs/claude/mix-path.md), [compile-check](docs/claude/compile-check.md)).
 - If a needed local service (Manticore, tidewave/dev server, Postgres) isn't running, stop and ask the user to start it right away; don't investigate around it or start it yourself.
 - After a dependency update the user restarts the dev server (compilation breaks otherwise); that drops the tidewave MCP connection, which the user reconnects with `/mcp`. A "failed to connect" notice doesn't mean the server is down: check port 4000 before saying so.
 - To update a single Hex package: `mix deps.unlock <pkg>` + `mix deps.get`, not `mix deps.update`, which also moves its dependencies ([deps-update-single-package](docs/claude/deps-update-single-package.md)).
@@ -101,6 +101,7 @@ Panoptikum is a podcast discovery platform (panoptikum.social): OTP app `pan`, E
 - [curator-feature](docs/claude/curator-feature.md): curator role and curations, decisions Q1–48
 - [podcast-ownership-phase-b](docs/claude/podcast-ownership-phase-b.md): podcast claiming design (podcasts.user_id, auto-assign by owner email)
 - [access-phase-order-sept21](docs/claude/access-phase-order-sept21.md): access phase A skipped; verification overhaul complete
+- [api-docs](docs/claude/api-docs.md): API docs at `/docs/api`, generated from the code; what a new route or attribute needs
 - [api-error-page](docs/claude/api-error-page.md): API error page for community moderators, former_podcasts
 - [category-apple-cleanup](docs/claude/category-apple-cleanup.md): categories cleaned up to Apple's list; mapping table; stray-check routine
 - [retention-notice-job](docs/claude/retention-notice-job.md): SendRetentionNotices job, prod only, stays running

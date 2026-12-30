@@ -2,7 +2,7 @@ defmodule PanWeb.Blog do
   @moduledoc """
   Links to the qed site blog.panoptikum.social (About, Manuals, legal pages,
   #586). German users get the German page under /de/ where one exists; the
-  blog and the API docs are English only.
+  blog is English only.
   """
 
   @base "https://blog.panoptikum.social"

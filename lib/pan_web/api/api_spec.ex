@@ -3,7 +3,7 @@ defmodule PanWeb.Api.ApiSpec do
   The OpenAPI 3 spec of the JSON API, served at `/jsonapi/openapi.json`.
 
   The paths come from the router: every action with an `operation/2` in its
-  controller is part of the spec, all others are missing from it.
+  controller is part of the spec. A test fails if an API route has none.
   """
   @behaviour OpenApiSpex.OpenApi
 
@@ -27,8 +27,6 @@ defmodule PanWeb.Api.ApiSpec do
         description: """
         The JSON API of Panoptikum. Responses follow the [JSON:API](https://jsonapi.org) format. \
         Requests don't: send their parameters at the top level.
-
-        This spec is being built up and doesn't cover all endpoints yet.
         """
       },
       servers: [Server.from_endpoint(PanWeb.Endpoint)],

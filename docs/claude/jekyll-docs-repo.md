@@ -28,8 +28,8 @@ Old 2016–2018 blog posts are archival — don't edit them for content/style. `
 is the verbatim Berlin CoC template — leave alone.
 
 **Why:** the site is outside the Phoenix tree and easy to forget; docs go stale silently when
-app features change (pricing, API routes like `api.md`, persona/claim flows, mutating routes
-becoming POST). Check it whenever app-facing behaviour changes. Commit only files you touched,
+app features change (pricing, persona/claim flows, mutating routes
+becoming POST). `api.md` is only a pointer to `/docs/api` in the app since #798. Check it whenever app-facing behaviour changes. Commit only files you touched,
 and only when asked.
 
 **German (2026-11-05):** `[languages.de]` in site.toml; 13 pages translated into `*.de.md` at /de/… (start page, legal/meta pages, manuals overview + 4 manuals, footer.de.md); blog and API stay English. Panoptikum links to them via `PanWeb.Blog.url/1`, whose list of translated paths must be updated when pages get translations. The hand-made main menu has German titles via `titles = { de = "…" }` per entry (#601 done 2026-11-06); new menu entries need one too. German style: [german-style](german-style.md).

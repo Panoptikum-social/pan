@@ -321,4 +321,8 @@ defmodule PanWeb.LocaleTest do
     assert html =~ ~s(href="https://blog.panoptikum.social/de/imprint/")
     assert html =~ ~s(href="https://blog.panoptikum.social/de/code-of-conduct/")
   end
+
+  test "the footer links to the API docs in the app (#798)", %{conn: conn} do
+    assert conn |> get("/") |> html_response(200) =~ ~s(href="/docs/api")
+  end
 end

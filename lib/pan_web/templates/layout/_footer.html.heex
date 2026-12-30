@@ -8,7 +8,7 @@
          {PanWeb.Blog.url("/privacy/"), "lock", dgettext("frontend", "Privacy")},
          {PanWeb.Blog.url("/complaints/"), "flag", dgettext("frontend", "Complaints")},
          {PanWeb.Blog.url("/community/"), "users-group", dgettext("frontend", "Community")},
-         {PanWeb.Blog.url("/api/"), "api", "API"},
+         {docs_path(@conn, :overview), "api", "API"},
          {PanWeb.Blog.url("/imprint/"), "id", dgettext("frontend", "Imprint")}
        ]},
       {dgettext("frontend", "About"),
