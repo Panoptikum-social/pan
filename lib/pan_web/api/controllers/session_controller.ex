@@ -13,12 +13,14 @@ defmodule PanWeb.Api.SessionController do
         current_user = conn.assigns.current_user
         token = Phoenix.Token.sign(Endpoint, "user", current_user.id)
 
+        created_at = now()
+
         data = %{
           id: current_user.id,
           token: token,
-          inserted_at: now(),
+          created_at: created_at,
           valid_for: "1 hour",
-          valid_until: time_shift(now(), hours: 1)
+          valid_until: time_shift(created_at, hours: 1)
         }
 
         conn = Plug.Conn.put_resp_header(conn, "token", token)
