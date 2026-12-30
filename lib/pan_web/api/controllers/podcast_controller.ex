@@ -342,7 +342,7 @@ defmodule PanWeb.Api.PodcastController do
     summary: "Podcasts by their latest episode, newest first",
     parameters: [page: Schemas.page_parameter()],
     responses: [
-      ok: Schemas.response("Podcasts", Schemas.PodcastListDocument)
+      ok: Schemas.response("Podcasts", Schemas.PodcastOnlyListDocument)
     ]
 
   def last_updated(conn, params, _user) do
@@ -403,7 +403,7 @@ defmodule PanWeb.Api.PodcastController do
     operation_id: "listMostSubscribedPodcasts",
     summary: "The 10 podcasts with the most subscriptions",
     responses: [
-      ok: Schemas.response("Podcasts", Schemas.PodcastListDocument)
+      ok: Schemas.response("Podcasts", Schemas.PodcastOnlyListDocument)
     ]
 
   def most_subscribed(conn, _params, _user) do
@@ -422,7 +422,7 @@ defmodule PanWeb.Api.PodcastController do
     operation_id: "listMostLikedPodcasts",
     summary: "The 10 podcasts with the most likes",
     responses: [
-      ok: Schemas.response("Podcasts", Schemas.PodcastListDocument)
+      ok: Schemas.response("Podcasts", Schemas.PodcastOnlyListDocument)
     ]
 
   def most_liked(conn, _params, _user) do
@@ -442,7 +442,13 @@ defmodule PanWeb.Api.PodcastController do
     summary: "Search podcasts",
     description: "Includes categories, engagements, contributors and languages.",
     parameters: [
-      filter: [in: :query, type: :string, required: true, description: "The search term"],
+      filter: [
+        in: :query,
+        type: :string,
+        required: true,
+        description: "The search term",
+        example: "science"
+      ],
       page: Schemas.page_parameter()
     ],
     responses: [

@@ -350,6 +350,16 @@ defmodule PanWeb.Api.Schemas.PodcastListDocument do
   end
 end
 
+defmodule PanWeb.Api.Schemas.PodcastOnlyListDocument do
+  @moduledoc "A list of podcasts without `included`."
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema, do: Schemas.list_document("PodcastOnlyListDocument", Schemas.Podcast)
+end
+
 defmodule PanWeb.Api.Schemas.PlainEpisode do
   @moduledoc false
   @behaviour OpenApiSpex.Schema

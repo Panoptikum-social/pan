@@ -19,11 +19,26 @@ Claude's per-machine memory) so they survive across computers. Last synced
   `CastAndValidate` not part of this (it changes the API's behaviour and
   needs its own decision). The pilot is built (2026-12-30): `POST /users`,
   the 6 public podcast GET routes and `GET /categories`, served at `/jsonapi/openapi.json`; code in
-  `lib/pan_web/api/api_spec.ex` and `schemas.ex`. Still open:
-  - The other 62 routes; actions without a description are marked
-    `operation :name, false` in the user, podcast and category controllers.
-  - Choose the viewer (Swagger UI, Redoc or Scalar): self-hosted, no CDN
-    (CSP, no third-party loads); api.md then links to it.
+  `lib/pan_web/api/api_spec.ex` and `schemas.ex`. The documentation moves
+  from the qed site into the app: own page `/docs/api` without external
+  viewer (#795), built with #796, not linked yet. Until #798, api.md stays
+  the valid documentation. Still open:
+  - **#797 Describe the other 62 routes**, with schema tests, in four
+    packages: a) episodes, chapters, enclosures, feeds, alternate feeds;
+    b) personas, gigs, engagements, delegations; c) categories, languages,
+    recommendations, search, users, login; d) likes, follows, subscriptions,
+    OPML, feed backlog, own podcasts. Actions without a description are
+    marked `operation :name, false` in the user, podcast and category
+    controllers. Bugs found on the way get their own number.
+  - **#798 Move, when all routes are described**: footer link and the "API"
+    entry in the qed menu lead to `/docs/api`, api.md becomes a short pointer
+    (manuals and blog posts link to it), the "being built up" notes in the
+    page's introduction and in `ApiSpec` go, a test makes sure that every API
+    route is described.
+
+- **#799 `created-at` is always null in the login response** (2026-12-30):
+  `Api.SessionController` puts the time into `inserted_at`, `SessionView`
+  reads `created_at`. Found while checking the texts for #796.
 
 - **#791 Bigger dependency jumps** (2026-12-30), deferred; read the
   changelogs first: ecto/ecto_sql 3.15, bcrypt_elixir 4.0, y_ex 0.16,
