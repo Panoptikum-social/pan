@@ -16,6 +16,7 @@ defmodule PanWeb.FeedBacklog do
     struct
     |> cast(params, [:url, :in_progress, :feed_generator, :user_id])
     |> validate_required([:url])
+    |> validate_length(:url, max: 255, count: :codepoints)
     |> validate_change(:url, fn :url, url ->
       case URI.parse(url) do
         %URI{scheme: scheme, host: host} when scheme in ["http", "https"] and is_binary(host) ->

@@ -30,8 +30,8 @@ defmodule PanWeb.Api.FeedBacklogController do
 
   def create(conn, %{"url" => url}, user) do
     changeset =
-      %FeedBacklog{user_id: user.id, url: url}
-      |> FeedBacklog.changeset()
+      %FeedBacklog{user_id: user.id}
+      |> FeedBacklog.changeset(%{url: url})
 
     case Repo.insert(changeset) do
       {:ok, feed_backlog} ->

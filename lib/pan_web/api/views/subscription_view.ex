@@ -11,7 +11,7 @@ defmodule PanWeb.Api.SubscriptionView do
   has_one(:podcast, serializer: PanWeb.Api.PlainPodcastView, include: false)
   has_one(:user, serializer: PanWeb.Api.PlainUserView, include: false)
 
-  def location(_like, conn) do
-    api_subscription_url(conn, :toggle)
+  def location(subscription, conn) do
+    api_subscription_url(conn, :show, subscription)
   end
 end

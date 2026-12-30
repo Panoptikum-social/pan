@@ -35,42 +35,36 @@ defmodule PanWeb.Api.OpmlController do
     end
   end
 
-  def create(conn, %{"upload" => upload}, user) do
-    case upload do
-      %Plug.Upload{} ->
-        File.mkdir_p("/var/phoenix/pan-uploads/opml/#{user.id}")
+  def create(conn, %{"upload" => %Plug.Upload{} = upload}, user) do
+    File.mkdir_p("/var/phoenix/pan-uploads/opml/#{user.id}")
 
-        path =
-          "/var/phoenix/pan-uploads/opml/#{user.id}/#{PanWeb.Upload.safe_filename(upload.filename)}"
+    path =
+      "/var/phoenix/pan-uploads/opml/#{user.id}/#{PanWeb.Upload.safe_filename(upload.filename)}"
 
-        File.cp(upload.path, path)
+    File.cp(upload.path, path)
 
-        changeset =
-          %Opml{
-            content_type: upload.content_type,
-            filename: PanWeb.Upload.safe_filename(upload.filename),
-            path: path,
-            user_id: user.id
-          }
-          |> Opml.changeset()
+    changeset =
+      %Opml{
+        content_type: upload.content_type,
+        filename: PanWeb.Upload.safe_filename(upload.filename),
+        path: path,
+        user_id: user.id
+      }
+      |> Opml.changeset()
 
-        case Repo.insert(changeset) do
-          {:ok, opml} ->
-            opml = Repo.preload(opml, :user)
-            render(conn, "show.json-api", data: opml, opts: [include: "user"])
+    case Repo.insert(changeset) do
+      {:ok, opml} ->
+        opml = Repo.preload(opml, :user)
+        render(conn, "show.json-api", data: opml, opts: [include: "user"])
 
-          {:error, changeset} ->
-            conn
-            |> put_status(422)
-            |> render(:errors, data: changeset)
-        end
-
-      nil ->
-        Helpers.send_error(conn, 412, "Precondition Failed", "No file provided")
+      {:error, changeset} ->
+        conn
+        |> put_status(422)
+        |> render(:errors, data: changeset)
     end
   end
 
-  def create(conn, %{}, _user) do
+  def create(conn, _params, _user) do
     Helpers.send_error(conn, 412, "Precondition Failed", "No file provided")
   end
 

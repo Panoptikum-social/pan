@@ -3,6 +3,15 @@ defmodule PanWeb.Api.FollowController do
   alias PanWeb.{Api.Helpers, Category, Follow, Persona, Podcast, Subscription, User}
   import Pan.Parser.Helpers, only: [mark_if_deleted: 1]
 
+  # what can be the target of a toggle
+  @targets [
+    {"persona_id", Persona},
+    {"user_id", User},
+    {"podcast_id", Podcast},
+    {"category_id", Category}
+  ]
+  @associations [:category, :follower, :user, :podcast, :persona]
+
   def action(conn, _) do
     apply(__MODULE__, action_name(conn), [conn, conn.params, conn.assigns.current_user])
   end
@@ -13,7 +22,7 @@ defmodule PanWeb.Api.FollowController do
         join: u in assoc(f, :follower),
         where: f.id == ^id and u.share_follows == true,
         limit: 1,
-        preload: [:category, :follower, :user, :podcast, :persona]
+        preload: ^@associations
       )
       |> Repo.all()
 
@@ -27,80 +36,27 @@ defmodule PanWeb.Api.FollowController do
     end
   end
 
-  def toggle(conn, %{"persona_id" => persona_id}, user) do
-    case Repo.get(Persona, persona_id) do
-      %PanWeb.Persona{} ->
-        {:ok, follow} =
-          persona_id
-          |> String.to_integer()
-          |> Persona.follow(user.id)
+  # the ids can be strings or, sent as JSON, numbers
+  def toggle(conn, params, user) do
+    with {param, model} <- Enum.find(@targets, :none, fn {param, _} -> params[param] end),
+         %{id: id} <- Repo.get(model, params[param]) do
+      {:ok, follow} = model.follow(id, user.id)
+      follow = follow |> Repo.preload(@associations) |> mark_if_deleted()
 
-        follow =
-          follow
-          |> Repo.preload([:category, :follower, :user, :podcast, :persona])
-          |> mark_if_deleted()
+      render(conn, "show.json-api",
+        data: follow,
+        opts: [include: String.replace_suffix(param, "_id", "")]
+      )
+    else
+      :none ->
+        names = Enum.map_join(@targets, ", ", &elem(&1, 0))
 
-        render(conn, "show.json-api", data: follow, opts: [include: "persona"])
-
-      nil ->
-        Helpers.send_404(conn)
-    end
-  end
-
-  def toggle(conn, %{"user_id" => user_id}, current_user) do
-    case Repo.get(User, user_id) do
-      %PanWeb.User{} ->
-        {:ok, follow} =
-          user_id
-          |> String.to_integer()
-          |> User.follow(current_user.id)
-
-        follow =
-          follow
-          |> Repo.preload([:category, :follower, :user, :podcast, :persona])
-          |> mark_if_deleted()
-
-        render(conn, "show.json-api", data: follow, opts: [include: "user"])
-
-      nil ->
-        Helpers.send_404(conn)
-    end
-  end
-
-  def toggle(conn, %{"podcast_id" => podcast_id}, user) do
-    case Repo.get(Podcast, podcast_id) do
-      %PanWeb.Podcast{} ->
-        {:ok, follow} =
-          podcast_id
-          |> String.to_integer()
-          |> Podcast.follow(user.id)
-
-        follow =
-          follow
-          |> Repo.preload([:category, :follower, :user, :podcast, :persona])
-          |> mark_if_deleted()
-
-        render(conn, "show.json-api", data: follow, opts: [include: "podcast"])
-
-      nil ->
-        Helpers.send_404(conn)
-    end
-  end
-
-  def toggle(conn, %{"category_id" => category_id}, user) do
-    case Repo.get(Category, category_id) do
-      %PanWeb.Category{} ->
-        {:ok, follow} =
-          category_id
-          |> String.to_integer()
-          |> Category.follow(user.id)
-
-        follow =
-          follow
-          |> Repo.preload([:category, :follower, :user, :podcast, :persona])
-          |> mark_if_deleted()
-
-        render(conn, "show.json-api", data: follow, opts: [include: "category"])
+        Helpers.send_error(
+          conn,
+          412,
+          "Precondition Failed",
+          "Expecting one parameter of #{names}"
+        )
 
       nil ->
         Helpers.send_404(conn)
@@ -135,7 +91,7 @@ defmodule PanWeb.Api.FollowController do
         where:
           f.follower_id == ^user.id and
             not is_nil(f.podcast_id),
-        preload: [:category, :follower, :user, :podcast, :persona]
+        preload: ^@associations
       )
       |> Repo.all()
 

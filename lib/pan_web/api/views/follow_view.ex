@@ -10,7 +10,7 @@ defmodule PanWeb.Api.FollowView do
 
   has_one(:podcast, serializer: PanWeb.Api.PlainPodcastView, include: false)
   has_one(:persona, serializer: PanWeb.Api.PlainPersonaView, include: false)
-  has_one(:category, serializer: PanWeb.Api.PlainPersonaView, include: false)
+  has_one(:category, serializer: PanWeb.Api.PlainCategoryView, include: false)
   has_one(:follower, serializer: PanWeb.Api.PlainUserView, include: false)
   has_one(:user, serializer: PanWeb.Api.PlainUserView, include: false)
 

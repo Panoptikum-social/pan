@@ -29,11 +29,9 @@ defmodule PanWeb.Api.SubscriptionController do
 
   def toggle(conn, %{"podcast_id" => podcast_id}, user) do
     case Repo.get(Podcast, podcast_id) do
-      %PanWeb.Podcast{} ->
-        {:ok, subscription} =
-          podcast_id
-          |> String.to_integer()
-          |> Podcast.subscribe(user.id)
+      # podcast_id can be a string or, sent as JSON, a number
+      %Podcast{id: id} ->
+        {:ok, subscription} = Podcast.subscribe(id, user.id)
 
         subscription =
           subscription
