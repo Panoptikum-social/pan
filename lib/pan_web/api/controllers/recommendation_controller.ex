@@ -3,7 +3,17 @@ defmodule PanWeb.Api.RecommendationController do
   use JaSerializer
   use OpenApiSpex.ControllerSpecs
   alias OpenApiSpex.Schema
-  alias PanWeb.{Api.Helpers, Api.Schemas, Category, Episode, Podcast, Recommendation}
+
+  alias PanWeb.{
+    Api.Helpers,
+    Api.Schemas,
+    CategoryPodcast,
+    Chapter,
+    Episode,
+    Podcast,
+    Recommendation
+  }
+
   alias Pan.Parser.Helpers, as: H
 
   tags ["recommendations"]
@@ -46,7 +56,7 @@ defmodule PanWeb.Api.RecommendationController do
 
     links =
       conn
-      |> api_episode_url(:index)
+      |> api_recommendation_url(:index)
       |> Helpers.pagination_links({page, size, total_pages}, conn)
 
     recommendations =
@@ -93,52 +103,55 @@ defmodule PanWeb.Api.RecommendationController do
     operation_id: "getRandomRecommendation",
     summary: "A random recommendation",
     description:
-      "Picks an episode by chance. Includes it and its podcast. " <>
+      "Picks an episode by chance. Includes it, its podcast and a category of the podcast. " <>
         "The recommendation itself isn't stored, its ID is `random`.",
     responses: [
-      ok: Schemas.response("The recommendation", Schemas.RecommendationDocument)
+      ok: Schemas.response("The recommendation", Schemas.RecommendationDocument),
+      not_found: Schemas.not_found("There is no podcast to recommend")
     ]
 
   def random(conn, _params, _user) do
     podcast =
       from(p in Podcast,
+        as: :podcast,
+        where: not p.blocked or is_nil(p.blocked),
+        where:
+          exists(from(c in CategoryPodcast, where: c.podcast_id == parent_as(:podcast).id)) and
+            exists(from(e in Episode, where: e.podcast_id == parent_as(:podcast).id)),
         order_by: fragment("RANDOM()"),
         limit: 1,
-        preload: [:episodes, :languages, :categories, :feeds, engagements: :persona]
+        preload: :categories
       )
       |> Repo.one()
 
-    category =
-      Repo.get(Category, List.first(podcast.categories).id)
-      |> Repo.preload([:parent, :children, :podcasts])
+    if podcast do
+      episode =
+        from(e in Episode,
+          where: e.podcast_id == ^podcast.id,
+          order_by: fragment("RANDOM()"),
+          limit: 1,
+          preload: :enclosures
+        )
+        |> Repo.one()
 
-    episode = Enum.random(podcast.episodes)
+      recommendation =
+        %Recommendation{podcast_id: podcast.id, episode_id: episode.id, id: "random"}
+        |> struct(
+          podcast: podcast,
+          episode: episode,
+          chapter: nil,
+          user: %PanWeb.User{id: 1, name: "Fortuna"}
+        )
+        # not a field of the schema, only the view knows it
+        |> Map.put(:category, hd(podcast.categories))
 
-    episode =
-      Repo.get(Episode, episode.id)
-      |> Repo.preload([
-        :podcast,
-        :enclosures,
-        [chapters: :recommendations],
-        :contributors,
-        :recommendations,
-        [gigs: :persona]
-      ])
-
-    recommendation =
-      %Recommendation{podcast_id: podcast.id, episode_id: episode.id, id: "random"}
-      |> struct(
-        podcast: podcast,
-        episode: episode,
-        category: category,
-        chapter: nil,
-        user: %PanWeb.User{id: 1, name: "Fortuna"}
+      render(conn, "show.json-api",
+        data: recommendation,
+        opts: [include: "podcast,episode,category"]
       )
-
-    render(conn, "show.json-api",
-      data: recommendation,
-      opts: [include: "podcast,episode,category"]
-    )
+    else
+      Helpers.send_404(conn)
+    end
   end
 
   operation :my,
@@ -180,7 +193,8 @@ defmodule PanWeb.Api.RecommendationController do
         "and you as the user.",
     security: Schemas.token(),
     request_body:
-      {"The recommendation", "application/x-www-form-urlencoded",
+      {"The recommendation",
+       %{"application/json" => [], "application/x-www-form-urlencoded" => []},
        %Schema{
          type: :object,
          properties: %{
@@ -198,63 +212,46 @@ defmodule PanWeb.Api.RecommendationController do
     responses: [
       ok: Schemas.response("The new recommendation", Schemas.RecommendationDocument),
       unauthorized: Schemas.unauthorized(),
-      not_found: Schemas.not_found("No such podcast")
+      not_found: Schemas.not_found("No such podcast, episode or chapter"),
+      precondition_failed: Schemas.response("None of the three IDs", Schemas.ErrorDocument),
+      unprocessable_entity: Schemas.response("The comment is missing", Schemas.ErrorDocument)
     ]
 
-  def create(conn, %{"podcast_id" => podcast_id, "comment" => comment} = _params, user) do
-    comment = H.to_255(comment)
-    podcast_id = String.to_integer(podcast_id)
+  def create(conn, %{"podcast_id" => id} = params, user),
+    do: create(conn, Podcast, :podcast_id, id, params, user)
 
-    case Repo.get(Podcast, podcast_id) do
-      %PanWeb.Podcast{} ->
-        {:ok, recommendation} =
-          %Recommendation{podcast_id: podcast_id, comment: comment, user_id: user.id}
-          |> Recommendation.changeset()
-          |> Repo.insert()
+  def create(conn, %{"episode_id" => id} = params, user),
+    do: create(conn, Episode, :episode_id, id, params, user)
 
-        recommendation = Repo.preload(recommendation, [:podcast, :episode, :chapter, :user])
+  def create(conn, %{"chapter_id" => id} = params, user),
+    do: create(conn, Chapter, :chapter_id, id, params, user)
 
-        render(conn, "show.json-api",
-          data: recommendation,
-          opts: [include: "podcast,user"]
-        )
+  def create(conn, _params, _user) do
+    Helpers.send_error(
+      conn,
+      412,
+      "Precondition Failed",
+      "Expecting parameter podcast_id, episode_id or chapter_id"
+    )
+  end
 
-      nil ->
-        Helpers.send_404(conn)
+  defp create(conn, model, key, id, params, user) do
+    with %{id: id} <- Repo.get(model, id),
+         {:ok, recommendation} <-
+           %Recommendation{user_id: user.id}
+           |> Map.put(key, id)
+           |> Recommendation.changeset(%{comment: comment(params)})
+           |> Repo.insert() do
+      render(conn, "show.json-api",
+        data: Repo.preload(recommendation, [:podcast, :episode, :chapter, :user]),
+        opts: [include: "podcast,episode,chapter,user"]
+      )
+    else
+      nil -> Helpers.send_404(conn)
+      {:error, changeset} -> conn |> put_status(422) |> render(:errors, data: changeset)
     end
   end
 
-  def create(conn, %{"episode_id" => episode_id, "comment" => comment}, user) do
-    comment = H.to_255(comment)
-    episode_id = String.to_integer(episode_id)
-
-    {:ok, recommendation} =
-      %Recommendation{episode_id: episode_id, comment: comment, user_id: user.id}
-      |> Recommendation.changeset()
-      |> Repo.insert()
-
-    recommendation = Repo.preload(recommendation, [:podcast, :episode, :chapter, :user])
-
-    render(conn, "show.json-api",
-      data: recommendation,
-      opts: [include: "episode,user"]
-    )
-  end
-
-  def create(conn, %{"chapter_id" => chapter_id, "comment" => comment}, user) do
-    comment = H.to_255(comment)
-    chapter_id = String.to_integer(chapter_id)
-
-    {:ok, recommendation} =
-      %Recommendation{chapter_id: chapter_id, comment: comment, user_id: user.id}
-      |> Recommendation.changeset()
-      |> Repo.insert()
-
-    recommendation = Repo.preload(recommendation, [:podcast, :episode, :chapter, :user])
-
-    render(conn, "show.json-api",
-      data: recommendation,
-      opts: [include: "chapter,user"]
-    )
-  end
+  defp comment(%{"comment" => comment}) when is_binary(comment), do: H.to_255(comment)
+  defp comment(_params), do: nil
 end

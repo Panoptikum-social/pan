@@ -96,6 +96,8 @@ defmodule PanWeb.Api.RecommendationControllerTest do
         |> assert_response(200, "listRecommendations")
 
       assert included_types(response) == ~w(chapter episode podcast user)
+      assert response["links"]["self"] =~ "/jsonapi/recommendations?"
+      assert hd(response["data"])["attributes"]["user-name"] == "Test User"
     end
 
     test "getRecommendation", %{conn: conn, recommendations: recommendations} do
@@ -136,20 +138,47 @@ defmodule PanWeb.Api.RecommendationControllerTest do
         assert included_types(response) == [to_string(key), "user"]
       end
 
+      for key <- ~w(podcast_id episode_id chapter_id) do
+        conn
+        |> post_with_spec(path, %{key => "999999999", "comment" => "?"})
+        |> assert_response(404, "createRecommendation")
+      end
+
+      podcast_id = context.podcast.id
+
       conn
-      |> post_with_spec(path, %{"podcast_id" => "999999999", "comment" => "?"})
-      |> assert_response(404, "createRecommendation")
+      |> put_req_header("content-type", "application/json")
+      |> post_with_spec(path, Jason.encode!(%{podcast_id: podcast_id, comment: "JSON"}))
+      |> assert_response(200, "createRecommendation")
+
+      for {params, status} <- [
+            {%{"podcast_id" => "#{podcast_id}", "comment" => ""}, 422},
+            {%{"podcast_id" => "#{podcast_id}"}, 422},
+            {%{"comment" => "What?"}, 412}
+          ] do
+        conn |> post_with_spec(path, params) |> assert_response(status, "createRecommendation")
+      end
     end
   end
 
-  test "getRandomRecommendation", %{conn: conn} do
+  test "getRandomRecommendation", %{conn: conn, podcast: podcast} do
+    # has no category (#811)
+    Repo.insert!(%Podcast{title: "Stray", update_intervall: 24, next_update: now()})
+
     response =
       conn
       |> get_with_spec("/jsonapi/recommendations/random")
       |> assert_response(200, "getRandomRecommendation")
 
     assert response["data"]["id"] == "random"
-    assert included_types(response) == ~w(episode podcast)
+    assert response["data"]["relationships"]["podcast"]["data"]["id"] == to_string(podcast.id)
+    assert included_types(response) == ~w(category episode podcast)
+
+    podcast |> Ecto.Changeset.change(blocked: true) |> Repo.update!()
+
+    conn
+    |> get_with_spec("/jsonapi/recommendations/random")
+    |> assert_response(404, "getRandomRecommendation")
   end
 
   test "getCategory and listMyCategories", %{conn: conn, category: category} do
@@ -207,9 +236,12 @@ defmodule PanWeb.Api.RecommendationControllerTest do
   end
 
   test "updateMyUser and updatePassword", %{conn: conn, user: user} do
-    conn
-    |> patch_with_spec("/jsonapi/pan/update_user", %{"name" => "New name"})
-    |> assert_response(200, "updateMyUser")
+    response =
+      conn
+      |> patch_with_spec("/jsonapi/pan/update_user", %{"name" => "New name"})
+      |> assert_response(200, "updateMyUser")
+
+    assert response["data"]["attributes"]["name"] == "New name"
 
     assert Repo.reload!(user).name == "New name"
 

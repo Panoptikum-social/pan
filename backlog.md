@@ -33,21 +33,6 @@ Claude's per-machine memory) so they survive across computers. Last synced
     page's introduction and in `ApiSpec` go, a test makes sure that every API
     route is described.
 
-- **API bugs found while describing the routes (#797c)**, 2026-12-30:
-  - **#809** The pagination links of `GET /jsonapi/recommendations` lead to
-    the episodes (`api_episode_url`).
-  - **#810** `user-name` of a recommendation is always null, except in the
-    recommendations included in podcasts, episodes and chapters.
-  - **#811** `GET /jsonapi/recommendations/random` never includes the
-    category (`Recommendation` has no such field, `struct/2` drops it), ends
-    in a 500 for podcasts without a category (25 on dev) and can pick blocked
-    podcasts.
-  - **#812** `PATCH /jsonapi/pan/update_user` saves the changes, but answers
-    with the old values.
-  - **#813** Creating a recommendation ends in a 500 for an unknown episode or
-    chapter, an empty comment and IDs sent as JSON numbers. The docs offer
-    form data only; once fixed, add JSON.
-
 - **#791 Bigger dependency jumps** (2026-12-30), deferred; read the
   changelogs first: ecto/ecto_sql 3.15, bcrypt_elixir 4.0, y_ex 0.16,
   gettext 1.1, eqrcode 0.3, test_server 1.0, topbar 3.0.

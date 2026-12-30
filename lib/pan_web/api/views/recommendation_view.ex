@@ -13,6 +13,9 @@ defmodule PanWeb.Api.RecommendationView do
   has_one(:category, serializer: PanWeb.Api.PlainCategoryView, include: false)
   has_one(:user, serializer: PanWeb.Api.PlainUserView, include: false)
 
+  def user_name(%{user: %PanWeb.User{name: name}}, _conn), do: name
+  def user_name(_recommendation, _conn), do: nil
+
   def location(recommendation, conn) do
     api_recommendation_url(conn, :show, recommendation)
   end

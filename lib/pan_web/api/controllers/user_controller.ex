@@ -184,7 +184,7 @@ defmodule PanWeb.Api.UserController do
     changeset = User.self_change_changeset(user, params)
 
     case Repo.update(changeset) do
-      {:ok, _user} ->
+      {:ok, user} ->
         user = Repo.preload(user, :personas)
 
         conn
