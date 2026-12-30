@@ -345,6 +345,7 @@ defmodule PanWeb.Api.PodcastController do
   def most_subscribed(conn, _params, _user) do
     podcasts =
       from(p in Podcast,
+        where: not p.blocked or is_nil(p.blocked),
         order_by: [desc: p.subscriptions_count],
         limit: 10
       )
@@ -356,6 +357,7 @@ defmodule PanWeb.Api.PodcastController do
   def most_liked(conn, _params, _user) do
     podcasts =
       from(p in Podcast,
+        where: not p.blocked or is_nil(p.blocked),
         order_by: [desc: p.likes_count],
         limit: 10
       )

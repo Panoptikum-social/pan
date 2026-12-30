@@ -173,6 +173,37 @@ defmodule PanWeb.Api.PodcastControllerTest do
     end
   end
 
+  describe "most_subscribed/3 and most_liked/3" do
+    test "leave out blocked podcasts", %{conn: conn} do
+      counts = %{subscriptions_count: 1_000_000, likes_count: 1_000_000}
+      visible = insert_podcast(%{}) |> Ecto.Changeset.change(counts) |> Repo.update!()
+
+      unset =
+        insert_podcast(%{})
+        |> Ecto.Changeset.change(Map.put(counts, :blocked, nil))
+        |> Repo.update!()
+
+      blocked =
+        insert_podcast(%{})
+        |> Ecto.Changeset.change(Map.put(counts, :blocked, true))
+        |> Repo.update!()
+
+      for action <- [:most_subscribed, :most_liked] do
+        ids =
+          conn
+          |> put_req_header("accept", "application/vnd.api+json")
+          |> get(Routes.api_podcast_path(conn, action))
+          |> json_response(200)
+          |> Map.fetch!("data")
+          |> Enum.map(& &1["id"])
+
+        assert to_string(visible.id) in ids
+        assert to_string(unset.id) in ids
+        refute to_string(blocked.id) in ids
+      end
+    end
+  end
+
   describe "podcasts that no longer exist" do
     test "show returns a JSON 404 and records it", %{conn: conn} do
       error =
