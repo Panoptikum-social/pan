@@ -58,7 +58,7 @@ defmodule Pan.MixProject do
       # phoenix support for ecto
       {:phoenix_ecto, "~> 4.7"},
       # ecto sql adapter
-      {:ecto_sql, "~> 3.14.0"},
+      {:ecto_sql, "~> 3.15.0"},
       # database adapter
       {:postgrex, "~> 0.22"},
       # reactive view layer
