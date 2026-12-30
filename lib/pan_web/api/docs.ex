@@ -164,6 +164,8 @@ defmodule PanWeb.Api.Docs do
 
   defp type(%Reference{} = reference), do: reference_name(reference)
 
+  defp type(%Schema{format: :binary}), do: "file"
+
   defp type(%Schema{} = schema) do
     [to_string(schema.type), values(schema), length_range(schema), range(schema), default(schema)]
     |> Enum.reject(&is_nil/1)
@@ -222,16 +224,10 @@ defmodule PanWeb.Api.Docs do
   defp example(%Parameter{example: example}), do: to_string(example)
 
   defp curl(url, method, token?, body) do
-    data =
-      for {key, value} <- Enum.sort((body && body.example) || %{}) do
-        ~s(--data-urlencode "#{key}=#{value}")
-      end
-
-    # curl takes GET without data and POST with data by itself
-    request = if method == :get or (method == :post and data != []), do: [], else: [method]
+    data = curl_data(body)
 
     [
-      Enum.map(request, &"-X #{&1 |> Atom.to_string() |> String.upcase()}"),
+      curl_method(method, data),
       if(token?, do: [~s(-H "Authorization: Bearer $TOKEN")], else: []),
       data,
       [~s("#{url}")]
@@ -239,5 +235,17 @@ defmodule PanWeb.Api.Docs do
     |> Enum.concat()
     |> Enum.join(" \\\n  ")
     |> then(&("curl " <> &1))
+  end
+
+  # curl takes GET without data and POST with data by itself
+  defp curl_method(:get, _data), do: []
+  defp curl_method(:post, [_ | _]), do: []
+  defp curl_method(method, _data), do: ["-X #{method |> Atom.to_string() |> String.upcase()}"]
+
+  defp curl_data(nil), do: []
+
+  defp curl_data(%{media_types: media_types, example: example}) do
+    option = if media_types == ["multipart/form-data"], do: "-F", else: "--data-urlencode"
+    for {key, value} <- Enum.sort(example), do: ~s(#{option} "#{key}=#{value}")
   end
 end

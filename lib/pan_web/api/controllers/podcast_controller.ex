@@ -22,15 +22,6 @@ defmodule PanWeb.Api.PodcastController do
 
   tags ["podcasts"]
 
-  # not part of the OpenAPI spec yet (#768)
-  operation :trigger_update, false
-  operation :trigger_episode_update, false
-  operation :i_like, false
-  operation :i_follow, false
-  operation :i_subscribed, false
-  operation :also_listened_to, false
-  operation :also_liked, false
-
   # the two endpoints wisspod.de polls, for the moderators' API error page
   plug(:record_errors when action in [:show, :trigger_episode_update])
 
@@ -223,6 +214,31 @@ defmodule PanWeb.Api.PodcastController do
     end)
   end
 
+  operation :trigger_update,
+    operation_id: "updatePodcast",
+    summary: "Update the data of a podcast from its feed",
+    description: "Includes the same as the podcast itself. Possible every 5 minutes.",
+    security: Schemas.token(),
+    parameters: [
+      id: Schemas.id_parameter(),
+      page: Schemas.page_parameter("Pagination of the episodes")
+    ],
+    responses: [
+      ok: Schemas.response("The podcast", Schemas.PodcastDocument),
+      unauthorized: Schemas.unauthorized(),
+      not_found:
+        Schemas.not_found(
+          "No such podcast; after a merge, `meta.new_id` of the error is the podcast's new ID"
+        ),
+      failed_dependency:
+        Schemas.response(
+          "The podcast is retired or paused; `meta` has the last error",
+          Schemas.ErrorDocument
+        ),
+      too_many_requests:
+        Schemas.response("The last update is less than 5 minutes ago", Schemas.ErrorDocument)
+    ]
+
   def trigger_update(conn, %{"id" => id} = params, _user) do
     podcast = Repo.get(Podcast, id)
 
@@ -270,6 +286,33 @@ defmodule PanWeb.Api.PodcastController do
         )
     end
   end
+
+  operation :trigger_episode_update,
+    operation_id: "updatePodcastEpisodes",
+    summary: "Look for new episodes of a podcast",
+    description: "Includes the same as the podcast itself. Possible every 5 minutes.",
+    security: Schemas.token(),
+    parameters: [
+      id: Schemas.id_parameter(),
+      page: Schemas.page_parameter("Pagination of the episodes")
+    ],
+    responses: [
+      ok: Schemas.response("The podcast", Schemas.PodcastDocument),
+      unauthorized: Schemas.unauthorized(),
+      not_found:
+        Schemas.not_found(
+          "No such podcast; after a merge, `meta.new_id` of the error is the podcast's new ID"
+        ),
+      failed_dependency:
+        Schemas.response(
+          "The podcast is retired or paused; `meta` has the last error",
+          Schemas.ErrorDocument
+        ),
+      too_many_requests:
+        Schemas.response("The last update is less than 5 minutes ago", Schemas.ErrorDocument),
+      gateway_timeout:
+        Schemas.response("The feed can't be fetched or read", Schemas.ErrorDocument)
+    ]
 
   def trigger_episode_update(conn, %{"id" => id} = params, _user) do
     podcast = Repo.get(Podcast, id)
@@ -505,6 +548,16 @@ defmodule PanWeb.Api.PodcastController do
     end
   end
 
+  operation :i_like,
+    operation_id: "listPodcastsILike",
+    summary: "Podcasts you like",
+    description: "By title. Includes categories, engagements, contributors and languages.",
+    security: Schemas.token(),
+    responses: [
+      ok: Schemas.response("Podcasts", Schemas.PodcastListDocument),
+      unauthorized: Schemas.unauthorized()
+    ]
+
   def i_like(conn, _params, user) do
     podcast_ids =
       from(l in Like,
@@ -527,6 +580,16 @@ defmodule PanWeb.Api.PodcastController do
     )
   end
 
+  operation :i_follow,
+    operation_id: "listPodcastsIFollow",
+    summary: "Podcasts you follow",
+    description: "By title. Includes categories, engagements, contributors and languages.",
+    security: Schemas.token(),
+    responses: [
+      ok: Schemas.response("Podcasts", Schemas.PodcastListDocument),
+      unauthorized: Schemas.unauthorized()
+    ]
+
   def i_follow(conn, _params, user) do
     user =
       Repo.get(User, user.id)
@@ -542,6 +605,16 @@ defmodule PanWeb.Api.PodcastController do
     )
   end
 
+  operation :i_subscribed,
+    operation_id: "listPodcastsISubscribed",
+    summary: "Podcasts you subscribed to",
+    description: "By title. Includes categories, engagements, contributors and languages.",
+    security: Schemas.token(),
+    responses: [
+      ok: Schemas.response("Podcasts", Schemas.PodcastListDocument),
+      unauthorized: Schemas.unauthorized()
+    ]
+
   def i_subscribed(conn, _params, user) do
     user =
       Repo.get(User, user.id)
@@ -556,6 +629,17 @@ defmodule PanWeb.Api.PodcastController do
       opts: [include: "categories,engagements,contributors,languages"]
     )
   end
+
+  operation :also_listened_to,
+    operation_id: "listPodcastsAlsoListenedTo",
+    summary: "What subscribers of your podcasts also listen to",
+    description:
+      "Up to 10 podcasts, for example if you are looking for something new. Includes categories, engagements, contributors and languages.",
+    security: Schemas.token(),
+    responses: [
+      ok: Schemas.response("Podcasts", Schemas.PodcastListDocument),
+      unauthorized: Schemas.unauthorized()
+    ]
 
   def also_listened_to(conn, _params, user) do
     podcasts_subscribed_ids =
@@ -599,6 +683,17 @@ defmodule PanWeb.Api.PodcastController do
       opts: [include: "categories,engagements,contributors,languages"]
     )
   end
+
+  operation :also_liked,
+    operation_id: "listPodcastsAlsoLiked",
+    summary: "What others with your likes also like",
+    description:
+      "Up to 10 podcasts. Includes categories, engagements, contributors and languages.",
+    security: Schemas.token(),
+    responses: [
+      ok: Schemas.response("Podcasts", Schemas.PodcastListDocument),
+      unauthorized: Schemas.unauthorized()
+    ]
 
   def also_liked(conn, _params, user) do
     podcast_i_like_ids =

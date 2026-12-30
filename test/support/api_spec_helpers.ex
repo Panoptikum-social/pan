@@ -10,6 +10,8 @@ defmodule PanWeb.ApiSpecHelpers do
   def post_with_spec(conn, path, params \\ %{}), do: request_with_spec(conn, :post, path, params)
   def patch_with_spec(conn, path, params), do: request_with_spec(conn, :patch, path, params)
 
+  def delete_with_spec(conn, path), do: request_with_spec(conn, :delete, path)
+
   defp request_with_spec(conn, method, path, params \\ nil) do
     conn
     |> put_req_header("accept", "application/vnd.api+json")

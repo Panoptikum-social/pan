@@ -23,15 +23,22 @@ Claude's per-machine memory) so they survive across computers. Last synced
   from the qed site into the app: own pages under `/docs/api` without external
   viewer (#795), built with #796 and #800, not linked yet. Until #798, api.md stays
   the valid documentation. Still open:
-  - **#797 Describe the remaining routes**, with schema tests. Done: packages
-    a to c. Open: d) likes, follows, subscriptions, OPML, feed backlog, own
-    podcasts (`operation :name, false` in the podcast controller). Bugs found
-    on the way get their own number.
-  - **#798 Move, when all routes are described**: footer link and the "API"
+  - **#798 Move**, all routes are described since #797: footer link and the "API"
     entry in the qed menu lead to `/docs/api`, api.md becomes a short pointer
     (manuals and blog posts link to it), the "being built up" notes in the
     page's introduction and in `ApiSpec` go, a test makes sure that every API
     route is described.
+
+- **#819 Single objects as a list** (2026-12-30): `GET` of a single like,
+  follow, subscription, OPML file and feed in the backlog answers with a list
+  of one entry in `data` instead of the object, unlike all other endpoints.
+  Documented as it is. To decide: changing it breaks clients that use it.
+
+- **#820 OPML files with the same name** (2026-12-30): a second upload of a
+  user with the same file name overwrites the first file, and deleting one of
+  the two entries deletes the file of both (API and website,
+  `/var/phoenix/pan-uploads/opml/<user>/<filename>`). On dev this is so for 2
+  of 70 entries.
 
 - **#791 Bigger dependency jumps** (2026-12-30), deferred; read the
   changelogs first: ecto/ecto_sql 3.15, bcrypt_elixir 4.0, y_ex 0.16,

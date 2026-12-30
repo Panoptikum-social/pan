@@ -73,6 +73,18 @@ defmodule PanWeb.Api.Schemas do
      required: true}
   end
 
+  @doc "The body of a toggle that takes one of several IDs."
+  def one_of_ids(names) do
+    [first | others] = names
+    example = {first, %Schema{type: :integer, example: 1}}
+
+    {"One of the IDs", %{"application/json" => [], "application/x-www-form-urlencoded" => []},
+     %Schema{
+       type: :object,
+       properties: Map.new([example | Enum.map(others, &{&1, %Schema{type: :integer}})])
+     }, required: true}
+  end
+
   @doc "The response for an unknown ID."
   def not_found(description), do: response(description, __MODULE__.ErrorDocument)
 
@@ -1299,5 +1311,256 @@ defmodule PanWeb.Api.Schemas.SessionDocument do
   @impl true
   def schema do
     Schemas.document("SessionDocument", Schemas.Session)
+  end
+end
+
+defmodule PanWeb.Api.Schemas.Like do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  @impl true
+  def schema do
+    PanWeb.Api.Schemas.resource(
+      "Like",
+      "like",
+      [
+        created: :boolean,
+        deleted: :boolean
+      ],
+      [
+        {:podcast, :one},
+        {:episode, :one},
+        {:chapter, :one},
+        {:persona, :one},
+        {:category, :one},
+        {:enjoyer, :one},
+        {:user, :one}
+      ]
+    )
+  end
+end
+
+defmodule PanWeb.Api.Schemas.LikeDocument do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema do
+    Schemas.document("LikeDocument", Schemas.Like, [
+      Schemas.PlainPodcast,
+      Schemas.PlainEpisode,
+      Schemas.PlainChapter,
+      Schemas.PlainPersona,
+      Schemas.PlainCategory,
+      Schemas.PlainUser
+    ])
+  end
+end
+
+defmodule PanWeb.Api.Schemas.LikeListDocument do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema do
+    Schemas.list_document("LikeListDocument", Schemas.Like, [
+      Schemas.PlainPodcast,
+      Schemas.PlainEpisode,
+      Schemas.PlainChapter,
+      Schemas.PlainPersona,
+      Schemas.PlainCategory,
+      Schemas.PlainUser
+    ])
+  end
+end
+
+defmodule PanWeb.Api.Schemas.Follow do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  @impl true
+  def schema do
+    PanWeb.Api.Schemas.resource(
+      "Follow",
+      "follow",
+      [
+        created: :boolean,
+        deleted: :boolean
+      ],
+      [{:podcast, :one}, {:persona, :one}, {:category, :one}, {:follower, :one}, {:user, :one}]
+    )
+  end
+end
+
+defmodule PanWeb.Api.Schemas.FollowDocument do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema do
+    Schemas.document("FollowDocument", Schemas.Follow, [
+      Schemas.PlainPodcast,
+      Schemas.PlainPersona,
+      Schemas.PlainCategory,
+      Schemas.PlainUser
+    ])
+  end
+end
+
+defmodule PanWeb.Api.Schemas.FollowListDocument do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema do
+    Schemas.list_document("FollowListDocument", Schemas.Follow, [
+      Schemas.PlainPodcast,
+      Schemas.PlainPersona,
+      Schemas.PlainCategory,
+      Schemas.PlainUser
+    ])
+  end
+end
+
+defmodule PanWeb.Api.Schemas.Subscription do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  @impl true
+  def schema do
+    PanWeb.Api.Schemas.resource(
+      "Subscription",
+      "subscription",
+      [
+        created: :boolean,
+        deleted: :boolean
+      ],
+      [{:podcast, :one}, {:user, :one}]
+    )
+  end
+end
+
+defmodule PanWeb.Api.Schemas.SubscriptionDocument do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema do
+    Schemas.document("SubscriptionDocument", Schemas.Subscription, [
+      Schemas.PlainPodcast,
+      Schemas.PlainUser
+    ])
+  end
+end
+
+defmodule PanWeb.Api.Schemas.SubscriptionListDocument do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema do
+    Schemas.list_document("SubscriptionListDocument", Schemas.Subscription, [
+      Schemas.PlainPodcast,
+      Schemas.PlainUser
+    ])
+  end
+end
+
+defmodule PanWeb.Api.Schemas.Opml do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  @impl true
+  def schema do
+    PanWeb.Api.Schemas.resource(
+      "Opml",
+      "opml",
+      [
+        "content-type": :string,
+        filename: :string,
+        "inserted-at": :datetime,
+        deleted: :boolean
+      ],
+      [{:user, :one}]
+    )
+  end
+end
+
+defmodule PanWeb.Api.Schemas.OpmlDocument do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema do
+    Schemas.document("OpmlDocument", Schemas.Opml, [Schemas.PlainUser])
+  end
+end
+
+defmodule PanWeb.Api.Schemas.OpmlListDocument do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema do
+    Schemas.list_document("OpmlListDocument", Schemas.Opml, [Schemas.PlainUser])
+  end
+end
+
+defmodule PanWeb.Api.Schemas.FeedBacklog do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  @impl true
+  def schema do
+    PanWeb.Api.Schemas.resource(
+      "FeedBacklog",
+      "feed_backlog",
+      [
+        "orig-url": :string,
+        "feed-generator": :string,
+        "in-progress": :boolean
+      ],
+      [{:user, :one}]
+    )
+  end
+end
+
+defmodule PanWeb.Api.Schemas.FeedBacklogDocument do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema do
+    Schemas.document("FeedBacklogDocument", Schemas.FeedBacklog, [Schemas.PlainUser])
+  end
+end
+
+defmodule PanWeb.Api.Schemas.FeedBacklogListDocument do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema do
+    Schemas.list_document("FeedBacklogListDocument", Schemas.FeedBacklog, [Schemas.PlainUser])
   end
 end

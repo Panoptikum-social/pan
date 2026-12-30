@@ -21,10 +21,13 @@ defmodule PanWeb.Live.Docs.Api do
     "engagements" => "engagement",
     "episodes" => "episode",
     "feeds" => "podcast",
+    "follows" => "follow",
     "gigs" => "gig",
+    "likes" => "like",
     "personas" => "persona",
     "podcasts" => "podcast",
     "recommendations" => "recommendation",
+    "subscriptions" => "subscription",
     "users" => "user"
   }
 
@@ -354,6 +357,7 @@ defmodule PanWeb.Live.Docs.Api do
   defp page_title(section), do: "API documentation: " <> section_title(section)
 
   defp section_title(nil), do: "Overview"
+  defp section_title("opml"), do: "OPML"
   defp section_title(section), do: String.capitalize(section)
 
   defp section_path(section, id \\ nil) do
