@@ -16,6 +16,12 @@ defmodule PanWeb.Manifestation do
     |> validate_required([:user_id, :persona_id])
   end
 
+  @doc "The IDs of the user's own personas."
+  def persona_ids(user_id) do
+    from(m in Manifestation, where: m.user_id == ^user_id, select: m.persona_id)
+    |> Repo.all()
+  end
+
   def get_with_persona(user_id, persona_id) do
     from(m in Manifestation,
       where: m.user_id == ^user_id and m.persona_id == ^persona_id,

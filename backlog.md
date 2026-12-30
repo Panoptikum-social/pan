@@ -45,8 +45,6 @@ Claude's per-machine memory) so they survive across computers. Last synced
     `next`.
   - **#803** The same response lists a podcast once per engagement in
     `relationships.podcasts`, so it can occur several times.
-  - **#804** Decide which attributes of a persona the public endpoints
-    should return.
   - **#805** IDs sent as JSON numbers end in a 500 in the toggles of gigs and
     delegations and in the persona redirect (`String.to_integer/1`). The docs
     offer form data only there. Once fixed, add JSON.

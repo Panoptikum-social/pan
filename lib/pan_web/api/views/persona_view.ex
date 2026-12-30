@@ -29,6 +29,8 @@ defmodule PanWeb.Api.PersonaView do
     api_persona_url(conn, :show, persona)
   end
 
+  def email(persona, conn), do: PanWeb.Api.Helpers.persona_email(persona, conn)
+
   def orig_image_url(persona, _conn) do
     persona.image_url
   end
@@ -56,6 +58,8 @@ defmodule PanWeb.Api.PlainPersonaView do
   def location(persona, conn) do
     api_persona_url(conn, :show, persona)
   end
+
+  def email(persona, conn), do: PanWeb.Api.Helpers.persona_email(persona, conn)
 
   def orig_image_url(persona, _conn) do
     persona.image_url

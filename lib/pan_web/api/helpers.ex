@@ -41,6 +41,26 @@ defmodule PanWeb.Api.Helpers do
     |> JaSerializer.Builder.PaginationLinks.build(conn)
   end
 
+  @redacted "redacted"
+
+  @doc """
+  The email address of a persona, for its owner only. The addresses come from
+  the feeds, but Panoptikum doesn't pass them on unasked (#804): others see
+  that there is one, not which.
+  """
+  def persona_email(persona, conn) do
+    case Map.get(persona, :email) do
+      empty when empty in [nil, ""] -> nil
+      email -> if persona.id in own_persona_ids(conn), do: email, else: @redacted
+    end
+  end
+
+  defp own_persona_ids(conn), do: conn.assigns[:own_persona_ids] || []
+
+  @doc "So that a persona read without a token and sent back keeps its email address."
+  def drop_redacted_email(%{"email" => @redacted} = params), do: Map.delete(params, "email")
+  def drop_redacted_email(params), do: params
+
   def add_etag_header(conn, json) do
     md5_hash =
       :crypto.hash(:md5, json)

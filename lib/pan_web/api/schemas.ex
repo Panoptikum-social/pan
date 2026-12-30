@@ -30,6 +30,17 @@ defmodule PanWeb.Api.Schemas do
     ]
   end
 
+  @doc "The `email` attribute of personas (#804)."
+  def persona_email do
+    %Schema{
+      type: :string,
+      nullable: true,
+      description:
+        "Only your own personas show the address, if you send a token. Otherwise it is " <>
+          "`redacted`, or `null` if the persona has none."
+    }
+  end
+
   @doc "The `id` in the path."
   def id_parameter,
     do: [in: :path, type: :integer, required: true, description: "Panoptikum ID"]
@@ -498,13 +509,15 @@ defmodule PanWeb.Api.Schemas.PlainPersona do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource("PlainPersona", "persona",
+    Schemas.resource("PlainPersona", "persona",
       pid: :string,
       name: :string,
       uri: :string,
-      email: :string,
+      email: Schemas.persona_email(),
       description: :string,
       "long-description": :string,
       "orig-image-url": :string,
@@ -821,16 +834,18 @@ defmodule PanWeb.Api.Schemas.Persona do
   @moduledoc false
   @behaviour OpenApiSpex.Schema
 
+  alias PanWeb.Api.Schemas
+
   @impl true
   def schema do
-    PanWeb.Api.Schemas.resource(
+    Schemas.resource(
       "Persona",
       "persona",
       [
         pid: :string,
         name: :string,
         uri: :string,
-        email: :string,
+        email: Schemas.persona_email(),
         description: :string,
         "long-description": :string,
         "orig-image-url": :string,

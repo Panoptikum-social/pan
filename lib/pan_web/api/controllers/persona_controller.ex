@@ -292,7 +292,7 @@ defmodule PanWeb.Api.PersonaController do
 
       manifestation ->
         persona = manifestation.persona
-        changeset = Persona.user_changeset(persona, params)
+        changeset = Persona.user_changeset(persona, Helpers.drop_redacted_email(params))
 
         case Repo.update(changeset) do
           {:ok, persona} ->

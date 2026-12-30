@@ -212,6 +212,57 @@ defmodule PanWeb.Api.PersonaControllerTest do
     |> assert_response(401, "updatePersona")
   end
 
+  describe "email addresses (#804)" do
+    setup %{persona: persona, foreign: foreign} do
+      for own_or_not <- [persona, foreign],
+          do: own_or_not |> Ecto.Changeset.change(email: "secret@example.com") |> Repo.update!()
+
+      :ok
+    end
+
+    defp email(conn, persona) do
+      conn
+      |> get_with_spec("/jsonapi/personas/#{persona.id}")
+      |> assert_response(200, "getPersona")
+      |> get_in(["data", "attributes", "email"])
+    end
+
+    test "only the owner sees the address of a persona", %{conn: conn} = context do
+      assert email(conn, context.persona) == "secret@example.com"
+      assert email(conn, context.foreign) == "redacted"
+      assert email(build_conn(), context.persona) == "redacted"
+      assert email(build_conn(), context.delegate) == nil
+    end
+
+    test "included personas are redacted, too", %{conn: conn} = context do
+      gig = insert_gig(context)
+      insert_engagement(context)
+
+      for path <- [
+            "gigs/#{gig.id}",
+            "episodes/#{context.episode.id}",
+            "podcasts/#{context.podcast.id}"
+          ] do
+        body = build_conn() |> get_with_spec("/jsonapi/#{path}") |> response(200)
+        assert body =~ ~s("email":"redacted")
+        refute body =~ "secret@example.com"
+      end
+
+      assert conn |> get_with_spec("/jsonapi/pan/users/my") |> response(200) =~
+               "secret@example.com"
+    end
+
+    test "sending the redacted value back keeps the address", %{conn: conn, persona: persona} do
+      path = "/jsonapi/pan/personas/#{persona.id}"
+
+      conn
+      |> patch_with_spec(path, %{"email" => "redacted", "name" => "New"})
+      |> assert_response(200, "updatePersona")
+
+      assert %{email: "secret@example.com", name: "New"} = Repo.reload!(persona)
+    end
+  end
+
   test "redirectPersona and cancelPersonaRedirect", %{conn: conn} = context do
     path = "/jsonapi/pan/personas/#{context.persona.id}"
     redirect = &post_with_spec(conn, "#{path}/redirect", %{"target_id" => "#{&1}"})

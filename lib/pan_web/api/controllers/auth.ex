@@ -2,7 +2,7 @@ defmodule PanWeb.Api.Auth do
   import Plug.Conn
   import PanWeb.Api.Helpers, only: [send_401: 2]
   alias Pan.Repo
-  alias PanWeb.User
+  alias PanWeb.{Manifestation, User}
 
   def init(opts) do
     Keyword.fetch!(opts, :repo)
@@ -20,7 +20,9 @@ defmodule PanWeb.Api.Auth do
         user = Repo.get!(User, user_id)
 
         if user.email_verified do
-          assign(conn, :current_user, user)
+          conn
+          |> assign(:current_user, user)
+          |> assign(:own_persona_ids, Manifestation.persona_ids(user.id))
         else
           assign(conn, :current_user, nil)
           |> assign(
