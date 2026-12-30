@@ -29,15 +29,6 @@ Claude's per-machine memory) so they survive across computers. Last synced
   changelogs first: ecto/ecto_sql 3.15, bcrypt_elixir 4.0, y_ex 0.16,
   gettext 1.1, eqrcode 0.3, test_server 1.0, topbar 3.0.
 
-- **#788 Check findings that predate the #768 pilot** (2026-12-30):
-  - `mix gettext.extract --check-up-to-date` fails: line references to
-    `lib/pan_web/live/search.ex` in `frontend.pot` are outdated.
-  - `mix sobelow` reports `File.write!` and `File.rm` in
-    `lib/pan/feed_probe.ex:193` and `:195` (low confidence): review, then fix
-    or mark as known.
-  - `mix credo` reports `Pan.Parser.Download.follow_head` (nested too deep)
-    and `PanWeb.Podcast.probe_url` (too complex).
-
 - **#708 `mix credo --strict` findings.** 2 refactoring opportunities, 153
   code readability issues, 51 software design suggestions (2026-11-20);
   plain `mix credo` is clean on the files touched by #705. To be tackled

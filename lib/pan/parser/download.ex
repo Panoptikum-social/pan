@@ -225,21 +225,22 @@ defmodule Pan.Parser.Download do
   end
 
   defp follow_head(url, options, hops_left) do
-    case request(:head, url, options) do
-      {:ok, %HTTPoison.Response{status_code: status, headers: headers}} = response
-      when status in 300..399 ->
-        case Enum.find(headers, fn {name, _value} -> String.downcase(name) == "location" end) do
-          {_name, location} ->
-            follow_head(url |> URI.merge(location) |> to_string(), options, hops_left - 1)
+    response = request(:head, url, options)
 
-          nil ->
-            response
-        end
-
-      response ->
-        response
+    case redirect_location(response) do
+      nil -> response
+      location -> follow_head(url |> URI.merge(location) |> to_string(), options, hops_left - 1)
     end
   end
+
+  defp redirect_location({:ok, %HTTPoison.Response{status_code: status, headers: headers}})
+       when status in 300..399 do
+    Enum.find_value(headers, fn {name, value} ->
+      if String.downcase(name) == "location", do: value
+    end)
+  end
+
+  defp redirect_location(_response), do: nil
 
   defp request(method, url, extra_options) do
     with :ok <- SsrfGuard.check(url) do

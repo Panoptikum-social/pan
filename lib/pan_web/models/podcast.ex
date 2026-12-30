@@ -930,29 +930,25 @@ defmodule PanWeb.Podcast do
   # 1.3-handshake-quirk fallback retry and hackney-crash rescue the regular
   # feed-update path already benefits from, see backlog.md.
   defp probe_url(download_fun, url) do
-    try do
-      case download_fun.(url, follow_redirect: true) do
-        {:ok, response} ->
-          response.status_code
-
-        {:error, %HTTPoison.Error{reason: reason, id: nil}} ->
-          case reason do
-            {:invalid_redirection, _} -> "invalid redirection"
-            {:tls_alert, _} -> "TLS alert"
-            {:closed, ""} -> "closed"
-            # hackney 4's name for what hackney 1 called max_redirect_overflow
-            {:max_redirect, _} -> "max_redirect_overflow"
-            # e.g. hackney 4's {:stream_error, :protocol_error} — the template
-            # can't render tuples
-            _ when is_tuple(reason) -> inspect(reason)
-            _ -> reason
-          end
-      end
-    rescue
-      _e in CaseClauseError -> "CaseClauseError"
-      e -> e.__exception__
+    case download_fun.(url, follow_redirect: true) do
+      {:ok, response} -> response.status_code
+      {:error, %HTTPoison.Error{reason: reason}} -> probe_error(reason)
+      {:error, reason} -> probe_error(reason)
     end
+  rescue
+    e -> inspect(e.__struct__)
   end
+
+  # what the page shows, see also @dead_status_codes
+  defp probe_error({:invalid_redirection, _}), do: "invalid redirection"
+  defp probe_error({:tls_alert, _}), do: "TLS alert"
+  defp probe_error({:closed, ""}), do: "closed"
+  # hackney 4's name for what hackney 1 called max_redirect_overflow
+  defp probe_error({:max_redirect, _}), do: "max_redirect_overflow"
+  # e.g. hackney 4's {:stream_error, :protocol_error} — the template can't
+  # render tuples
+  defp probe_error(reason) when is_tuple(reason), do: inspect(reason)
+  defp probe_error(reason), do: reason
 
   @doc """
   Assigns every unassigned podcast whose owner persona has the user's email
