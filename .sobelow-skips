@@ -61,6 +61,7 @@ Traversal.FileModule: Directory Traversal in `File.rm`,lib/pan/feed_probe.ex:103
 Traversal.FileModule: Directory Traversal in `File.rm`,lib/pan/feed_probe.ex:112,39E9739
 Traversal.FileModule: Directory Traversal in `File.rm`,lib/pan/feed_probe.ex:185,72D72E4
 Traversal.FileModule: Directory Traversal in `File.rm`,lib/pan/feed_probe.ex:194,6C1AF2E
+Traversal.FileModule: Directory Traversal in `File.rm`,lib/pan/feed_probe.ex:195,613DD04
 Traversal.FileModule: Directory Traversal in `File.rm`,lib/pan_web/api/controllers/opml_controller.ex:87,5EDA39E
 Traversal.FileModule: Directory Traversal in `File.rm`,lib/pan_web/controllers/invoice_controller.ex:94,509AD22
 Traversal.FileModule: Directory Traversal in `File.rm`,lib/pan_web/controllers/opml_controller.ex:74,192B767
@@ -71,6 +72,7 @@ Traversal.FileModule: Directory Traversal in `File.write!`,lib/pan/feed_probe.ex
 Traversal.FileModule: Directory Traversal in `File.write!`,lib/pan/feed_probe.ex:103,7B051CC
 Traversal.FileModule: Directory Traversal in `File.write!`,lib/pan/feed_probe.ex:183,4D07C85
 Traversal.FileModule: Directory Traversal in `File.write!`,lib/pan/feed_probe.ex:192,5E74245
+Traversal.FileModule: Directory Traversal in `File.write!`,lib/pan/feed_probe.ex:193,5F7A46F
 Traversal.FileModule: Directory Traversal in `File.write!`,lib/pan_web/models/image.ex:83,629A55B
 Traversal.SendFile: Directory Traversal in `send_file`,lib/pan_web/frontend_controller/invoice_frontend_controller.ex:21,3AD5907
 Traversal.SendFile: Directory Traversal in `send_file`,lib/pan_web/frontend_controller/opml_frontend_controller.ex:81,4D6E7B6
