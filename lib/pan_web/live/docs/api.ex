@@ -16,9 +16,13 @@ defmodule PanWeb.Live.Docs.Api do
   @purposes %{
     "categories" => "category",
     "chapters" => "episode",
+    "delegations" => "persona",
     "enclosures" => "episode",
+    "engagements" => "engagement",
     "episodes" => "episode",
     "feeds" => "podcast",
+    "gigs" => "gig",
+    "personas" => "persona",
     "podcasts" => "podcast",
     "users" => "user"
   }

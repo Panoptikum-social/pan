@@ -18,18 +18,35 @@ defmodule PanWeb.Api.ApiSpecTest do
              "get /jsonapi/categories",
              "get /jsonapi/chapters/{id}",
              "get /jsonapi/enclosures/{id}",
+             "get /jsonapi/engagements/{id}",
              "get /jsonapi/episodes",
              "get /jsonapi/episodes/search",
              "get /jsonapi/episodes/{id}",
              "get /jsonapi/feeds/{id}",
+             "get /jsonapi/gigs/{id}",
+             "get /jsonapi/pan/delegations/{id}",
+             "get /jsonapi/personas",
+             "get /jsonapi/personas/search",
+             "get /jsonapi/personas/{id}",
              "get /jsonapi/podcasts",
              "get /jsonapi/podcasts/last_updated",
              "get /jsonapi/podcasts/most_liked",
              "get /jsonapi/podcasts/most_subscribed",
              "get /jsonapi/podcasts/search",
              "get /jsonapi/podcasts/{id}",
+             "patch /jsonapi/pan/personas/{id}",
+             "post /jsonapi/pan/delegations/toggle",
+             "post /jsonapi/pan/gigs/toggle",
+             "post /jsonapi/pan/personas/{id}/cancel_redirect",
+             "post /jsonapi/pan/personas/{id}/claim",
+             "post /jsonapi/pan/personas/{id}/redirect",
              "post /jsonapi/users"
            ]
+
+    ids =
+      for {_path, item} <- spec["paths"], {_verb, operation} <- item, do: operation["operationId"]
+
+    assert ids == Enum.uniq(ids)
   end
 
   test "every reference in the spec leads to a schema", %{conn: conn} do

@@ -23,7 +23,7 @@ defmodule PanWeb.Api.ApiSpec do
         """
       },
       servers: [Server.from_endpoint(PanWeb.Endpoint)],
-      paths: Paths.from_router(PanWeb.Router),
+      paths: paths(),
       components: %Components{
         securitySchemes: %{
           "token" => %SecurityScheme{
@@ -35,5 +35,19 @@ defmodule PanWeb.Api.ApiSpec do
       }
     }
     |> OpenApiSpex.resolve_schema_modules()
+  end
+
+  # PUT and PATCH routes lead to the same action, but an operation ID may occur
+  # only once: OpenApiSpex numbers them ("updatePersona (2)"). The spec has
+  # PATCH only, the descriptions mention PUT.
+  defp paths do
+    Map.new(Paths.from_router(PanWeb.Router), fn
+      {path, %{patch: %{operationId: id} = patch, put: %{}} = item} ->
+        patch = %{patch | operationId: String.replace(id, ~r/ \(\d+\)$/, "")}
+        {path, %{item | patch: patch, put: nil}}
+
+      other ->
+        other
+    end)
   end
 end

@@ -5,12 +5,22 @@ defmodule PanWeb.ApiSpecHelpers do
 
   @endpoint PanWeb.Endpoint
 
-  @doc "Sends a GET request; the result can go into `assert_operation_response/2`."
-  def get_with_spec(conn, path) do
+  @doc "Sends a request; the result can go into `assert_operation_response/2`."
+  def get_with_spec(conn, path), do: request_with_spec(conn, :get, path)
+  def post_with_spec(conn, path, params \\ %{}), do: request_with_spec(conn, :post, path, params)
+  def patch_with_spec(conn, path, params), do: request_with_spec(conn, :patch, path, params)
+
+  defp request_with_spec(conn, method, path, params \\ nil) do
     conn
     |> put_req_header("accept", "application/vnd.api+json")
-    |> get(path)
+    |> dispatch(@endpoint, method, path, params)
     |> OpenApiSpex.Plug.PutApiSpec.call(PanWeb.Api.ApiSpec)
+  end
+
+  @doc "Sends the token of the user along."
+  def with_token(conn, user) do
+    token = Phoenix.Token.sign(PanWeb.Endpoint, "user", user.id)
+    put_req_header(conn, "authorization", "Bearer #{token}")
   end
 
   @doc """

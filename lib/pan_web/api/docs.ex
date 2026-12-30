@@ -8,14 +8,14 @@ defmodule PanWeb.Api.Docs do
 
   @methods [:get, :post, :put, :patch, :delete]
 
-  @doc "The described endpoints by tag: `[{tag, [endpoint]}]`."
+  @doc "The described endpoints by tag, those without a token first: `[{tag, [endpoint]}]`."
   def endpoints(spec) do
     for {path, item} <- spec.paths,
         method <- @methods,
         %Operation{} = operation <- [Map.get(item, method)] do
       endpoint(spec, path, method, operation)
     end
-    |> Enum.sort_by(&{&1.path, &1.method})
+    |> Enum.sort_by(&{&1.token?, &1.path, &1.method})
     |> Enum.group_by(& &1.tag)
     |> Enum.sort()
   end
@@ -84,8 +84,14 @@ defmodule PanWeb.Api.Docs do
     %{
       media_types: request_body.content |> Map.keys() |> Enum.sort(),
       fields: fields(schema),
-      example: schema.example || %{}
+      example: schema.example || property_examples(schema)
     }
+  end
+
+  defp property_examples(schema) do
+    for {name, %Schema{example: example}} when not is_nil(example) <- schema.properties,
+        into: %{},
+        do: {name, example}
   end
 
   defp response(spec, {status, response}) do

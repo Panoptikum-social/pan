@@ -4,6 +4,7 @@ defmodule PanWeb.Api.PersonaController do
   alias PanWeb.{
     Api.Helpers,
     Api.ErrorView,
+    Api.Schemas,
     Delegation,
     Engagement,
     Episode,
@@ -14,10 +15,24 @@ defmodule PanWeb.Api.PersonaController do
   }
 
   use JaSerializer
+  use OpenApiSpex.ControllerSpecs
+
+  alias OpenApiSpex.Schema
+
+  tags ["personas"]
 
   def action(conn, _) do
     apply(__MODULE__, action_name(conn), [conn, conn.params, conn.assigns.current_user])
   end
+
+  operation :index,
+    operation_id: "listPersonas",
+    summary: "All personas by name",
+    description: "Includes the personas they redirect to.",
+    parameters: [page: Schemas.page_parameter()],
+    responses: [
+      ok: Schemas.response("Personas", Schemas.PersonaListDocument)
+    ]
 
   def index(conn, params, _user) do
     page =
@@ -61,6 +76,22 @@ defmodule PanWeb.Api.PersonaController do
       opts: [page: links, include: "redirect"]
     )
   end
+
+  operation :show,
+    operation_id: "getPersona",
+    summary: "A persona with its gigs",
+    description:
+      "Includes the persona it redirects to, its delegates, engagements, podcasts and a page " <>
+        "of its gigs and episodes, latest first. Those of the personas it is a delegate of " <>
+        "are among them.",
+    parameters: [
+      id: Schemas.id_parameter(),
+      page: Schemas.page_parameter("Pagination of the gigs and episodes")
+    ],
+    responses: [
+      ok: Schemas.response("The persona", Schemas.PersonaDocument),
+      not_found: Schemas.not_found("No such persona")
+    ]
 
   def show(conn, %{"id" => id} = params, _user) do
     delegator_ids =
@@ -156,6 +187,25 @@ defmodule PanWeb.Api.PersonaController do
     end
   end
 
+  operation :search,
+    operation_id: "searchPersonas",
+    summary: "Search personas",
+    description: "Includes the personas they redirect to, their delegates and podcasts.",
+    parameters: [
+      filter: [
+        in: :query,
+        type: :string,
+        required: true,
+        description: "The search term",
+        example: "smith"
+      ],
+      page: Schemas.page_parameter()
+    ],
+    responses: [
+      ok: Schemas.response("Personas", Schemas.PersonaSearchDocument),
+      not_found: Schemas.response("Nothing found", Schemas.ErrorDocument)
+    ]
+
   def search(conn, params, _user) do
     page =
       if is_map(params["page"]) do
@@ -211,6 +261,23 @@ defmodule PanWeb.Api.PersonaController do
     end
   end
 
+  operation :update,
+    operation_id: "updatePersona",
+    summary: "Change a persona",
+    description:
+      "Changes only the parameters you send. Only possible for your own personas. " <>
+        "`PUT` does the same as `PATCH`.",
+    security: Schemas.token(),
+    parameters: [id: Schemas.id_parameter()],
+    request_body:
+      {"The new values", %{"application/json" => [], "application/x-www-form-urlencoded" => []},
+       Schemas.PersonaUpdate, required: true},
+    responses: [
+      ok: Schemas.response("The changed persona", Schemas.PersonaDocument),
+      unauthorized: Schemas.unauthorized("the persona isn't yours"),
+      unprocessable_entity: Schemas.response("Invalid parameters", Schemas.ErrorDocument)
+    ]
+
   def update(conn, %{"id" => id} = params, user) do
     manifestation =
       from(m in Manifestation,
@@ -239,6 +306,25 @@ defmodule PanWeb.Api.PersonaController do
         end
     end
   end
+
+  operation :redirect,
+    operation_id: "redirectPersona",
+    summary: "Redirect a persona to another one",
+    description:
+      "For personas that exist more than once: visitors of this persona get to the other one, " <>
+        "and the search no longer finds this one. Only possible if both personas are yours.",
+    security: Schemas.token(),
+    parameters: [id: Schemas.id_parameter()],
+    request_body:
+      Schemas.form("The other persona", %{
+        target_id: %Schema{type: :integer, example: 2, description: "ID of the other persona"}
+      }),
+    responses: [
+      ok: Schemas.response("The redirected persona", Schemas.PersonaDocument),
+      unauthorized: Schemas.unauthorized("one of the personas isn't yours"),
+      not_found: Schemas.not_found("No such persona"),
+      precondition_failed: Schemas.response("Both personas are the same", Schemas.ErrorDocument)
+    ]
 
   def redirect(conn, %{"id" => id, "target_id" => target_id}, user) do
     id = String.to_integer(id)
@@ -277,6 +363,17 @@ defmodule PanWeb.Api.PersonaController do
     end
   end
 
+  operation :cancel_redirect,
+    operation_id: "cancelPersonaRedirect",
+    summary: "Cancel the redirect of a persona",
+    description: "Only possible for your own personas.",
+    security: Schemas.token(),
+    parameters: [id: Schemas.id_parameter()],
+    responses: [
+      ok: Schemas.response("The persona", Schemas.PersonaDocument),
+      unauthorized: Schemas.unauthorized("the persona isn't yours")
+    ]
+
   def cancel_redirect(conn, %{"id" => id}, user) do
     id = String.to_integer(id)
 
@@ -297,6 +394,24 @@ defmodule PanWeb.Api.PersonaController do
       Helpers.send_401(conn, "You are not a manifestation of this persona.")
     end
   end
+
+  operation :claim,
+    operation_id: "claimPersona",
+    summary: "Claim a persona",
+    description:
+      "Sends an email to the address of the persona, with a link that makes the persona yours. " <>
+        "The email contains your name, username and email address.",
+    security: Schemas.token(),
+    parameters: [id: Schemas.id_parameter()],
+    responses: [
+      ok:
+        Schemas.response(
+          "The email has been sent. This response has the error format, too, with status 200",
+          Schemas.ErrorDocument
+        ),
+      unauthorized: Schemas.unauthorized("the persona has no email address"),
+      not_found: Schemas.not_found("No such persona")
+    ]
 
   def claim(conn, %{"id" => id}, user) do
     case persona = Repo.get(Persona, id) do

@@ -34,6 +34,24 @@ defmodule PanWeb.Api.Schemas do
   def id_parameter,
     do: [in: :path, type: :integer, required: true, description: "Panoptikum ID"]
 
+  @doc "For `security:` of an endpoint that needs a token."
+  def token, do: [%{"token" => []}]
+
+  @doc "The response without a valid token; `reasons` are further ones for a 401."
+  def unauthorized(reasons \\ nil) do
+    ["The token is missing, invalid or too old", reasons]
+    |> Enum.reject(&is_nil/1)
+    |> Enum.join("; or ")
+    |> response(__MODULE__.ErrorDocument)
+  end
+
+  @doc "A request body that can only be sent as form data."
+  def form(description, properties) do
+    {description, "application/x-www-form-urlencoded",
+     %Schema{type: :object, properties: properties, required: Map.keys(properties)},
+     required: true}
+  end
+
   @doc "The response for an unknown ID."
   def not_found(description), do: response(description, __MODULE__.ErrorDocument)
 
@@ -796,5 +814,225 @@ defmodule PanWeb.Api.Schemas.PlainAlternateFeed do
       title: :string,
       "orig-url": :string
     )
+  end
+end
+
+defmodule PanWeb.Api.Schemas.Persona do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  @impl true
+  def schema do
+    PanWeb.Api.Schemas.resource(
+      "Persona",
+      "persona",
+      [
+        pid: :string,
+        name: :string,
+        uri: :string,
+        email: :string,
+        description: :string,
+        "long-description": :string,
+        "orig-image-url": :string,
+        "image-title": :string
+      ],
+      [{:redirect, :one}, :delegates, :engagements, :podcasts, :gigs, :episodes]
+    )
+  end
+end
+
+defmodule PanWeb.Api.Schemas.PersonaDocument do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema do
+    Schemas.document("PersonaDocument", Schemas.Persona, [
+      Schemas.PlainPersona,
+      Schemas.PlainEngagement,
+      Schemas.PlainPodcast,
+      Schemas.PlainGig,
+      Schemas.PlainEpisode
+    ])
+    |> Schemas.put_optional(:links, %{
+      Schemas.pagination_links()
+      | description: "The pages of the persona's gigs and episodes"
+    })
+  end
+end
+
+defmodule PanWeb.Api.Schemas.PersonaListDocument do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema do
+    Schemas.list_document("PersonaListDocument", Schemas.Persona, [
+      Schemas.PlainPersona
+    ])
+  end
+end
+
+defmodule PanWeb.Api.Schemas.PersonaSearchDocument do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema do
+    Schemas.list_document("PersonaSearchDocument", Schemas.Persona, [
+      Schemas.PlainPersona,
+      Schemas.PlainPodcast
+    ])
+  end
+end
+
+defmodule PanWeb.Api.Schemas.PersonaUpdate do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias OpenApiSpex.Schema
+
+  @impl true
+  def schema do
+    %Schema{
+      title: "PersonaUpdate",
+      type: :object,
+      properties: %{
+        pid: %Schema{
+          type: :string,
+          maxLength: 255,
+          description: "Unique, can't be empty; the address of the persona's page"
+        },
+        name: %Schema{type: :string, maxLength: 255, description: "Can't be empty"},
+        uri: %Schema{type: :string, maxLength: 255, description: "Unique"},
+        email: %Schema{type: :string, maxLength: 255},
+        image_url: %Schema{type: :string, maxLength: 255},
+        image_title: %Schema{type: :string, maxLength: 255},
+        description: %Schema{
+          type: :string,
+          maxLength: 255,
+          description: "Shown as the header of the persona's page"
+        },
+        long_description: %Schema{type: :string, description: "Markdown"},
+        fediverse_address: %Schema{type: :string, maxLength: 255}
+      },
+      example: %{name: "My new name", uri: "https://example.com/me"}
+    }
+  end
+end
+
+defmodule PanWeb.Api.Schemas.Gig do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  @impl true
+  def schema do
+    PanWeb.Api.Schemas.resource(
+      "Gig",
+      "gig",
+      [
+        "from-in-s": :integer,
+        "until-in-s": :integer,
+        comment: :string,
+        "publishing-date": :datetime,
+        role: :string,
+        "self-proclaimed": :boolean,
+        "persona-id": :integer,
+        "episode-id": :integer,
+        created: :boolean,
+        deleted: :boolean
+      ],
+      [{:persona, :one}, {:episode, :one}]
+    )
+  end
+end
+
+defmodule PanWeb.Api.Schemas.GigDocument do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema do
+    Schemas.document("GigDocument", Schemas.Gig, [
+      Schemas.PlainPersona,
+      Schemas.PlainEpisode
+    ])
+  end
+end
+
+defmodule PanWeb.Api.Schemas.Engagement do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  @impl true
+  def schema do
+    PanWeb.Api.Schemas.resource(
+      "Engagement",
+      "engagement",
+      [
+        from: :date,
+        until: :date,
+        comment: :string,
+        role: :string,
+        "persona-id": :integer,
+        "podcast-id": :integer
+      ],
+      [{:persona, :one}, {:podcast, :one}]
+    )
+  end
+end
+
+defmodule PanWeb.Api.Schemas.EngagementDocument do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema do
+    Schemas.document("EngagementDocument", Schemas.Engagement, [
+      Schemas.PlainPersona,
+      Schemas.PlainPodcast
+    ])
+  end
+end
+
+defmodule PanWeb.Api.Schemas.Delegation do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  @impl true
+  def schema do
+    PanWeb.Api.Schemas.resource(
+      "Delegation",
+      "delegation",
+      [
+        created: :boolean,
+        deleted: :boolean
+      ],
+      [{:persona, :one}, {:delegate, :one}]
+    )
+  end
+end
+
+defmodule PanWeb.Api.Schemas.DelegationDocument do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema do
+    Schemas.document("DelegationDocument", Schemas.Delegation, [
+      Schemas.PlainPersona
+    ])
   end
 end

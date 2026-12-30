@@ -1,12 +1,30 @@
 defmodule PanWeb.Api.DelegationController do
   use PanWeb, :controller
   use JaSerializer
-  alias PanWeb.{Api.Helpers, Delegation, Manifestation, Persona}
+  use OpenApiSpex.ControllerSpecs
+  alias OpenApiSpex.Schema
+  alias PanWeb.{Api.Helpers, Api.Schemas, Delegation, Manifestation, Persona}
   import Pan.Parser.Helpers, only: [mark_if_deleted: 1]
+
+  tags ["delegations"]
 
   def action(conn, _) do
     apply(__MODULE__, action_name(conn), [conn, conn.params, conn.assigns.current_user])
   end
+
+  operation :show,
+    operation_id: "getDelegation",
+    summary: "A delegation: a persona that stands for another one",
+    description:
+      "Includes both personas: the gigs and engagements of `persona` are also shown with " <>
+        "`delegate`. Only possible if both personas are yours.",
+    security: Schemas.token(),
+    parameters: [id: Schemas.id_parameter()],
+    responses: [
+      ok: Schemas.response("The delegation", Schemas.DelegationDocument),
+      unauthorized: Schemas.unauthorized("one of the personas isn't yours"),
+      not_found: Schemas.not_found("No such delegation")
+    ]
 
   def show(conn, %{"id" => id}, user) do
     persona_ids =
@@ -33,6 +51,29 @@ defmodule PanWeb.Api.DelegationController do
       Helpers.send_404(conn)
     end
   end
+
+  operation :toggle,
+    operation_id: "toggleDelegation",
+    summary: "Create a delegation or delete it",
+    description:
+      "Creates the delegation, or deletes it if there is one already. `created` and `deleted` " <>
+        "say what happened. Only possible if both personas are yours.",
+    security: Schemas.token(),
+    request_body:
+      Schemas.form("The two personas", %{
+        persona_id: %Schema{type: :integer, example: 1},
+        delegate_id: %Schema{
+          type: :integer,
+          example: 2,
+          description: "The persona that shows the gigs and engagements of the other one, too"
+        }
+      }),
+    responses: [
+      ok: Schemas.response("The delegation, created or deleted", Schemas.DelegationDocument),
+      unauthorized: Schemas.unauthorized("one of the personas isn't yours"),
+      not_found: Schemas.not_found("No such persona"),
+      precondition_failed: Schemas.response("Both personas are the same", Schemas.ErrorDocument)
+    ]
 
   def toggle(conn, %{"persona_id" => id, "delegate_id" => delegate_id}, user) do
     id = String.to_integer(id)
