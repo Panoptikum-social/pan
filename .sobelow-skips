@@ -21,6 +21,7 @@ Crypto.WeakHash: Weak or Inappropriate Hash,lib/pan/parser/helpers.ex:619,8C2511
 Crypto.WeakHash: Weak or Inappropriate Hash,lib/pan/parser/helpers.ex:620,2AF16A
 Crypto.WeakHash: Weak or Inappropriate Hash,lib/pan/parser/helpers.ex:621,61916A3
 Crypto.WeakHash: Weak or Inappropriate Hash,lib/pan_web/api/helpers.ex:46,78F48DD
+Crypto.WeakHash: Weak or Inappropriate Hash,lib/pan_web/api/helpers.ex:66,1D6DEEC
 DOS.ModuleConcat: Atom Creation in Dynamic Module Names,lib/pan_web/admin/query_builder.ex:60,531FE94
 DOS.Regex: Potential Resource Risk in Dynamic Regex Compilation,lib/pan/parser/leniency.ex:55,19E0F31
 DOS.StringToAtom: Unsafe `String.to_atom`,lib/pan_web/admin/index_grid.ex:88,250802
@@ -44,6 +45,7 @@ SQL.Query: SQL injection,lib/pan_web/models/podcast_merge.ex:227,4976B6C
 SQL.Query: SQL injection,lib/pan_web/models/podcast_merge.ex:241,3231AE5
 Traversal.FileModule: Directory Traversal in `File.cp!`,lib/pan_web/controllers/opml_controller.ex:31,1F0A00F
 Traversal.FileModule: Directory Traversal in `File.cp`,lib/pan_web/api/controllers/opml_controller.ex:46,15797D0
+Traversal.FileModule: Directory Traversal in `File.cp`,lib/pan_web/api/controllers/opml_controller.ex:95,5532847
 Traversal.FileModule: Directory Traversal in `File.cp`,lib/pan_web/controllers/image_controller.ex:24,2DFF988
 Traversal.FileModule: Directory Traversal in `File.cp`,lib/pan_web/controllers/invoice_controller.ex:31,22DBE15
 Traversal.FileModule: Directory Traversal in `File.cp`,lib/pan_web/controllers/opml_controller.ex:18,529A5AF
@@ -51,6 +53,7 @@ Traversal.FileModule: Directory Traversal in `File.cp`,lib/pan_web/frontend_cont
 Traversal.FileModule: Directory Traversal in `File.mkdir_p!`,lib/pan_web/controllers/opml_controller.ex:30,77E43A8
 Traversal.FileModule: Directory Traversal in `File.mkdir_p!`,lib/pan_web/models/image.ex:82,20EFB84
 Traversal.FileModule: Directory Traversal in `File.mkdir_p`,lib/pan_web/api/controllers/opml_controller.ex:41,46C2E71
+Traversal.FileModule: Directory Traversal in `File.mkdir_p`,lib/pan_web/api/controllers/opml_controller.ex:90,4C49720
 Traversal.FileModule: Directory Traversal in `File.mkdir_p`,lib/pan_web/controllers/image_controller.ex:19,4630BFE
 Traversal.FileModule: Directory Traversal in `File.mkdir_p`,lib/pan_web/controllers/invoice_controller.ex:26,1B51B39
 Traversal.FileModule: Directory Traversal in `File.mkdir_p`,lib/pan_web/controllers/opml_controller.ex:13,5CAB70A
@@ -64,6 +67,7 @@ Traversal.FileModule: Directory Traversal in `File.rm`,lib/pan/feed_probe.ex:185
 Traversal.FileModule: Directory Traversal in `File.rm`,lib/pan/feed_probe.ex:194,6C1AF2E
 Traversal.FileModule: Directory Traversal in `File.rm`,lib/pan/feed_probe.ex:195,613DD04
 Traversal.FileModule: Directory Traversal in `File.rm`,lib/pan_web/api/controllers/opml_controller.ex:87,5EDA39E
+Traversal.FileModule: Directory Traversal in `File.rm`,lib/pan_web/api/controllers/opml_controller.ex:144,18C7613
 Traversal.FileModule: Directory Traversal in `File.rm`,lib/pan_web/controllers/invoice_controller.ex:94,509AD22
 Traversal.FileModule: Directory Traversal in `File.rm`,lib/pan_web/controllers/opml_controller.ex:74,192B767
 Traversal.FileModule: Directory Traversal in `File.rm`,lib/pan_web/controllers/opml_controller.ex:81,4BDAC45
