@@ -6,11 +6,6 @@ defmodule PanWeb.Api.CategoryController do
 
   tags ["categories"]
 
-  # not part of the OpenAPI spec yet (#768)
-  operation :show, false
-  operation :search, false
-  operation :my, false
-
   def action(conn, _) do
     apply(__MODULE__, action_name(conn), [conn, conn.params, conn.assigns.current_user])
   end
@@ -35,6 +30,19 @@ defmodule PanWeb.Api.CategoryController do
 
     render(conn, "index.json-api", data: categories, opts: [include: "children"])
   end
+
+  operation :show,
+    operation_id: "getCategory",
+    summary: "A category with its podcasts",
+    description: "Includes a page of its podcasts, those with the latest episodes first.",
+    parameters: [
+      id: Schemas.id_parameter(),
+      page: Schemas.page_parameter("Pagination of the podcasts")
+    ],
+    responses: [
+      ok: Schemas.response("The category", Schemas.CategoryDocument),
+      not_found: Schemas.not_found("No such category")
+    ]
 
   def show(conn, %{"id" => id} = params, _user) do
     page =
@@ -86,6 +94,16 @@ defmodule PanWeb.Api.CategoryController do
     end
   end
 
+  operation :search,
+    operation_id: "searchCategories",
+    summary: "Search categories",
+    description: "Includes the subcategories.",
+    parameters: [filter: Schemas.filter_parameter("science")],
+    responses: [
+      ok: Schemas.response("Categories", Schemas.CategoryListDocument),
+      not_found: Schemas.response("Nothing found", Schemas.ErrorDocument)
+    ]
+
   def search(conn, params, _user) do
     hits = Pan.Search.query(index: "categories", term: params["filter"], limit: 1000, offset: 0)
 
@@ -108,6 +126,16 @@ defmodule PanWeb.Api.CategoryController do
       )
     end
   end
+
+  operation :my,
+    operation_id: "listMyCategories",
+    summary: "The categories of the podcasts you subscribed to",
+    description: "The 10 most frequent ones. Includes the subcategories.",
+    security: Schemas.token(),
+    responses: [
+      ok: Schemas.response("Categories", Schemas.CategoryListDocument),
+      unauthorized: Schemas.unauthorized()
+    ]
 
   def my(conn, _params, user) do
     podcasts_subscribed_ids =

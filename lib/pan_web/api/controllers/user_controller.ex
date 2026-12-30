@@ -6,16 +6,17 @@ defmodule PanWeb.Api.UserController do
 
   tags ["users"]
 
-  # not part of the OpenAPI spec yet (#768)
-  operation :index, false
-  operation :show, false
-  operation :my, false
-  operation :update_password, false
-  operation :update_user, false
-
   def action(conn, _) do
     apply(__MODULE__, action_name(conn), [conn, conn.params, conn.assigns.current_user])
   end
+
+  operation :index,
+    operation_id: "listUsers",
+    summary: "All users by name",
+    parameters: [page: Schemas.page_parameter()],
+    responses: [
+      ok: Schemas.response("Users", Schemas.UserListDocument)
+    ]
 
   def index(conn, params, _user) do
     page =
@@ -63,6 +64,19 @@ defmodule PanWeb.Api.UserController do
     )
   end
 
+  operation :show,
+    operation_id: "getUser",
+    summary: "A user",
+    description:
+      "Includes the users and categories the user likes. The podcasts the user subscribed to or " <>
+        "follows are only included if the user shares them, see `share-subscriptions` and " <>
+        "`share-follows`.",
+    parameters: [id: Schemas.id_parameter()],
+    responses: [
+      ok: Schemas.response("The user", Schemas.UserDocument),
+      not_found: Schemas.not_found("No such user")
+    ]
+
   def show(conn, %{"id" => id}, _user) do
     user =
       Repo.get(User, id)
@@ -94,6 +108,16 @@ defmodule PanWeb.Api.UserController do
     end
   end
 
+  operation :my,
+    operation_id: "getMyUser",
+    summary: "Your user account",
+    description: "Includes your personas.",
+    security: Schemas.token(),
+    responses: [
+      ok: Schemas.response("Your user account", Schemas.MyUserDocument),
+      unauthorized: Schemas.unauthorized()
+    ]
+
   def my(conn, _params, user) do
     user =
       Repo.get(User, user.id)
@@ -106,6 +130,20 @@ defmodule PanWeb.Api.UserController do
       opts: [include: "personas"]
     )
   end
+
+  operation :update_password,
+    operation_id: "updatePassword",
+    summary: "Change your password",
+    description: "`PUT` does the same as `PATCH`.",
+    security: Schemas.token(),
+    request_body:
+      {"The new values", %{"application/json" => [], "application/x-www-form-urlencoded" => []},
+       Schemas.PasswordUpdate, required: true},
+    responses: [
+      ok: Schemas.response("Your user account", Schemas.MyUserDocument),
+      unauthorized: Schemas.unauthorized(),
+      unprocessable_entity: Schemas.response("Invalid parameters", Schemas.ErrorDocument)
+    ]
 
   def update_password(conn, params, user) do
     changeset = User.password_update_changeset(user, params)
@@ -127,6 +165,20 @@ defmodule PanWeb.Api.UserController do
         |> render(:errors, data: changeset)
     end
   end
+
+  operation :update_user,
+    operation_id: "updateMyUser",
+    summary: "Change your user account",
+    description: "Changes only the parameters you send. `PUT` does the same as `PATCH`.",
+    security: Schemas.token(),
+    request_body:
+      {"The new values", %{"application/json" => [], "application/x-www-form-urlencoded" => []},
+       Schemas.UserUpdate, required: true},
+    responses: [
+      ok: Schemas.response("Your user account", Schemas.MyUserDocument),
+      unauthorized: Schemas.unauthorized(),
+      unprocessable_entity: Schemas.response("Invalid parameters", Schemas.ErrorDocument)
+    ]
 
   def update_user(conn, params, user) do
     changeset = User.self_change_changeset(user, params)

@@ -191,13 +191,7 @@ defmodule PanWeb.Api.PersonaController do
     summary: "Search personas",
     description: "Includes the personas they redirect to, their delegates and podcasts.",
     parameters: [
-      filter: [
-        in: :query,
-        type: :string,
-        required: true,
-        description: "The search term",
-        example: "smith"
-      ],
+      filter: Schemas.filter_parameter("smith"),
       page: Schemas.page_parameter()
     ],
     responses: [

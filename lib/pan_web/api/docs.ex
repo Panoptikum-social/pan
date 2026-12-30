@@ -204,13 +204,19 @@ defmodule PanWeb.Api.Docs do
       end
 
     query =
-      for %Parameter{in: :query, required: true} = parameter <- parameters do
-        {parameter.name, example(parameter)}
-      end
+      for %Parameter{in: :query, required: true} = parameter <- parameters,
+          pair <- query_examples(parameter),
+          do: pair
 
     query = if query == [], do: "", else: "?" <> URI.encode_query(query)
     hd(spec.servers).url <> path <> query
   end
+
+  # filter[podcast]=science
+  defp query_examples(%Parameter{style: :deepObject, example: example, name: name}),
+    do: for({key, value} <- example, do: {"#{name}[#{key}]", value})
+
+  defp query_examples(parameter), do: [{parameter.name, example(parameter)}]
 
   defp example(%Parameter{example: nil}), do: "1"
   defp example(%Parameter{example: example}), do: to_string(example)

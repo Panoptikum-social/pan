@@ -1,12 +1,25 @@
 defmodule PanWeb.Api.RecommendationController do
   use PanWeb, :controller
   use JaSerializer
-  alias PanWeb.{Api.Helpers, Category, Episode, Podcast, Recommendation}
+  use OpenApiSpex.ControllerSpecs
+  alias OpenApiSpex.Schema
+  alias PanWeb.{Api.Helpers, Api.Schemas, Category, Episode, Podcast, Recommendation}
   alias Pan.Parser.Helpers, as: H
+
+  tags ["recommendations"]
 
   def action(conn, _) do
     apply(__MODULE__, action_name(conn), [conn, conn.params, conn.assigns.current_user])
   end
+
+  operation :index,
+    operation_id: "listRecommendations",
+    summary: "All recommendations, newest first",
+    description: "Includes the recommended podcasts, episodes and chapters, and the users.",
+    parameters: [page: Schemas.page_parameter()],
+    responses: [
+      ok: Schemas.response("Recommendations", Schemas.RecommendationListDocument)
+    ]
 
   def index(conn, params, _user) do
     page =
@@ -51,6 +64,16 @@ defmodule PanWeb.Api.RecommendationController do
     )
   end
 
+  operation :show,
+    operation_id: "getRecommendation",
+    summary: "A recommendation",
+    description: "Includes the recommended podcast, episode or chapter, and the user.",
+    parameters: [id: Schemas.id_parameter()],
+    responses: [
+      ok: Schemas.response("The recommendation", Schemas.RecommendationDocument),
+      not_found: Schemas.not_found("No such recommendation")
+    ]
+
   def show(conn, %{"id" => id}, _user) do
     recommendation =
       Repo.get(Recommendation, id)
@@ -65,6 +88,16 @@ defmodule PanWeb.Api.RecommendationController do
       Helpers.send_404(conn)
     end
   end
+
+  operation :random,
+    operation_id: "getRandomRecommendation",
+    summary: "A random recommendation",
+    description:
+      "Picks an episode by chance. Includes it and its podcast. " <>
+        "The recommendation itself isn't stored, its ID is `random`.",
+    responses: [
+      ok: Schemas.response("The recommendation", Schemas.RecommendationDocument)
+    ]
 
   def random(conn, _params, _user) do
     podcast =
@@ -108,6 +141,17 @@ defmodule PanWeb.Api.RecommendationController do
     )
   end
 
+  operation :my,
+    operation_id: "listMyRecommendations",
+    summary: "Your recommendations of podcasts",
+    description:
+      "The newest first, without those of episodes and chapters. Includes the podcasts.",
+    security: Schemas.token(),
+    responses: [
+      ok: Schemas.response("Recommendations", Schemas.RecommendationListDocument),
+      unauthorized: Schemas.unauthorized()
+    ]
+
   def my(conn, _params, user) do
     recommendations =
       Repo.all(
@@ -127,6 +171,35 @@ defmodule PanWeb.Api.RecommendationController do
       opts: [include: "podcast"]
     )
   end
+
+  operation :create,
+    operation_id: "createRecommendation",
+    summary: "Recommend a podcast, an episode or a chapter",
+    description:
+      "Send the ID of one of the three. Includes the recommended podcast, episode or chapter, " <>
+        "and you as the user.",
+    security: Schemas.token(),
+    request_body:
+      {"The recommendation", "application/x-www-form-urlencoded",
+       %Schema{
+         type: :object,
+         properties: %{
+           podcast_id: %Schema{type: :integer, example: 1},
+           episode_id: %Schema{type: :integer},
+           chapter_id: %Schema{type: :integer},
+           comment: %Schema{
+             type: :string,
+             example: "Worth listening to",
+             description: "Cut off after 255 bytes"
+           }
+         },
+         required: [:comment]
+       }, required: true},
+    responses: [
+      ok: Schemas.response("The new recommendation", Schemas.RecommendationDocument),
+      unauthorized: Schemas.unauthorized(),
+      not_found: Schemas.not_found("No such podcast")
+    ]
 
   def create(conn, %{"podcast_id" => podcast_id, "comment" => comment} = _params, user) do
     comment = H.to_255(comment)

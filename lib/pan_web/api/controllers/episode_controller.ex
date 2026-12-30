@@ -109,13 +109,7 @@ defmodule PanWeb.Api.EpisodeController do
     summary: "Search episodes",
     description: "Includes the podcasts, gigs and contributors.",
     parameters: [
-      filter: [
-        in: :query,
-        type: :string,
-        required: true,
-        description: "The search term",
-        example: "science"
-      ],
+      filter: Schemas.filter_parameter("science"),
       page: Schemas.page_parameter()
     ],
     responses: [

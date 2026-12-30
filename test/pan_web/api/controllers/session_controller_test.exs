@@ -1,6 +1,9 @@
 defmodule PanWeb.Api.SessionControllerTest do
   use PanWeb.ConnCase
 
+  import OpenApiSpex.TestAssertions
+  import PanWeb.ApiSpecHelpers
+
   alias Pan.Repo
   alias PanWeb.User
 
@@ -16,7 +19,12 @@ defmodule PanWeb.Api.SessionControllerTest do
         password_hash: Bcrypt.hash_pwd_salt("a-long-secret")
       })
 
-    conn = post(conn, "/jsonapi/login", username: username, password: "a-long-secret")
+    params = %{"username" => username, "password" => "a-long-secret"}
+    wrong = post_with_spec(conn, "/jsonapi/login", %{params | "password" => "wrong"})
+    assert json_response(wrong, 401)
+    assert_operation_response(wrong, "login")
+
+    conn = post_with_spec(conn, "/jsonapi/login", params)
 
     assert %{"id" => id, "attributes" => attributes} = json_response(conn, 200)["data"]
     assert id == to_string(user.id)
@@ -25,5 +33,6 @@ defmodule PanWeb.Api.SessionControllerTest do
     created_at = NaiveDateTime.from_iso8601!(attributes["created-at"])
     valid_until = NaiveDateTime.from_iso8601!(attributes["valid-until"])
     assert NaiveDateTime.diff(valid_until, created_at) == 3600
+    assert_operation_response(conn, "login")
   end
 end

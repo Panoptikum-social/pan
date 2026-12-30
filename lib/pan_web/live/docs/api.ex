@@ -24,6 +24,7 @@ defmodule PanWeb.Live.Docs.Api do
     "gigs" => "gig",
     "personas" => "persona",
     "podcasts" => "podcast",
+    "recommendations" => "recommendation",
     "users" => "user"
   }
 

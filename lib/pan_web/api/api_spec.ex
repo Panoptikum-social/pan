@@ -7,7 +7,16 @@ defmodule PanWeb.Api.ApiSpec do
   """
   @behaviour OpenApiSpex.OpenApi
 
-  alias OpenApiSpex.{Components, Info, OpenApi, Paths, SecurityScheme, Server}
+  alias OpenApiSpex.{
+    Components,
+    Info,
+    OpenApi,
+    Operation,
+    PathItem,
+    Paths,
+    SecurityScheme,
+    Server
+  }
 
   @impl true
   def spec do
@@ -37,17 +46,21 @@ defmodule PanWeb.Api.ApiSpec do
     |> OpenApiSpex.resolve_schema_modules()
   end
 
-  # PUT and PATCH routes lead to the same action, but an operation ID may occur
-  # only once: OpenApiSpex numbers them ("updatePersona (2)"). The spec has
-  # PATCH only, the descriptions mention PUT.
+  # Some actions have two routes, but an operation ID may occur only once:
+  # OpenApiSpex numbers them ("updatePersona (2)"). The spec has one of them
+  # only, PATCH instead of PUT and login instead of get_token, the
+  # descriptions mention the other.
   defp paths do
-    Map.new(Paths.from_router(PanWeb.Router), fn
-      {path, %{patch: %{operationId: id} = patch, put: %{}} = item} ->
-        patch = %{patch | operationId: String.replace(id, ~r/ \(\d+\)$/, "")}
-        {path, %{item | patch: patch, put: nil}}
-
-      other ->
-        other
-    end)
+    for {path, item} <- Paths.from_router(PanWeb.Router),
+        path != "/jsonapi/get_token",
+        into: %{} do
+      item = if item.patch, do: %{item | put: nil}, else: item
+      {path, item |> Map.from_struct() |> Map.new(&unnumbered/1) |> then(&struct(PathItem, &1))}
+    end
   end
+
+  defp unnumbered({method, %Operation{operationId: id} = operation}),
+    do: {method, %{operation | operationId: String.replace(id, ~r/ \(\d+\)$/, "")}}
+
+  defp unnumbered(other), do: other
 end

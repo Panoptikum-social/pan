@@ -41,6 +41,16 @@ defmodule PanWeb.Api.Schemas do
     }
   end
 
+  @doc "The `filter` parameter of the searches."
+  def filter_parameter(example),
+    do: [
+      in: :query,
+      type: :string,
+      required: true,
+      description: "The search term",
+      example: example
+    ]
+
   @doc "The `id` in the path."
   def id_parameter,
     do: [in: :path, type: :integer, required: true, description: "Panoptikum ID"]
@@ -447,6 +457,7 @@ defmodule PanWeb.Api.Schemas.Category do
   def schema do
     PanWeb.Api.Schemas.resource("Category", "category", [title: :string], [
       :children,
+      :podcasts,
       {:parent, :one}
     ])
   end
@@ -1049,5 +1060,244 @@ defmodule PanWeb.Api.Schemas.DelegationDocument do
     Schemas.document("DelegationDocument", Schemas.Delegation, [
       Schemas.PlainPersona
     ])
+  end
+end
+
+defmodule PanWeb.Api.Schemas.CategoryDocument do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema do
+    Schemas.document("CategoryDocument", Schemas.Category, [Schemas.PlainPodcast])
+    |> Schemas.put_optional(:links, %{
+      Schemas.pagination_links()
+      | description: "The pages of the category's podcasts"
+    })
+  end
+end
+
+defmodule PanWeb.Api.Schemas.LanguageDocument do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema do
+    Schemas.document("LanguageDocument", Schemas.Language)
+  end
+end
+
+defmodule PanWeb.Api.Schemas.LanguageListDocument do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema do
+    Schemas.list_document("LanguageListDocument", Schemas.Language)
+  end
+end
+
+defmodule PanWeb.Api.Schemas.Recommendation do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  @impl true
+  def schema do
+    PanWeb.Api.Schemas.resource(
+      "Recommendation",
+      "recommendation",
+      [
+        comment: :string,
+        "user-name": :string
+      ],
+      [{:podcast, :one}, {:episode, :one}, {:chapter, :one}, {:category, :one}, {:user, :one}]
+    )
+  end
+end
+
+defmodule PanWeb.Api.Schemas.RecommendationDocument do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema do
+    Schemas.document("RecommendationDocument", Schemas.Recommendation, [
+      Schemas.PlainPodcast,
+      Schemas.PlainEpisode,
+      Schemas.PlainChapter,
+      Schemas.PlainCategory,
+      Schemas.PlainUser
+    ])
+  end
+end
+
+defmodule PanWeb.Api.Schemas.RecommendationListDocument do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema do
+    Schemas.list_document("RecommendationListDocument", Schemas.Recommendation, [
+      Schemas.PlainPodcast,
+      Schemas.PlainEpisode,
+      Schemas.PlainChapter,
+      Schemas.PlainUser
+    ])
+  end
+end
+
+defmodule PanWeb.Api.Schemas.User do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  @impl true
+  def schema do
+    PanWeb.Api.Schemas.resource(
+      "User",
+      "user",
+      [
+        name: :string,
+        podcaster: :boolean,
+        "share-subscriptions": :boolean,
+        "share-follows": :boolean
+      ],
+      [:"podcasts-i-follow", :"podcasts-i-subscribed", :"users-i-like", :"categories-i-like"]
+    )
+  end
+end
+
+defmodule PanWeb.Api.Schemas.UserDocument do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema do
+    Schemas.document("UserDocument", Schemas.User, [
+      Schemas.PlainPodcast,
+      Schemas.PlainUser,
+      Schemas.PlainCategory
+    ])
+  end
+end
+
+defmodule PanWeb.Api.Schemas.UserListDocument do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema do
+    Schemas.list_document("UserListDocument", Schemas.User)
+  end
+end
+
+defmodule PanWeb.Api.Schemas.PlainUser do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  @impl true
+  def schema do
+    PanWeb.Api.Schemas.resource(
+      "PlainUser",
+      "user",
+      [
+        name: :string,
+        podcaster: :boolean,
+        "share-subscriptions": :boolean,
+        "share-follows": :boolean
+      ],
+      []
+    )
+  end
+end
+
+defmodule PanWeb.Api.Schemas.UserUpdate do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias OpenApiSpex.Schema
+
+  @impl true
+  def schema do
+    registration = PanWeb.Api.Schemas.UserRegistration.schema()
+    flags = [:podcaster, :share_subscriptions, :share_follows]
+
+    %Schema{
+      title: "UserUpdate",
+      type: :object,
+      properties:
+        registration.properties
+        |> Map.take([:name, :username, :email])
+        |> Map.merge(Map.new(flags, &{&1, %Schema{type: :boolean}})),
+      example: %{name: "Jane Doe", share_follows: true}
+    }
+  end
+end
+
+defmodule PanWeb.Api.Schemas.PasswordUpdate do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias OpenApiSpex.Schema
+
+  @impl true
+  def schema do
+    registration = PanWeb.Api.Schemas.UserRegistration.schema()
+    passwords = [:password, :password_confirmation]
+
+    %Schema{
+      title: "PasswordUpdate",
+      type: :object,
+      properties: Map.take(registration.properties, passwords),
+      required: passwords,
+      example: Map.take(registration.example, passwords)
+    }
+  end
+end
+
+defmodule PanWeb.Api.Schemas.Session do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  @impl true
+  def schema do
+    session =
+      PanWeb.Api.Schemas.resource("Session", "session",
+        token: :string,
+        "created-at": :datetime,
+        "valid-for": :string,
+        "valid-until": :datetime
+      )
+
+    %{
+      session
+      | properties: Map.delete(session.properties, :links),
+        required: List.delete(session.required, :links)
+    }
+  end
+end
+
+defmodule PanWeb.Api.Schemas.SessionDocument do
+  @moduledoc false
+  @behaviour OpenApiSpex.Schema
+
+  alias PanWeb.Api.Schemas
+
+  @impl true
+  def schema do
+    Schemas.document("SessionDocument", Schemas.Session)
   end
 end
