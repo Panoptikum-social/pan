@@ -62,7 +62,7 @@ defmodule PanWeb.Live.Admin.Translations do
       </.link>
     </div>
 
-    <form phx-change="only_missing" class="m-4">
+    <form id="only-missing-form" phx-change="only_missing" class="m-4">
       <label class="flex items-center gap-2 cursor-pointer">
         <input type="hidden" name="only_missing" value="false" />
         <input

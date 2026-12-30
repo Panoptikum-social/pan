@@ -237,7 +237,11 @@ defmodule PanWeb.Live.Moderation.Moderate do
         <button type="submit" class="btn btn-primary btn-sm">{dgettext("moderation", "Add feed")}</button>
       </form>
 
-      <form phx-change="search-existing-podcast" class="my-4 max-w-2xl">
+      <form
+        id="search-existing-podcast-form"
+        phx-change="search-existing-podcast"
+        class="my-4 max-w-2xl"
+      >
         <input
           type="text"
           name="term"

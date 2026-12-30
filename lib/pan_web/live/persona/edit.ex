@@ -71,6 +71,7 @@ defmodule PanWeb.Live.Persona.Edit do
       <.form
         :let={f}
         for={@changeset}
+        id="persona-form"
         class="p-4 mb-4 flex flex-col items-start space-y-4"
         phx-change="validate"
         phx-submit="save"

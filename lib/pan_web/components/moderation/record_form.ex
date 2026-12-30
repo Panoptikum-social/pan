@@ -99,6 +99,7 @@ defmodule PanWeb.Component.Moderation.RecordForm do
 
       <.form
         for={@changeset}
+        id={"#{@id}-form"}
         autocomplete="off"
         class="mt-4"
         phx-change="validate"

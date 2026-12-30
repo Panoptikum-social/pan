@@ -522,6 +522,8 @@ defmodule PanWeb.Admin.IndexGrid do
             :if={:search in @buttons}
             for={%{}}
             as={:search_mode}
+            id={"#{@id}-search-mode"}
+            phx-auto-recover="ignore"
             phx-change="set_search_mode"
             phx-target={@myself}
             class="px-2 sm:border-r border-base-300 flex items-center gap-1"

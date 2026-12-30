@@ -120,6 +120,8 @@ defmodule PanWeb.Admin.DataTable do
           }
           for={%{}}
           as={:search}
+          id={"#{@id}-search-#{column.field}"}
+          phx-auto-recover="ignore"
           phx-change={@search}
           phx-target={@target}
           autocomplete="off"

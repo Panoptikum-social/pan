@@ -143,6 +143,7 @@ defmodule PanWeb.Admin.RecordForm do
       </div>
       <.form
         for={@changeset}
+        id={"#{@id}-form"}
         autocomplete="off"
         class="mt-4"
         phx-change="validate"
