@@ -5,7 +5,7 @@ defmodule Pan.Search.Persona do
   alias Pan.Search.Manticore
   require Logger
 
-  def migrate() do
+  def migrate do
     Manticore.sql("DROP TABLE personas")
 
     Manticore.sql(
@@ -16,11 +16,11 @@ defmodule Pan.Search.Persona do
     )
   end
 
-  def preloads() do
+  def preloads do
     [:episodes, :podcasts, :thumbnails, engagements: :podcast]
   end
 
-  def selects() do
+  def selects do
     [
       :id,
       :name,
@@ -39,7 +39,7 @@ defmodule Pan.Search.Persona do
     ]
   end
 
-  def batch_index() do
+  def batch_index do
     Pan.Search.batch_index(
       model: Persona,
       preloads: preloads(),
@@ -199,7 +199,7 @@ defmodule Pan.Search.Persona do
     |> Manticore.post("delete", "application/json")
   end
 
-  def delete_index_orphans() do
+  def delete_index_orphans do
     Pan.Search.delete_orphans("personas", Persona)
   end
 end

@@ -429,7 +429,7 @@ defmodule PanWeb.Podcast do
     |> Repo.update()
   end
 
-  def derive_all_intervalls() do
+  def derive_all_intervalls do
     podcast_ids =
       from(p in Podcast,
         where: is_nil(p.update_intervall),
@@ -540,7 +540,7 @@ defmodule PanWeb.Podcast do
     |> Repo.update()
   end
 
-  def cache_missing_thumbnail_images() do
+  def cache_missing_thumbnail_images do
     podcast_ids =
       from(p in Podcast,
         where:
@@ -664,7 +664,7 @@ defmodule PanWeb.Podcast do
     |> Repo.all()
   end
 
-  def all() do
+  def all do
     Repo.all(Podcast, order_by: :title)
   end
 
@@ -673,7 +673,7 @@ defmodule PanWeb.Podcast do
   draw: diligence is rewarded, a podcast with twice as many episodes comes up
   twice as often.
   """
-  def random() do
+  def random do
     from(p in Podcast,
       as: :podcast,
       where: p.episodes_count > 0 and (not p.blocked or is_nil(p.blocked)),
@@ -739,7 +739,7 @@ defmodule PanWeb.Podcast do
     |> Repo.all()
   end
 
-  def count_stale() do
+  def count_stale do
     from(p in Podcast,
       where:
         p.next_update <= ^now() and

@@ -5,7 +5,7 @@ defmodule Pan.Search.Episode do
   alias Pan.Search.Manticore
   require Logger
 
-  def migrate() do
+  def migrate do
     Manticore.sql("DROP TABLE episodes")
 
     Manticore.sql(
@@ -17,11 +17,11 @@ defmodule Pan.Search.Episode do
     )
   end
 
-  def preloads() do
+  def preloads do
     [gigs: :persona, podcast: [:languages, :categories]]
   end
 
-  def selects() do
+  def selects do
     [
       :id,
       :title,
@@ -42,7 +42,7 @@ defmodule Pan.Search.Episode do
     ]
   end
 
-  def batch_index() do
+  def batch_index do
     Pan.Search.batch_index(
       model: Episode,
       preloads: preloads(),
@@ -190,7 +190,7 @@ defmodule Pan.Search.Episode do
     end
   end
 
-  def delete_index_orphans() do
+  def delete_index_orphans do
     Pan.Search.delete_orphans("episodes", Episode)
   end
 end

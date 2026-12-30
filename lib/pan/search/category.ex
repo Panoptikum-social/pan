@@ -5,17 +5,17 @@ defmodule Pan.Search.Category do
   require Logger
   alias Pan.Search.Manticore
 
-  def migrate() do
+  def migrate do
     Manticore.sql("DROP TABLE categories")
     # translations: all translated titles, so "Kunst" finds "Arts" (#569)
     Manticore.sql("CREATE TABLE categories(title text, translations text) min_infix_len='2'")
   end
 
-  def selects() do
+  def selects do
     [:id, :title, :title_translations]
   end
 
-  def batch_index() do
+  def batch_index do
     Pan.Search.batch_index(
       model: Category,
       preloads: [],
@@ -39,7 +39,7 @@ defmodule Pan.Search.Category do
     }
   end
 
-  def batch_reset() do
+  def batch_reset do
     Logger.info("full_text resetting all categories")
     Repo.update_all(Category, set: [full_text: false])
   end
@@ -77,7 +77,7 @@ defmodule Pan.Search.Category do
     |> Manticore.post("delete", "application/json")
   end
 
-  def delete_index_orphans() do
+  def delete_index_orphans do
     Pan.Search.delete_orphans("categories", Category)
   end
 end

@@ -23,7 +23,7 @@ defmodule PanWeb.Image do
     |> validate_required([:filename, :path])
   end
 
-  def delete_defect_thumbnails() do
+  def delete_defect_thumbnails do
     for image <- Repo.all(from(i in Image)) do
       delete_if_defect(image)
     end
@@ -131,7 +131,7 @@ defmodule PanWeb.Image do
     |> not_empty()
   end
 
-  def cache_missing() do
+  def cache_missing do
     Persona.cache_missing_thumbnail_images()
     Podcast.cache_missing_thumbnail_images()
     Logger.info("Thumbnail image caching job finished")

@@ -216,7 +216,7 @@ defmodule PanWeb.Persona do
     end
   end
 
-  def cache_missing_thumbnail_images() do
+  def cache_missing_thumbnail_images do
     persona_ids =
       from(p in Persona,
         where:

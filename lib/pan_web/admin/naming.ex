@@ -11,7 +11,7 @@ defmodule PanWeb.Admin.Naming do
     String.to_atom("Elixir.PanWeb." <> module_string)
   end
 
-  def application() do
+  def application do
     {:ok, application} = :application.get_application(PanWeb.Admin.Naming)
     application
   end
@@ -21,7 +21,7 @@ defmodule PanWeb.Admin.Naming do
     modules
   end
 
-  def schemas() do
+  def schemas do
     Enum.filter(modules(), &({:__schema__, 1} in &1.__info__(:functions)))
   end
 

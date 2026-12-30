@@ -121,7 +121,7 @@ defmodule Pan.Parser.Episode do
     end
   end
 
-  def clean() do
+  def clean do
     episodes = Repo.all(PanWeb.Episode)
 
     for episode <- episodes do

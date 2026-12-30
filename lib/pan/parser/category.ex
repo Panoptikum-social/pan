@@ -83,7 +83,7 @@ defmodule Pan.Parser.Category do
   defp blank?(nil), do: true
   defp blank?(title), do: String.trim(title) == ""
 
-  def fix() do
+  def fix do
     podcasts = Repo.all(PanWeb.Podcast)
     podcasts = Repo.preload(podcasts, [:feeds, :categories])
 
