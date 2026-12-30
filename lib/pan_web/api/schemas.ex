@@ -56,9 +56,9 @@ defmodule PanWeb.Api.Schemas do
     |> response(__MODULE__.ErrorDocument)
   end
 
-  @doc "A request body that can only be sent as form data."
-  def form(description, properties) do
-    {description, "application/x-www-form-urlencoded",
+  @doc "A request body of required properties, as JSON or form data."
+  def body(description, properties) do
+    {description, %{"application/json" => [], "application/x-www-form-urlencoded" => []},
      %Schema{type: :object, properties: properties, required: Map.keys(properties)},
      required: true}
   end

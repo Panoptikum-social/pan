@@ -45,7 +45,7 @@ defmodule PanWeb.Api.GigController do
         "deleted. `created` and `deleted` say what happened. Only possible for your own personas.",
     security: Schemas.token(),
     request_body:
-      Schemas.form("Episode and persona", %{
+      Schemas.body("Episode and persona", %{
         episode_id: %Schema{type: :integer, example: 1},
         persona_id: %Schema{type: :integer, example: 1}
       }),
@@ -56,9 +56,10 @@ defmodule PanWeb.Api.GigController do
     ]
 
   def toggle(conn, %{"episode_id" => episode_id, "persona_id" => persona_id}, user) do
-    with %PanWeb.Episode{} <- Repo.get(Episode, episode_id),
-         %PanWeb.Persona{} <- Repo.get(Persona, persona_id) do
-      case Gig.proclaim(String.to_integer(episode_id), String.to_integer(persona_id), user.id) do
+    # the ids can be strings or, sent as JSON, numbers
+    with %Episode{id: episode_id} <- Repo.get(Episode, episode_id),
+         %Persona{id: persona_id} <- Repo.get(Persona, persona_id) do
+      case Gig.proclaim(episode_id, persona_id, user.id) do
         {:ok, gig} ->
           gig =
             gig

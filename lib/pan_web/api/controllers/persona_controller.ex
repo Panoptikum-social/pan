@@ -59,7 +59,7 @@ defmodule PanWeb.Api.PersonaController do
 
     links =
       conn
-      |> api_user_url(:index)
+      |> api_persona_url(:index)
       |> Helpers.pagination_links({page, size, total_pages}, conn)
 
     personas =
@@ -123,7 +123,7 @@ defmodule PanWeb.Api.PersonaController do
     offset = (page - 1) * size
 
     total =
-      from(g in PanWeb.Gig, where: g.persona_id == ^id)
+      from(g in Gig, where: g.persona_id in ^persona_ids)
       |> Repo.aggregate(:count)
 
     total_pages = div(total - 1, size) + 1
@@ -146,25 +146,24 @@ defmodule PanWeb.Api.PersonaController do
       )
       |> Repo.all()
 
-    episodes =
-      from(e in Episode,
-        join: g in assoc(e, :gigs),
-        where: g.persona_id in ^persona_ids,
-        order_by: [desc: g.publishing_date],
-        offset: ^offset,
-        limit: ^size
-      )
+    # each episode once, even if several of the gigs are in it
+    episodes_by_id =
+      from(e in Episode, where: e.id in ^Enum.map(gigs, & &1.episode_id))
       |> Repo.all()
+      |> Map.new(&{&1.id, &1})
+
+    episodes =
+      gigs
+      |> Enum.map(&episodes_by_id[&1.episode_id])
+      |> Enum.reject(&is_nil/1)
+      |> Enum.uniq()
 
     engagements =
       from(e in Engagement, where: e.persona_id in ^persona_ids)
       |> Repo.all()
 
     podcasts =
-      from(p in Podcast,
-        join: e in assoc(p, :engagements),
-        where: e.persona_id in ^persona_ids
-      )
+      from(p in Podcast, where: p.id in ^Enum.map(engagements, & &1.podcast_id))
       |> Repo.all()
 
     if persona do
@@ -316,7 +315,7 @@ defmodule PanWeb.Api.PersonaController do
     security: Schemas.token(),
     parameters: [id: Schemas.id_parameter()],
     request_body:
-      Schemas.form("The other persona", %{
+      Schemas.body("The other persona", %{
         target_id: %Schema{type: :integer, example: 2, description: "ID of the other persona"}
       }),
     responses: [
@@ -327,11 +326,9 @@ defmodule PanWeb.Api.PersonaController do
     ]
 
   def redirect(conn, %{"id" => id, "target_id" => target_id}, user) do
-    id = String.to_integer(id)
-    target_id = String.to_integer(target_id)
-
-    with %PanWeb.Persona{} <- Repo.get(Persona, id),
-         %PanWeb.Persona{} <- Repo.get(Persona, target_id),
+    # the ids can be strings or, sent as JSON, numbers
+    with %Persona{id: id} <- Repo.get(Persona, id),
+         %Persona{id: target_id} <- Repo.get(Persona, target_id),
          true <- target_id != id do
       persona_ids =
         from(m in Manifestation,
@@ -434,7 +431,7 @@ defmodule PanWeb.Api.PersonaController do
             }
           )
         else
-          Helpers.send_401(conn, "You are not a manifestation of both of this personas.")
+          Helpers.send_401(conn, "The persona has no email address the claim could be sent to.")
         end
 
       nil ->

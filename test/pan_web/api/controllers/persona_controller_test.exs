@@ -57,21 +57,21 @@ defmodule PanWeb.Api.PersonaControllerTest do
     }
   end
 
-  defp insert_gig(%{persona: persona, episode: episode}),
+  defp insert_gig(%{persona: persona, episode: episode}, role \\ "host"),
     do:
       Repo.insert!(%Gig{
         persona_id: persona.id,
         episode_id: episode.id,
-        role: "host",
+        role: role,
         publishing_date: now()
       })
 
-  defp insert_engagement(%{persona: persona, podcast: podcast}),
+  defp insert_engagement(%{persona: persona, podcast: podcast}, role \\ "host"),
     do:
       Repo.insert!(%Engagement{
         persona_id: persona.id,
         podcast_id: podcast.id,
-        role: "host",
+        role: role,
         from: ~D[2020-01-01]
       })
 
@@ -102,6 +102,44 @@ defmodule PanWeb.Api.PersonaControllerTest do
     id = to_string(context.persona.id)
     assert response = Enum.find(responses, &(hd(&1["data"])["id"] == id))
     assert included_types(response) == ~w(persona)
+    assert response["links"]["self"] =~ "/jsonapi/personas?"
+  end
+
+  test "getPersona counts delegated gigs and lists nothing twice (#802, #803)", context do
+    insert_delegation(context)
+    for role <- ~w(host guest editor), do: insert_gig(context, role)
+    for role <- ~w(host editor), do: insert_engagement(context, role)
+
+    response =
+      context.conn
+      |> get_with_spec("/jsonapi/personas/#{context.delegate.id}?page[size]=2")
+      |> assert_response(200, "getPersona")
+
+    assert response["links"]["last"] =~ "page[number]=2"
+
+    assert %{
+             "gigs" => %{"data" => [_, _]},
+             "episodes" => %{"data" => [_]},
+             "engagements" => %{"data" => [_, _]},
+             "podcasts" => %{"data" => [_]}
+           } = response["data"]["relationships"]
+  end
+
+  test "IDs can be JSON numbers (#805)", %{conn: conn} = context do
+    persona_id = context.persona.id
+
+    for {path, operation_id, params} <- [
+          {"gigs/toggle", "toggleGig", %{persona_id: persona_id, episode_id: context.episode.id}},
+          {"delegations/toggle", "toggleDelegation",
+           %{persona_id: persona_id, delegate_id: context.delegate.id}},
+          {"personas/#{persona_id}/redirect", "redirectPersona",
+           %{target_id: context.delegate.id}}
+        ] do
+      conn
+      |> put_req_header("content-type", "application/json")
+      |> post_with_spec("/jsonapi/pan/#{path}", Jason.encode!(params))
+      |> assert_response(200, operation_id)
+    end
   end
 
   test "getPersona", %{conn: conn} = context do
@@ -207,6 +245,11 @@ defmodule PanWeb.Api.PersonaControllerTest do
 
     conn |> patch_with_spec(path, %{"name" => ""}) |> assert_response(422, "updatePersona")
 
+    # one grapheme each, but two codepoints
+    for name <- [String.duplicate("x", 256), String.duplicate("e\u0301", 128)] do
+      conn |> patch_with_spec(path, %{"name" => name}) |> assert_response(422, "updatePersona")
+    end
+
     conn
     |> patch_with_spec("/jsonapi/pan/personas/#{context.foreign.id}", %{"name" => "Mine"})
     |> assert_response(401, "updatePersona")
@@ -293,7 +336,8 @@ defmodule PanWeb.Api.PersonaControllerTest do
 
   test "claimPersona", %{conn: conn, foreign: foreign} do
     path = "/jsonapi/pan/personas/#{foreign.id}/claim"
-    conn |> post_with_spec(path) |> assert_response(401, "claimPersona")
+    response = conn |> post_with_spec(path) |> assert_response(401, "claimPersona")
+    assert hd(response["errors"])["detail"] =~ "no email address"
 
     foreign |> Ecto.Changeset.change(email: "persona@example.com") |> Repo.update!()
     conn |> post_with_spec(path) |> assert_response(200, "claimPersona")

@@ -60,7 +60,7 @@ defmodule PanWeb.Api.DelegationController do
         "say what happened. Only possible if both personas are yours.",
     security: Schemas.token(),
     request_body:
-      Schemas.form("The two personas", %{
+      Schemas.body("The two personas", %{
         persona_id: %Schema{type: :integer, example: 1},
         delegate_id: %Schema{
           type: :integer,
@@ -76,11 +76,9 @@ defmodule PanWeb.Api.DelegationController do
     ]
 
   def toggle(conn, %{"persona_id" => id, "delegate_id" => delegate_id}, user) do
-    id = String.to_integer(id)
-    delegate_id = String.to_integer(delegate_id)
-
-    with %PanWeb.Persona{} <- Repo.get(Persona, id),
-         %PanWeb.Persona{} <- Repo.get(Persona, delegate_id),
+    # the ids can be strings or, sent as JSON, numbers
+    with %Persona{id: id} <- Repo.get(Persona, id),
+         %Persona{id: delegate_id} <- Repo.get(Persona, delegate_id),
          true <- delegate_id != id do
       persona_ids =
         from(m in Manifestation,

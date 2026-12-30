@@ -36,26 +36,12 @@ Claude's per-machine memory) so they survive across computers. Last synced
     page's introduction and in `ApiSpec` go, a test makes sure that every API
     route is described.
 
-- **API bugs found while describing the routes (#797b)**, 2026-12-30:
-  - **#801** The pagination links of `GET /jsonapi/personas` lead to
-    `/jsonapi/users` (`api_user_url` in `PersonaController.index/3`).
-  - **#802** `GET /jsonapi/personas/:id` counts only the persona's own gigs
-    for its pagination links, but lists the gigs of its delegators too: on dev
-    a persona with 2 own and over 600 delegated gigs has one page and no
-    `next`.
-  - **#803** The same response lists a podcast once per engagement in
-    `relationships.podcasts`, so it can occur several times.
-  - **#805** IDs sent as JSON numbers end in a 500 in the toggles of gigs and
-    delegations and in the persona redirect (`String.to_integer/1`). The docs
-    offer form data only there. Once fixed, add JSON.
-  - **#806** Changing a persona with a `pid`, `name`, `email` or `description`
-    over 255 characters ends in a 500 instead of a 422
-    (`Persona.user_changeset/2`).
-  - **#807** `POST /jsonapi/pan/gigs/toggle` can't handle a persona with
-    several gigs in the episode (`Repo.get_by` in `Gig.proclaim/3` raises):
-    306 such cases among claimed personas on dev. Found by reading the code.
-  - **#808** Claiming a persona without an email address answers "You are not
-    a manifestation of both of this personas."
+- **#807 Toggling a gig when there are several** (2026-12-30):
+  `POST /jsonapi/pan/gigs/toggle` and the claim button of an episode can't
+  handle a persona with several gigs in the episode (`Repo.get_by` in
+  `Gig.proclaim/3` raises): 306 such cases among claimed personas on dev.
+  Found by reading the code. They are always two roles of one persona, all
+  from feeds, none self-proclaimed. To decide: which gigs a click takes back.
 
 - **#791 Bigger dependency jumps** (2026-12-30), deferred; read the
   changelogs first: ecto/ecto_sql 3.15, bcrypt_elixir 4.0, y_ex 0.16,

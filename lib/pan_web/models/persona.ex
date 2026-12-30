@@ -119,12 +119,18 @@ defmodule PanWeb.Persona do
       :fediverse_address
     ])
     |> validate_required([:pid, :name])
-    |> validate_length(:uri, max: 255)
-    |> validate_length(:image_url, max: 255)
-    |> validate_length(:image_title, max: 255)
-    |> validate_length(:fediverse_address, max: 255)
+    |> validate_column_lengths()
     |> unique_constraint(:pid)
     |> unique_constraint(:uri)
+  end
+
+  # Postgres counts codepoints, not graphemes
+  defp validate_column_lengths(changeset) do
+    Enum.reduce(
+      [:pid, :name, :uri, :email, :description, :image_url, :image_title, :fediverse_address],
+      changeset,
+      &validate_length(&2, &1, max: 255, count: :codepoints)
+    )
   end
 
   def claiming_changeset(struct, params \\ %{}) do
